@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --accent-r: 123;
+  --accent-g: 123;
+  --accent-b: 123;
+  --accent-hex: #7b7b7b;
+  --accent-hover-hex: #555555;
+  --bg-warm: #f4f4f4;
+}
+
+@theme {
+  --font-sans: "Heebo", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-dark: #121212;
+  --color-brand-light: #f8f9fa;
+  --color-brand-accent: #e5e7eb;
+
+  --color-accent: var(--accent-hex);
+  --color-accent-hover: var(--accent-hover-hex);
+  --color-bg-warm: var(--bg-warm);
+}
+
+@layer utilities {
+  .bg-premium-gradient {
+    background-color: var(--bg-warm);
+    background-image: radial-gradient(circle at 50% 50%,
+        rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.70) 0%,
+        rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.35) 35%,
+        rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.12) 70%,
+        rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0) 90%);
+  }
+}
+
+/* ===== GLOBAL: Prevent horizontal scroll on mobile ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  font-family: "Heebo", sans-serif;
+  background-color: var(--color-brand-light);
+  color: var(--color-brand-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+
+/* Hide scrollbar for horizontal scrolling areas but keep functionality */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
