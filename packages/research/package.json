@@ -1,0 +1,19 @@
+{
+  "name": "@fj/research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Diaspora-to-Israel family intake and place/year research. Adapted from family-migration-story (MIT).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "~5.8.2"
+  }
+}

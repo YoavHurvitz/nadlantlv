@@ -22,6 +22,7 @@ export function Header() {
         <nav className="studio-nav">
           <Link href="/map">{t("map")}</Link>
           <Link href="/upload">{t("upload")}</Link>
+          <Link href="/journey">{t("journey")}</Link>
           <Link href={pathname} locale={other}>
             {t("switch")}
           </Link>

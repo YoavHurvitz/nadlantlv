@@ -159,6 +159,27 @@ body {
   color: var(--mk-sepia);
 }
 
+.studio-field {
+  width: 100%;
+  border: var(--mk-border-ink);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-paper);
+  color: var(--mk-ink);
+  font: inherit;
+  padding: var(--mk-space-2) var(--mk-space-3);
+}
+
+.studio-muted {
+  color: var(--mk-sepia);
+}
+
+.studio-title {
+  font-family: var(--mk-font-headline);
+  font-weight: var(--mk-weight-black);
+  color: var(--mk-ink);
+  font-size: var(--mk-size-h2);
+}
+
 @keyframes fj-kenburns {
   from {
     transform: scale(1);

@@ -1,5 +1,6 @@
 import { createJobStore, type JobRecord, type JobStore, type PhotoPatch } from "@fj/db";
 import { buildStoryboard } from "@fj/film/plan";
+import { buildStory } from "./build-story.ts";
 import {
   createMediaProvider,
   nextPhotoStep,
@@ -29,6 +30,22 @@ function patchFor(step: PhotoStep, url: string): PhotoPatch {
 }
 
 async function processJob(store: JobStore, provider: MediaProvider, job: JobRecord): Promise<void> {
+  if (job.step === "build_story") {
+    if (!job.familyId) throw new Error("build_story needs a family id");
+    if (!job.payload.tree) throw new Error("build_story needs familytree.json in the job payload");
+    const result = await buildStory({
+      familyId: job.familyId,
+      tree: job.payload.tree,
+      media: job.payload.media,
+      periodImages: job.payload.periodImages,
+      claims: job.payload.claims,
+      consentNameSearch: job.payload.consentNameSearch,
+      lang: job.payload.lang,
+    });
+    await store.completeJob(job.id, result, {});
+    return;
+  }
+
   if (job.step === "assemble") {
     const storyboard = buildStoryboard({
       title: job.payload.title ?? "Family Journey",
