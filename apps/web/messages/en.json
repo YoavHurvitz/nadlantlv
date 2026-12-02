@@ -1,0 +1,43 @@
+{
+  "Meta": {
+    "title": "Family Journey",
+    "description": "An interactive map of a family's path to Israel, with restored photos and a keepsake film."
+  },
+  "Nav": {
+    "brand": "Family Journey",
+    "home": "Home",
+    "map": "Map",
+    "upload": "Upload",
+    "switch": "עברית"
+  },
+  "Home": {
+    "title": "Family Journey",
+    "body": "Upload an old photo. We restore it, colorize it if you ask, and turn it into a short clip for a keepsake film. The map shows the path to Israel.",
+    "upload": "Upload a photo",
+    "map": "Journey map"
+  },
+  "Map": {
+    "title": "Journey map",
+    "note": "Sample route: Warsaw, Marseille, Haifa. Stops will later come from the family story.",
+    "stops": "Stops"
+  },
+  "Upload": {
+    "title": "Upload a photo",
+    "help": "Without API keys the pipeline runs locally as a draft: the same photo comes back, and the page gently animates it. When a model provider is configured, the worker calls fal.ai or Replicate.",
+    "file": "Photo file",
+    "colorize": "Colorize the photo",
+    "submit": "Send",
+    "working": "Sending…",
+    "status": "Status",
+    "preview": "Preview. This is not a video yet — no animation model is configured.",
+    "clip": "Clip",
+    "error": "Something went wrong",
+    "statuses": {
+      "uploaded": "Uploaded",
+      "queued": "Queued",
+      "processing": "Processing",
+      "ready": "Ready",
+      "failed": "Failed"
+    }
+  }
+}

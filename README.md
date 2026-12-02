@@ -1,20 +1,68 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Family Journey
 
-# Run and deploy your AI Studio app
+Working title. An interactive map of a family's migration to Israel.
 
-This contains everything you need to run your app locally.
+People enter family history and upload old photos. The pipeline restores a photo, optionally colorizes it, animates it into a short clip, and (later) assembles those clips with a map route into a keepsake film. A physical keepsake ships after that. The interface is Hebrew (default, RTL) and English.
 
-View your app in AI Studio: https://ai.studio/apps/0609bb2f-54e4-4eb2-b6ff-c1e896eb252a
+The previous project in this repo (`nadlantlv`) was removed. It is still in git history.
 
-## Run Locally
+Renaming the GitHub repository itself is a settings change the owner has to make. Package names here are already `@fj/*`.
 
-**Prerequisites:**  Node.js
+## Layout
 
+```
+apps/web        Next.js App Router, Tailwind, shadcn/ui, next-intl, MapLibre
+apps/worker     Job runner. Polls the queue and calls the media provider.
+packages/db     Supabase schema + SQL migration, and the job store
+packages/pipeline   Step order and fal.ai / Replicate / stub providers
+packages/film   Remotion composition (clips + map route)
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+With no keys, uploads use a JSON queue in `.data/` and a stub provider that returns the original image. The page plays that still with a slow zoom so the path is visible. Set `MEDIA_PROVIDER` to `fal` or `replicate` (and the model ids) to call a real model. Those calls need a public image URL, so use Supabase Storage for that — the local `/api/media` path is not reachable by the providers.
+
+## Local
+
+Requirements: Node 22, pnpm 10.
+
+```bash
+pnpm install
+cp .env.example .env
+pnpm dev
+```
+
+- Web: http://localhost:3000 (redirects to `/he`)
+- Worker: logs `[fj] worker up (store=file, provider=stub)`
+
+`pnpm dev` runs both. Upload a photo on `/he/upload`. The worker picks up restore, then colorize if the box is checked, then animate.
+
+Apply `packages/db/migrations/0001_init.sql` in the Supabase SQL editor, then fill `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The service role stays on the server. Do not prefix it with `NEXT_PUBLIC_`.
+
+Remotion studio (optional):
+
+```bash
+pnpm --filter @fj/film studio
+```
+
+The `assemble` step is in the worker. It writes a storyboard (clips + route + duration). Rendering that composition to a file is the next piece of work, not part of the upload path.
+
+## Scripts
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm format
+```
+
+## Branch workflow
+
+`main` is protected. Work happens on a feature branch and lands through a pull request. Vercel should build a preview for each PR. Do not deploy to production without the owner's OK.
+
+## Not built yet
+
+- Sign-in UI (Supabase Auth and `profiles` are in the schema)
+- Editing people and journey stops; the map still shows a sample route
+- Choosing real restore / colorize / animate model ids
+- Rendering the Remotion composition to a video file
+- Design (this UI is a placeholder)
+- Checkout for the physical keepsake (`orders` is only a table)

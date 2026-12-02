@@ -1,0 +1,8 @@
+node_modules
+.next
+dist
+pnpm-lock.yaml
+.data
+coverage
+apps/web/next-env.d.ts
+apps/web/public/maplibre-gl-worker.js
