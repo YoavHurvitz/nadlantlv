@@ -45,6 +45,8 @@ pnpm --filter @fj/film studio
 
 The `assemble` step is in the worker. It writes a storyboard (clips + route + duration). Rendering that composition to a file is the next piece of work, not part of the upload path.
 
+`build_story` is a separate worker step. It takes a family id and a `familytree.json` payload (GEDCOM import or the journey form) and builds an outline plus a storyboard that places restored, colorized, and animated clips next to map segments and credited Commons images. Research queries use place and year unless `consentNameSearch` is set. See `NOTICE.md` for the MIT adaptation of [family-migration-story](https://github.com/f/family-migration-story). Remotion needs a company license past the size threshold at <https://www.remotion.dev/license>.
+
 ## Scripts
 
 ```bash

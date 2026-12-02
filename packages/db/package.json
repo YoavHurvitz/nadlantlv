@@ -4,14 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./form": "./src/journey-form.ts",
+    "./map": "./src/map.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
   },
   "dependencies": {
     "@fj/pipeline": "workspace:*",
+    "@fj/research": "workspace:*",
     "@supabase/supabase-js": "^2.120.0"
   },
   "devDependencies": {

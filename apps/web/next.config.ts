@@ -6,7 +6,7 @@ import path from "node:path";
 loadEnv({ path: path.resolve(process.cwd(), "../../.env") });
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@fj/db", "@fj/pipeline", "@fj/film"],
+  transpilePackages: ["@fj/db", "@fj/pipeline", "@fj/film", "@fj/research"],
   turbopack: {
     rules: {
       "*.css": {

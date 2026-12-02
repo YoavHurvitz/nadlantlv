@@ -1,4 +1,5 @@
-import type { PipelineStep } from "@fj/pipeline";
+import type { FamilyMedia, PipelineStep } from "@fj/pipeline";
+import type { DossierClaim, FamilyTree, ImageCredit } from "@fj/research";
 
 export type { PipelineStep };
 
@@ -25,6 +26,13 @@ export type JobPayload = {
   title?: string;
   clips?: FilmClipPayload[];
   route?: RouteStopPayload[];
+  /** User-entered or GEDCOM tree for the build_story job. Not a FamilySearch payload. */
+  tree?: FamilyTree;
+  claims?: DossierClaim[];
+  media?: FamilyMedia[];
+  periodImages?: ImageCredit[];
+  consentNameSearch?: boolean;
+  lang?: "he" | "en";
 };
 
 export type PhotoRecord = {

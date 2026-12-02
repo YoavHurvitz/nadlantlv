@@ -8,13 +8,15 @@
     "home": "Home",
     "map": "Map",
     "upload": "Upload",
+    "journey": "Journey",
     "switch": "עברית"
   },
   "Home": {
     "title": "Family Journey",
     "body": "Upload an old photo. We restore it, colorize it if you ask, and turn it into a short clip for a keepsake film. The map shows the path to Israel.",
     "upload": "Upload a photo",
-    "map": "Journey map"
+    "map": "Journey map",
+    "journey": "Family story"
   },
   "Map": {
     "title": "Journey map",
@@ -39,5 +41,22 @@
       "ready": "Ready",
       "failed": "Failed"
     }
+  },
+  "Journey": {
+    "title": "Family story",
+    "body": "A person, places, and years. That is what we keep. A name search, including FamilySearch, runs only after you agree, and those hits are not stored.",
+    "given": "Given name",
+    "surname": "Surname",
+    "birthYear": "Birth year",
+    "origin": "Place of origin",
+    "originYear": "Year there",
+    "arrival": "Place of arrival",
+    "arrivalYear": "Year of arrival",
+    "oral": "What the family tells",
+    "consent": "Name searches are allowed. Without this, research uses place and year only.",
+    "submit": "Check the journey",
+    "error": "Some details are missing",
+    "unplaced": "No map point for: {places}",
+    "kinds": "Stop kinds"
   }
 }
