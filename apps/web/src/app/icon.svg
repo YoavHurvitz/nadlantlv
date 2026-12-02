@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="משם לכאן">
+  <rect width="64" height="64" fill="#1E3345"/>
+  <!-- origin (משם) at right, destination ring (לכאן) at left, dotted arc -->
+  <path d="M50 36 C 40 50, 24 50, 14 36" fill="none" stroke="#D4B26A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.2 5.5"/>
+  <circle cx="50" cy="36" r="4.2" fill="#9A3B2B"/>
+  <circle cx="14" cy="36" r="5.6" fill="none" stroke="#9A3B2B" stroke-width="2.2"/>
+  <circle cx="14" cy="36" r="2" fill="#F3EBD9"/>
+</svg>

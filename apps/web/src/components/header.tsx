@@ -1,9 +1,12 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- header crop of logo A */
+
 import { useLocale, useTranslations } from "next-intl";
 
 import { Link, usePathname } from "@/i18n/navigation";
 
+/** Quiet shell for the existing map and upload routes. The marketing header is the landing. */
 export function Header() {
   const t = useTranslations("Nav");
   const locale = useLocale();
@@ -11,13 +14,12 @@ export function Header() {
   const other = locale === "he" ? "en" : "he";
 
   return (
-    <header className="border-b border-stone-200">
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="font-semibold">
-          {t("brand")}
+    <header className="studio-header">
+      <div className="studio-header-inner">
+        <Link href="/" className="studio-logo">
+          <img src="/landing/logo-header.svg" alt="משם לכאן" width={172} height={69} />
         </Link>
-        <nav className="flex items-center gap-4 text-sm">
-          <Link href="/">{t("home")}</Link>
+        <nav className="studio-nav">
           <Link href="/map">{t("map")}</Link>
           <Link href="/upload">{t("upload")}</Link>
           <Link href={pathname} locale={other}>
