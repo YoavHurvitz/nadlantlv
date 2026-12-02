@@ -1,0 +1,132 @@
+/* Misham Kan — reusable motion utilities.
+   Import after tokens.css. Spec: ../ILLUSTRATION_AND_MOTION.md */
+
+/* Scroll / enter reveals: a short rise, never a bounce. */
+.mk-reveal {
+  opacity: 0;
+  transform: translateY(var(--mk-reveal-distance, 12px));
+  transition:
+    opacity var(--mk-duration-medium) var(--mk-ease-ink),
+    transform var(--mk-duration-medium) var(--mk-ease-ink);
+}
+.mk-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.mk-reveal-stagger-1 {
+  transition-delay: var(--mk-stagger);
+}
+.mk-reveal-stagger-2 {
+  transition-delay: calc(var(--mk-stagger) * 2);
+}
+.mk-reveal-stagger-3 {
+  transition-delay: calc(var(--mk-stagger) * 3);
+}
+
+/* Route drawing: put pathLength="100" on the path, stroke-dasharray: 100,
+   and wrap the visible dotted route in a mask whose solid path has .mk-draw. */
+.mk-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.is-play .mk-draw,
+.mk-drawn .mk-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--mk-duration-route) var(--mk-ease-paper);
+}
+
+/* Pin drop */
+.mk-pin {
+  transform: translateY(-36px);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.is-play .mk-pin,
+.mk-drawn .mk-pin {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform var(--mk-duration-medium) var(--mk-ease-ink),
+    opacity var(--mk-duration-short) var(--mk-ease-ink);
+}
+.is-play .mk-pin-2 {
+  transition-delay: 400ms;
+}
+.is-play .mk-pin-3 {
+  transition-delay: 800ms;
+}
+.is-play .mk-pin-dest {
+  transition-delay: 1100ms;
+}
+
+/* Processing: dots crawl along the route, never a spinner. */
+.mk-process-route {
+  stroke-dasharray: 1.2 8;
+  animation: mk-route-crawl 8s linear infinite;
+}
+@keyframes mk-route-crawl {
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+
+/* Photo settling into a frame */
+.mk-photo-enter {
+  transform: translate(-24px, -10px) rotate(-5deg);
+  opacity: 0;
+}
+.is-play .mk-photo-enter {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform var(--mk-duration-medium) var(--mk-ease-ink),
+    opacity var(--mk-duration-short) var(--mk-ease-ink);
+}
+
+/* Primary button micro — color only, no lift, no bounce. */
+.mk-btn-primary,
+.btn-primary {
+  transition:
+    background-color var(--mk-duration-micro) var(--mk-ease-ink),
+    color var(--mk-duration-micro) var(--mk-ease-ink);
+}
+.mk-btn-secondary,
+.btn-secondary {
+  transition:
+    background-color var(--mk-duration-micro) var(--mk-ease-ink),
+    color var(--mk-duration-micro) var(--mk-ease-ink);
+}
+
+/* Reduced motion: jump to the end state. Optional 200ms fade is allowed, nothing else. */
+html.reduce-motion .mk-reveal,
+html.reduce-motion .mk-pin,
+html.reduce-motion .mk-photo-enter {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+html.reduce-motion .mk-draw {
+  stroke-dashoffset: 0;
+  transition: none;
+}
+html.reduce-motion .mk-process-route,
+html.reduce-motion .is-play .mk-process-route {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-reveal,
+  .mk-pin,
+  .mk-photo-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .mk-draw {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .mk-process-route {
+    animation: none;
+  }
+}

@@ -1,23 +1,16 @@
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
 
-import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
+import { Landing } from "@/components/landing";
+import { waitlistConfigured } from "@fj/db";
 
-export default async function HomePage() {
-  const t = await getTranslations("Home");
+export const dynamic = "force-dynamic";
 
-  return (
-    <section className="space-y-6">
-      <h1 className="text-3xl font-semibold">{t("title")}</h1>
-      <p className="max-w-prose leading-7 text-stone-700">{t("body")}</p>
-      <div className="flex flex-wrap gap-3">
-        <Button asChild>
-          <Link href="/upload">{t("upload")}</Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link href="/map">{t("map")}</Link>
-        </Button>
-      </div>
-    </section>
-  );
+export const metadata: Metadata = {
+  title: "משם לכאן — הדרך שעשו הוריכם, על מפה אחת",
+  description:
+    "מפה אינטראקטיבית של מסע המשפחה, תמונות ישנות שחוזרות לנוע בסרט, ומזכרת שמגיעה הביתה.",
+};
+
+export default function HomePage() {
+  return <Landing connected={waitlistConfigured()} />;
 }

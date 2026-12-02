@@ -1,23 +1,12 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/mk-motion.css";
+@import "../styles/motion.css" layer(mk-gallery);
 @import "maplibre-gl/dist/maplibre-gl.css";
+@import "../styles/landing.css";
 
-:root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
-  --primary: #1c1917;
-  --primary-foreground: #fafaf9;
-  --secondary: #e7e5e4;
-  --secondary-foreground: #1c1917;
-  --accent: #f5f5f4;
-  --accent-foreground: #1c1917;
-  --destructive: #b91c1c;
-  --destructive-foreground: #fafaf9;
-  --border: #d6d3d1;
-  --input: #d6d3d1;
-  --ring: #a8a29e;
-  --radius: 0.5rem;
-}
-
+/* Token names stay --mk-*. Tailwind utilities use the same names
+   (bg-mk-paper, text-mk-ink, font-display, …). */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -32,13 +21,142 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  --color-mk-paper: var(--mk-paper);
+  --color-mk-parchment: var(--mk-parchment);
+  --color-mk-sea: var(--mk-sea);
+  --color-mk-ink: var(--mk-ink);
+  --color-mk-sepia: var(--mk-sepia);
+  --color-mk-water: var(--mk-water);
+  --color-mk-on-ink: var(--mk-on-ink);
+  --color-mk-wine: var(--mk-wine);
+  --color-mk-gold: var(--mk-gold);
+  --color-mk-gold-foil: var(--mk-gold-foil);
+  --color-mk-night: var(--mk-night);
+  --color-mk-night-mid: var(--mk-night-mid);
+  --color-mk-navy-cloth: var(--mk-navy-cloth);
+
+  --font-sans: var(--mk-font-body);
+  --font-serif: var(--mk-font-headline);
+  --font-display: var(--mk-font-display);
+  --font-headline: var(--mk-font-headline);
+  --font-body: var(--mk-font-body);
+  --font-latin: var(--mk-font-latin);
+
+  --radius-mk-none: var(--mk-radius-none);
+  --radius-mk-sm: var(--mk-radius-sm);
+  --radius-mk-md: var(--mk-radius-md);
+  --radius-mk-pill: var(--mk-radius-pill);
   --radius-md: var(--radius);
+
+  --shadow-mk-photo: var(--mk-shadow-photo);
+  --shadow-mk-panel: var(--mk-shadow-panel);
+  --shadow-mk-book: var(--mk-shadow-book);
+
+  --spacing-mk-1: var(--mk-space-1);
+  --spacing-mk-2: var(--mk-space-2);
+  --spacing-mk-3: var(--mk-space-3);
+  --spacing-mk-4: var(--mk-space-4);
+  --spacing-mk-5: var(--mk-space-5);
+  --spacing-mk-6: var(--mk-space-6);
+  --spacing-mk-7: var(--mk-space-7);
+  --spacing-mk-8: var(--mk-space-8);
+  --spacing-mk-9: var(--mk-space-9);
+}
+
+:root {
+  --background: var(--mk-paper);
+  --foreground: var(--mk-ink);
+  --primary: var(--mk-ink);
+  --primary-foreground: var(--mk-on-ink);
+  --secondary: var(--mk-parchment);
+  --secondary-foreground: var(--mk-ink);
+  --accent: var(--mk-parchment);
+  --accent-foreground: var(--mk-ink);
+  --destructive: var(--mk-wine);
+  --destructive-foreground: var(--mk-on-ink);
+  --border: color-mix(in srgb, var(--mk-ink) 28%, transparent);
+  --input: var(--mk-ink);
+  --ring: var(--mk-gold);
+  --radius: var(--mk-radius-sm);
+}
+
+/* next/font sets --font-amatic / --font-frank / --font-assistant / --font-cormorant
+   on <html>. Prefer those files, then the kit family names. */
+html {
+  --mk-font-display: var(--font-amatic), "Amatic SC", cursive;
+  --mk-font-headline: var(--font-frank), "Frank Ruhl Libre", "Times New Roman", serif;
+  --mk-font-body: var(--font-assistant), "Assistant", "Arial Hebrew", "Helvetica Neue", sans-serif;
+  --mk-font-latin: var(--font-cormorant), "Cormorant Garamond", "Palatino", serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  background: var(--mk-paper);
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-size-body);
+  font-weight: var(--mk-weight-regular);
+  line-height: var(--mk-leading-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quiet paper grain from the landing kit. Sits over the page; clicks pass through. */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.045;
+  background: url("/landing/grain.png");
+  mix-blend-mode: multiply;
+}
+
+.studio-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--mk-paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--mk-ink) 16%, transparent);
+}
+
+.studio-header-inner {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mk-space-4);
+}
+
+.studio-logo {
+  display: flex;
+  text-decoration: none;
+}
+
+.studio-logo img {
+  width: 132px;
+  height: auto;
+}
+
+.studio-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--mk-space-5);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.studio-nav a {
+  color: var(--mk-ink);
+  text-decoration: none;
+}
+
+.studio-nav a:hover {
+  color: var(--mk-sepia);
 }
 
 @keyframes fj-kenburns {
