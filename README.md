@@ -18,7 +18,7 @@ packages/pipeline   Step order and fal.ai / Replicate / stub providers
 packages/film   Remotion composition (clips + map route)
 ```
 
-With no keys, uploads use a JSON queue in `.data/` and a stub provider that returns the original image. The page plays that still with a slow zoom so the path is visible. Set `MEDIA_PROVIDER` to `fal` or `replicate` (and the model ids) to call a real model. Those calls need a public image URL, so use Supabase Storage for that — the local `/api/media` path is not reachable by the providers.
+With no keys, uploads use a JSON queue in `.data/` and a stub provider that returns the original image. The page plays that still with a slow zoom so the path is visible. Set `MEDIA_PROVIDER=fal` and `FAL_KEY` to call fal.ai (photo restoration, DDColor, Wan 2.7 image-to-video, unless you override the model ids). Replicate needs `REPLICATE_API_TOKEN` and its model ids. Real providers need a public image URL, so use Supabase Storage for that — the local `/api/media` path is not reachable by them.
 
 ## Local
 
@@ -62,7 +62,7 @@ pnpm format
 
 - Sign-in UI (Supabase Auth and `profiles` are in the schema)
 - Editing people and journey stops; the map still shows a sample route
-- Choosing real restore / colorize / animate model ids
+- Swapping the default fal model ids, if a different restore, colorize, or animate model is a better fit
 - Rendering the Remotion composition to a video file
 - Design (this UI is a placeholder)
 - Checkout for the physical keepsake (`orders` is only a table)
