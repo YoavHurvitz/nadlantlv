@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.120.0";
-import type { EnqueueInput, JobPayload, PhotoPatch } from "../../../../packages/db/src/types.ts";
-import type { EdgeJob, EdgeJobStore } from "../../../../apps/worker/src/edge-run.ts";
+import type { EnqueueInput, JobPayload, PhotoPatch } from "../../../packages/db/src/types.ts";
+import type { EdgeJob, EdgeJobStore } from "../../../apps/worker/src/edge-run.ts";
 
 type JobRow = {
   id: string;

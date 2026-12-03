@@ -4,11 +4,12 @@
  * https://github.com/f/family-migration-story
  */
 import { authorized } from "../_shared/auth.ts";
-import { keepAlive, runJob } from "../_shared/runtime.ts";
+import { keepAlive, runJob, secretLookup } from "../_shared/runtime.ts";
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("method", { status: 405 });
-  if (!authorized(req)) return new Response("unauthorized", { status: 401 });
+  const lookup = secretLookup();
+  if (!(await authorized(req, lookup))) return new Response("unauthorized", { status: 401 });
   let jobId = "";
   try {
     const body = (await req.json()) as { job_id?: string };
@@ -18,7 +19,7 @@ Deno.serve(async (req) => {
   }
   if (!jobId) return new Response("job_id", { status: 400 });
   keepAlive(
-    runJob(jobId).catch((error: unknown) => {
+    runJob(jobId, lookup).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : "process-job failed";
       console.error(`process-job ${jobId}: ${message}`);
     }),
