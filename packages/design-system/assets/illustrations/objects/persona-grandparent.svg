@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מי זה בשביל: סבא או סבתא</title><desc>Persona ornament: an open pocket watch on its chain. An object, not a person.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <path class="ink" d="M80 34 C 80 20, 104 12, 118 22 C 130 30, 126 44, 112 46" stroke-width="1.1"/>
+  <path class="ink" d="M112 46 C 100 50, 96 38, 106 36" stroke-width="0.7"/>
+  <rect class="ink fill-paper" x="72" y="28" width="16" height="12" stroke-width="1.1"/>
+  <circle class="ink" cx="80" cy="24" r="5" stroke-width="1.1"/>
+  <circle class="fill-parchment" cx="80" cy="84" r="46"/>
+  <circle class="ink" cx="80" cy="84" r="46" stroke-width="1.5"/>
+  <circle class="gold" cx="80" cy="84" r="40" stroke-width="1.1"/>
+  <circle class="ink" cx="80" cy="84" r="38" stroke-width="0.7"/>
+  <line class="ink" x1="116.0" y1="84.0" x2="111.0" y2="84.0" stroke-width="1.5"/><line class="ink" x1="111.2" y1="102.0" x2="108.6" y2="100.5" stroke-width="0.7"/><line class="ink" x1="98.0" y1="115.2" x2="96.5" y2="112.6" stroke-width="0.7"/><line class="ink" x1="80.0" y1="120.0" x2="80.0" y2="115.0" stroke-width="1.5"/><line class="ink" x1="62.0" y1="115.2" x2="63.5" y2="112.6" stroke-width="0.7"/><line class="ink" x1="48.8" y1="102.0" x2="51.4" y2="100.5" stroke-width="0.7"/><line class="ink" x1="44.0" y1="84.0" x2="49.0" y2="84.0" stroke-width="1.5"/><line class="ink" x1="48.8" y1="66.0" x2="51.4" y2="67.5" stroke-width="0.7"/><line class="ink" x1="62.0" y1="52.8" x2="63.5" y2="55.4" stroke-width="0.7"/><line class="ink" x1="80.0" y1="48.0" x2="80.0" y2="53.0" stroke-width="1.5"/><line class="ink" x1="98.0" y1="52.8" x2="96.5" y2="55.4" stroke-width="0.7"/><line class="ink" x1="111.2" y1="66.0" x2="108.6" y2="67.5" stroke-width="0.7"/>
+  <path class="ink" d="M80 84 V62" stroke-width="1.5"/><path class="ink" d="M80 84 L96 92" stroke-width="1.5"/>
+  <circle class="fill-ink" cx="80" cy="84" r="2.6"/>
+  <circle class="ink" cx="80" cy="108" r="7" stroke-width="0.7"/>
+
+</svg>

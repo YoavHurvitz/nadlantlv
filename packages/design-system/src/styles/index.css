@@ -1,0 +1,3 @@
+/* משם לכאן design system — import once. Fonts are the app's job (next/font or the Google Fonts link in README). */
+@import "../tokens/generated/tokens.css";
+@import "./components.css";

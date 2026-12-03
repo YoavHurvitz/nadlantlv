@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: אדיס אבבה</title><desc>Addis Ababa as highland hills, modest buildings, slim trees. No tribal costume, no caricature.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <!-- hills -->
+  <path class="ink" d="M8 112 C 40 92, 70 98, 100 86 C 130 74, 160 90, 232 80 L 232 112 Z" stroke-width="1.1"/>
+  <path class="water" d="M8 112 C 50 100, 90 108, 232 96" stroke-width="0.7"/>
+  <line class="ink" x1="8" y1="112" x2="232" y2="112" stroke-width="1.5"/>
+  <!-- modest mid-rise -->
+  <rect class="ink" x="48" y="68" width="28" height="44" stroke-width="1.1"/>
+  <line class="ink" x1="54" y1="78" x2="70" y2="78" stroke-width="0.7"/>
+  <line class="ink" x1="54" y1="88" x2="70" y2="88" stroke-width="0.7"/>
+  <rect class="ink" x="82" y="52" width="24" height="60" stroke-width="1.1"/>
+  <line class="ink" x1="88" y1="64" x2="100" y2="64" stroke-width="0.7"/>
+  <line class="ink" x1="88" y1="76" x2="100" y2="76" stroke-width="0.7"/>
+  <rect class="ink" x="112" y="72" width="32" height="40" stroke-width="1.1"/>
+  <!-- a round church roof, architectural, one form among others -->
+  <path class="ink" d="M160 112 V86" stroke-width="1.1"/>
+  <circle class="ink" cx="160" cy="74" r="16" stroke-width="1.1"/>
+  <path class="ink" d="M160 58 V46" stroke-width="0.7"/>
+  <!-- eucalyptus-like trees: slim trunk + a narrow crown, not arrows -->
+  <path class="ink" d="M30 112 V86" stroke-width="1.1"/>
+  <path class="ink" d="M30 88 C 22 74, 22 60, 30 52 C 38 60, 38 74, 30 88 Z" stroke-width="1.1"/>
+  <path class="ink" d="M204 112 V80" stroke-width="1.1"/>
+  <path class="ink" d="M204 82 C 196 68, 196 54, 204 46 C 212 54, 212 68, 204 82 Z" stroke-width="1.1"/>
+
+</svg>

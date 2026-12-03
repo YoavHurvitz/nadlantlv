@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fj/db": "workspace:*",
+    "@fj/design-system": "workspace:*",
     "@fj/film": "workspace:*",
     "@fj/research": "workspace:*",
     "@fj/pipeline": "workspace:*",

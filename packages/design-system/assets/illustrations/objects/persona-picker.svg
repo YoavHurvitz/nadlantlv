@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 192" width="648" height="192" fill="none" role="img" aria-labelledby="title">
+  <title id="title">בוחר פרסונה</title><desc>Four framed ornament objects in one row: parent, grandparent, yourself, a gift. Laid out for RTL: the first card in reading order is the right-most. No people.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <g transform="translate(480 12)">
+    <rect class="ink" x="0" y="0" width="144" height="168" stroke-width="1.5"/>
+    <rect class="gold" x="6" y="6" width="132" height="156" stroke-width="0.7"/>
+    <g transform="translate(10 10) scale(0.8)">
+  
+  <rect class="ink fill-parchment" x="30" y="80" width="100" height="56" stroke-width="1.5"/>
+  <path class="ink" d="M30 80 L80 112 L130 80" stroke-width="1.1"/>
+  <rect class="gold" x="36" y="86" width="88" height="44" stroke-width="0.7"/>
+  <circle class="fill-paper" cx="56" cy="62" r="22"/><circle class="fill-paper" cx="104" cy="62" r="22"/>
+  <circle class="ink" cx="56" cy="62" r="22" stroke-width="1.5"/><circle class="ink" cx="104" cy="62" r="22" stroke-width="1.5"/>
+  <circle class="gold" cx="56" cy="62" r="18" stroke-width="0.7"/><circle class="gold" cx="104" cy="62" r="18" stroke-width="0.7"/>
+  <path class="ink" d="M78 58 C 78 52, 82 52, 82 58" stroke-width="1.5"/>
+  <path class="ink" d="M34 56 L16 50 L14 36 M126 56 L144 50 L146 36" stroke-width="1.1"/>
+  <path class="ink" d="M44 54 C 50 50, 56 50, 60 52" stroke-width="0.7"/><path class="ink" d="M92 54 C 98 50, 104 50, 108 52" stroke-width="0.7"/>
+
+</g>
+    <line class="gold" x1="40" y1="150" x2="104" y2="150" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(324 12)">
+    <rect class="ink" x="0" y="0" width="144" height="168" stroke-width="1.5"/>
+    <rect class="gold" x="6" y="6" width="132" height="156" stroke-width="0.7"/>
+    <g transform="translate(10 10) scale(0.8)">
+  
+  <path class="ink" d="M80 34 C 80 20, 104 12, 118 22 C 130 30, 126 44, 112 46" stroke-width="1.1"/>
+  <path class="ink" d="M112 46 C 100 50, 96 38, 106 36" stroke-width="0.7"/>
+  <rect class="ink fill-paper" x="72" y="28" width="16" height="12" stroke-width="1.1"/>
+  <circle class="ink" cx="80" cy="24" r="5" stroke-width="1.1"/>
+  <circle class="fill-parchment" cx="80" cy="84" r="46"/>
+  <circle class="ink" cx="80" cy="84" r="46" stroke-width="1.5"/>
+  <circle class="gold" cx="80" cy="84" r="40" stroke-width="1.1"/>
+  <circle class="ink" cx="80" cy="84" r="38" stroke-width="0.7"/>
+  <line class="ink" x1="116.0" y1="84.0" x2="111.0" y2="84.0" stroke-width="1.5"/><line class="ink" x1="111.2" y1="102.0" x2="108.6" y2="100.5" stroke-width="0.7"/><line class="ink" x1="98.0" y1="115.2" x2="96.5" y2="112.6" stroke-width="0.7"/><line class="ink" x1="80.0" y1="120.0" x2="80.0" y2="115.0" stroke-width="1.5"/><line class="ink" x1="62.0" y1="115.2" x2="63.5" y2="112.6" stroke-width="0.7"/><line class="ink" x1="48.8" y1="102.0" x2="51.4" y2="100.5" stroke-width="0.7"/><line class="ink" x1="44.0" y1="84.0" x2="49.0" y2="84.0" stroke-width="1.5"/><line class="ink" x1="48.8" y1="66.0" x2="51.4" y2="67.5" stroke-width="0.7"/><line class="ink" x1="62.0" y1="52.8" x2="63.5" y2="55.4" stroke-width="0.7"/><line class="ink" x1="80.0" y1="48.0" x2="80.0" y2="53.0" stroke-width="1.5"/><line class="ink" x1="98.0" y1="52.8" x2="96.5" y2="55.4" stroke-width="0.7"/><line class="ink" x1="111.2" y1="66.0" x2="108.6" y2="67.5" stroke-width="0.7"/>
+  <path class="ink" d="M80 84 V62" stroke-width="1.5"/><path class="ink" d="M80 84 L96 92" stroke-width="1.5"/>
+  <circle class="fill-ink" cx="80" cy="84" r="2.6"/>
+  <circle class="ink" cx="80" cy="108" r="7" stroke-width="0.7"/>
+
+</g>
+    <line class="gold" x1="40" y1="150" x2="104" y2="150" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(168 12)">
+    <rect class="ink" x="0" y="0" width="144" height="168" stroke-width="1.5"/>
+    <rect class="gold" x="6" y="6" width="132" height="156" stroke-width="0.7"/>
+    <g transform="translate(10 10) scale(0.8)">
+  
+  <path class="ink fill-parchment" d="M72 104 C 72 118, 70 134, 66 144 C 64 150, 96 150, 94 144 C 90 134, 88 118, 88 104 Z" stroke-width="1.5"/>
+  <path class="gold" d="M76 112 C 75 124, 74 134, 72 142 M84 112 C 85 124, 86 134, 88 142" stroke-width="0.7"/>
+  <path class="ink" d="M70 108 H90" stroke-width="1.5"/>
+  <path class="ink fill-parchment" d="M80 6 C 112 6, 128 30, 128 56 C 128 84, 108 108, 80 108 C 52 108, 32 84, 32 56 C 32 30, 48 6, 80 6 Z" stroke-width="1.5"/>
+  <path class="ink fill-paper" d="M80 16 C 106 16, 118 36, 118 56 C 118 78, 102 98, 80 98 C 58 98, 42 78, 42 56 C 42 36, 54 16, 80 16 Z" stroke-width="1.1"/>
+  <circle class="gold" cx="125.0" cy="56.0" r="1.3" stroke-width="0.7"/><circle class="gold" cx="122.3" cy="73.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="114.5" cy="88.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="102.5" cy="99.3" r="1.3" stroke-width="0.7"/><circle class="gold" cx="87.8" cy="105.2" r="1.3" stroke-width="0.7"/><circle class="gold" cx="72.2" cy="105.2" r="1.3" stroke-width="0.7"/><circle class="gold" cx="57.5" cy="99.3" r="1.3" stroke-width="0.7"/><circle class="gold" cx="45.5" cy="88.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="37.7" cy="73.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="35.0" cy="56.0" r="1.3" stroke-width="0.7"/><circle class="gold" cx="37.7" cy="38.9" r="1.3" stroke-width="0.7"/><circle class="gold" cx="45.5" cy="23.9" r="1.3" stroke-width="0.7"/><circle class="gold" cx="57.5" cy="12.7" r="1.3" stroke-width="0.7"/><circle class="gold" cx="72.2" cy="6.8" r="1.3" stroke-width="0.7"/><circle class="gold" cx="87.8" cy="6.8" r="1.3" stroke-width="0.7"/><circle class="gold" cx="102.5" cy="12.7" r="1.3" stroke-width="0.7"/><circle class="gold" cx="114.5" cy="23.9" r="1.3" stroke-width="0.7"/><circle class="gold" cx="122.3" cy="38.9" r="1.3" stroke-width="0.7"/>
+  <path class="wine" d="M58 78 C 68 78, 70 50, 82 50 S 94 70, 102 62" stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <circle class="fill-wine" cx="58" cy="78" r="5"/>
+  <circle class="wine" cx="102" cy="62" r="7" stroke-width="1.5"/><circle class="fill-wine" cx="102" cy="62" r="2.4"/>
+  <path class="ink" d="M52 36 C 58 28, 66 24, 76 23" stroke-width="0.7"/>
+
+</g>
+    <line class="gold" x1="40" y1="150" x2="104" y2="150" stroke-width="0.7"/>
+  </g>
+  <g transform="translate(12 12)">
+    <rect class="ink" x="0" y="0" width="144" height="168" stroke-width="1.5"/>
+    <rect class="gold" x="6" y="6" width="132" height="156" stroke-width="0.7"/>
+    <g transform="translate(10 10) scale(0.8)">
+  
+  <path class="sepia" d="M64 40 C 40 20, 20 36, 34 50 C 44 58, 62 44, 70 38 C 100 18, 122 10, 130 22" stroke-width="1.1"/>
+  <path class="ink fill-paper" d="M60 38 L100 38 L124 62 V140 H36 V62 Z" stroke-width="1.5"/>
+  <path class="gold" d="M64 46 L98 46 L116 64 V132 H44 V64 Z" stroke-width="0.7"/>
+  <circle class="ink" cx="80" cy="52" r="4" stroke-width="1.5"/>
+  <path class="sepia" d="M80 48 C 76 40, 70 38, 66 42" stroke-width="1.1"/>
+  <line class="gold" x1="54" y1="80" x2="106" y2="80" stroke-width="0.7"/>
+  <path class="wine" d="M56 118 C 70 118, 72 98, 84 98 S 96 112, 104 102" stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <circle class="fill-wine" cx="56" cy="118" r="4.5"/><circle class="wine" cx="104" cy="102" r="6" stroke-width="1.5"/><circle class="fill-wine" cx="104" cy="102" r="2"/>
+
+</g>
+    <line class="gold" x1="40" y1="150" x2="104" y2="150" stroke-width="0.7"/>
+  </g>
+</svg>

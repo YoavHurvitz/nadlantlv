@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">הזמנה</title><desc>A letter rising from an envelope with a small dotted route and a wine wax seal. Generic invitation; no messaging-app mark.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <!-- envelope back with the flap standing open -->
+  <path class="ink fill-parchment" d="M16 70 L80 24 L144 70 Z" stroke-width="1.5"/>
+  <!-- the letter, rising from the envelope -->
+  <rect class="ink fill-paper" x="32" y="40" width="96" height="80" stroke-width="1.5"/>
+  <rect class="gold" x="38" y="46" width="84" height="68" stroke-width="0.7"/>
+  <line class="ink" x1="48" y1="62" x2="112" y2="62" stroke-width="0.7"/><line class="ink" x1="48" y1="70" x2="104" y2="70" stroke-width="0.7"/><line class="ink" x1="48" y1="78" x2="110" y2="78" stroke-width="0.7"/>
+  <path class="wine" d="M48 100 C 60 100, 62 88, 72 88 S 84 98, 92 92" stroke-width="1.1" stroke-dasharray="1.2 6"/>
+  <circle class="fill-wine" cx="48" cy="100" r="2.6"/><circle class="wine" cx="92" cy="92" r="3.4" stroke-width="0.7"/>
+  <!-- envelope front -->
+  <path class="ink fill-parchment" d="M16 70 H144 V132 H16 Z" stroke-width="1.5"/>
+  <path class="ink" d="M16 132 L66 96 M144 132 L94 96" stroke-width="0.7"/>
+  <path class="ink" d="M16 70 L80 108 L144 70" stroke-width="1.1"/>
+  <!-- wax seal where the flap meets, not a logo -->
+  <circle class="fill-paper" cx="80" cy="108" r="11"/>
+  <circle class="wine" cx="80" cy="108" r="11" stroke-width="1.5"/>
+  <circle class="fill-wine" cx="80" cy="108" r="3.4"/>
+  <circle class="wine" cx="80" cy="108" r="7" stroke-width="0.7"/>
+
+</svg>

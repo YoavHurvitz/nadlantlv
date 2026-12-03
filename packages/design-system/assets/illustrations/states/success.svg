@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מצב הצלחה — הדרך נסגרה</title><desc>Completed route in a double frame, ending in a destination ring. A small olive leaf, not a playful tick.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="ink" x="28" y="24" width="184" height="132" stroke-width="1.5"/>
+  <rect class="gold" x="34" y="30" width="172" height="120" stroke-width="1.1"/>
+  <path class="wine mk-route" d="M56 116 C 90 116, 100 58, 132 58 S 164 120, 196 84"
+        stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <circle class="fill-wine" cx="56" cy="116" r="7"/>
+  <circle class="wine" cx="196" cy="84" r="11" stroke-width="1.5"/>
+  <circle class="fill-wine" cx="196" cy="84" r="3.4"/>
+  <!-- a small olive leaf, not a checkmark -->
+  <path class="ink" d="M110 142 C 122 132, 138 132, 148 140" stroke-width="1.1"/>
+  <path class="ink" d="M126 138 C 130 128, 140 128, 142 136" stroke-width="0.7"/>
+
+</svg>

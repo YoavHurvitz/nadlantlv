@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קרטוש — מסגרת כותרת</title><desc>Double-frame cartouche: ink outer, gold inner, scale ticks.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="ink" x="16" y="36" width="208" height="108" stroke-width="1.5"/>
+  <rect class="gold" x="22" y="42" width="196" height="96" stroke-width="1.1"/>
+  <!-- corner ticks, like a map scale frame -->
+  <path class="ink" d="M16 48 H10 M16 132 H10 M224 48 H230 M224 132 H230 M28 36 V30 M204 36 V30 M28 144 V150 M204 144 V150" stroke-width="1.1"/>
+  <path class="ink" d="M108 36 V30 H132 V36" stroke-width="1.1"/>
+  <path class="ink" d="M108 144 V150 H132 V144" stroke-width="1.1"/>
+  <!-- quiet inner well -->
+  <line class="gold" x1="40" y1="78" x2="200" y2="78" stroke-width="0.7"/>
+  <line class="gold" x1="40" y1="102" x2="200" y2="102" stroke-width="0.7"/>
+
+</svg>

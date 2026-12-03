@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מי זה בשביל: אני עצמי</title><desc>Persona ornament: a hand mirror with a beaded gold rim. The reflection is a dotted route from a filled origin to a ring. An object, not a person.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <path class="ink fill-parchment" d="M72 104 C 72 118, 70 134, 66 144 C 64 150, 96 150, 94 144 C 90 134, 88 118, 88 104 Z" stroke-width="1.5"/>
+  <path class="gold" d="M76 112 C 75 124, 74 134, 72 142 M84 112 C 85 124, 86 134, 88 142" stroke-width="0.7"/>
+  <path class="ink" d="M70 108 H90" stroke-width="1.5"/>
+  <path class="ink fill-parchment" d="M80 6 C 112 6, 128 30, 128 56 C 128 84, 108 108, 80 108 C 52 108, 32 84, 32 56 C 32 30, 48 6, 80 6 Z" stroke-width="1.5"/>
+  <path class="ink fill-paper" d="M80 16 C 106 16, 118 36, 118 56 C 118 78, 102 98, 80 98 C 58 98, 42 78, 42 56 C 42 36, 54 16, 80 16 Z" stroke-width="1.1"/>
+  <circle class="gold" cx="125.0" cy="56.0" r="1.3" stroke-width="0.7"/><circle class="gold" cx="122.3" cy="73.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="114.5" cy="88.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="102.5" cy="99.3" r="1.3" stroke-width="0.7"/><circle class="gold" cx="87.8" cy="105.2" r="1.3" stroke-width="0.7"/><circle class="gold" cx="72.2" cy="105.2" r="1.3" stroke-width="0.7"/><circle class="gold" cx="57.5" cy="99.3" r="1.3" stroke-width="0.7"/><circle class="gold" cx="45.5" cy="88.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="37.7" cy="73.1" r="1.3" stroke-width="0.7"/><circle class="gold" cx="35.0" cy="56.0" r="1.3" stroke-width="0.7"/><circle class="gold" cx="37.7" cy="38.9" r="1.3" stroke-width="0.7"/><circle class="gold" cx="45.5" cy="23.9" r="1.3" stroke-width="0.7"/><circle class="gold" cx="57.5" cy="12.7" r="1.3" stroke-width="0.7"/><circle class="gold" cx="72.2" cy="6.8" r="1.3" stroke-width="0.7"/><circle class="gold" cx="87.8" cy="6.8" r="1.3" stroke-width="0.7"/><circle class="gold" cx="102.5" cy="12.7" r="1.3" stroke-width="0.7"/><circle class="gold" cx="114.5" cy="23.9" r="1.3" stroke-width="0.7"/><circle class="gold" cx="122.3" cy="38.9" r="1.3" stroke-width="0.7"/>
+  <path class="wine" d="M58 78 C 68 78, 70 50, 82 50 S 94 70, 102 62" stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <circle class="fill-wine" cx="58" cy="78" r="5"/>
+  <circle class="wine" cx="102" cy="62" r="7" stroke-width="1.5"/><circle class="fill-wine" cx="102" cy="62" r="2.4"/>
+  <path class="ink" d="M52 36 C 58 28, 66 24, 76 23" stroke-width="0.7"/>
+
+</svg>

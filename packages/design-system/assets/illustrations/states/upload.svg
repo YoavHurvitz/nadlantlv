@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מצב העלאה — התמונה מגיעה</title><desc>A photograph approaches a double frame with album corners. The photo itself stays abstract.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <!-- frame waiting for a photo -->
+  <rect class="ink" x="58" y="22" width="124" height="150" stroke-width="1.5"/>
+  <rect class="gold" x="64" y="28" width="112" height="138" stroke-width="1.1"/>
+  <rect class="fill-parchment" x="74" y="38" width="92" height="106"/>
+  <rect class="ink" x="74" y="38" width="92" height="106" stroke-width="0.7"/>
+  <!-- corner mounts -->
+  <path class="ink" d="M74 38 H90 L74 54 Z M166 38 H150 L166 54 Z M74 144 H90 L74 128 Z M166 144 H150 L166 128 Z" stroke-width="1.1"/>
+  <!-- a second photo approaching from the side, slightly offset, as if being placed -->
+  <g transform="translate(-36 16) rotate(-6 80 90)">
+    <rect class="ink fill-paper" x="10" y="48" width="80" height="96" stroke-width="1.1"/>
+    <rect class="sepia" x="18" y="56" width="64" height="72" stroke-width="0.7"/>
+  </g>
+
+</svg>

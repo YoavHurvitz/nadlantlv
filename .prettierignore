@@ -6,3 +6,11 @@ pnpm-lock.yaml
 coverage
 apps/web/next-env.d.ts
 apps/web/public/maplibre-gl-worker.js
+# design system: generated from tokens.json and the brand kit SVGs (pnpm --filter @fj/design-system gen)
+packages/design-system/src/tokens/generated
+packages/design-system/src/illustrations/generated
+packages/design-system/tailwind
+packages/design-system/tokens
+packages/design-system/assets
+packages/design-system/lib
+packages/design-system/docs-site

@@ -1,0 +1,205 @@
+/* משם לכאן / Misham Kan — visual identity tokens
+   Source: /workspace/misham-kan/brand/
+   Google Fonts (load once, at the top of the document): */
+
+@import url("https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Frank+Ruhl+Libre:wght@500;700;800&family=PT+Serif:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+/* PT Serif and Source Sans 3 are the Russian (Cyrillic) pair. Google serves them in unicode-range
+   subsets, so a Hebrew or English page never downloads their Cyrillic files. */
+
+:root {
+  /* Color — surfaces */
+  --mk-paper: #f3ebd9; /* נייר מפה. Default page and card surface. */
+  --mk-parchment: #e3d3b3; /* קלף. Land fill, muted well, track. */
+  --mk-sea: #d9e3dd; /* ים. Map water fill only. */
+
+  /* Color — ink and type */
+  --mk-ink: #1e3345; /* דיו כחול. Primary text, UI chrome, wordmark, buttons. */
+  --mk-sepia: #6b4a34; /* ספיה. Secondary text, captions. */
+  --mk-water: #5c7f8f; /* קווי מים. Map water-lines, graticule, decorative strokes. Not small type. */
+  --mk-on-ink: #f3ebd9; /* Type and icons on ink / navy / player chrome. */
+
+  /* Color — accents */
+  --mk-wine: #9a3b2b; /* יין. The only strong accent: routes, origin/destination dots, emphasis years. */
+  --mk-gold: #a9843f; /* זהב עתיק. Decoration, Latin tagline, inner button outline, player progress. Not body type on paper (contrast 2.9:1). */
+  --mk-gold-foil: #d4b26a; /* Foil / stamp on navy cloth, not for UI type on paper. */
+
+  /* Color — film player and cloth */
+  --mk-night: #0b1118; /* Player chrome and film letterbox. */
+  --mk-night-mid: #101a24;
+  --mk-navy-cloth: #172a3b; /* Keepsake book cloth. */
+
+  /* Typography */
+  --mk-font-display: "Amatic SC", cursive; /* Logo, city names, years, filter chips. Large sizes only. */
+  --mk-font-headline: "Frank Ruhl Libre", "PT Serif", "Times New Roman", serif;
+  --mk-font-body: "Assistant", "Source Sans 3", "Arial Hebrew", "Helvetica Neue", sans-serif;
+  --mk-font-latin: "Cormorant Garamond", "Palatino", serif; /* Italic, Latin tagline only. */
+
+  /* Cyrillic (Russian). Frank Ruhl Libre and Assistant have NO Cyrillic glyphs, so :lang(ru) swaps in
+     PT Serif (titles) and Source Sans 3 (body, the family Assistant is drawn from). Amatic SC and
+     Cormorant Garamond do cover Cyrillic and stay as they are. Verified against Google Fonts
+     metadata and the font files, 3 Dec 2026. See README section 4. */
+  --mk-font-headline-ru: "PT Serif", "Noto Serif", "Times New Roman", serif;
+  --mk-font-body-ru: "Source Sans 3", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --mk-weight-headline-ru-h1: 700; /* PT Serif stops at 700; Frank Ruhl h1 is 800 */
+  --mk-tracking-ru-caps: 0.04em; /* never the 0.18em Latin tagline tracking on Cyrillic */
+  --mk-leading-body-ru: 1.55; /* Russian runs about 15-25% longer than Hebrew; do not shrink below 18px */
+
+  --mk-size-display: clamp(2.75rem, 6vw, 6.5rem); /* Amatic wordmark */
+  --mk-size-h1: clamp(2.25rem, 4vw, 3.75rem); /* Frank Ruhl 800 */
+  --mk-size-h2: clamp(1.5rem, 2.4vw, 2.15rem);
+  --mk-size-h3: 1.35rem;
+  --mk-size-body: 1.125rem; /* 18px minimum in product UI */
+  --mk-size-body-lg: 1.25rem;
+  --mk-size-map-label: 1.75rem; /* Amatic city names */
+  --mk-size-latin: 1.25rem;
+  --mk-size-caption: 0.95rem;
+  --mk-size-chip: 1.75rem;
+
+  --mk-weight-regular: 400;
+  --mk-weight-medium: 500;
+  --mk-weight-bold: 700;
+  --mk-weight-black: 800;
+
+  --mk-leading-display: 1;
+  --mk-leading-headline: 1.15;
+  --mk-leading-body: 1.6;
+  --mk-tracking-latin: 0.18em;
+
+  /* Space (4px base) */
+  --mk-space-1: 4px;
+  --mk-space-2: 8px;
+  --mk-space-3: 12px;
+  --mk-space-4: 16px;
+  --mk-space-5: 24px;
+  --mk-space-6: 32px;
+  --mk-space-7: 48px;
+  --mk-space-8: 64px;
+  --mk-space-9: 96px;
+
+  /* Radius: archival, nearly sharp. Pills and dots only where noted. */
+  --mk-radius-none: 0;
+  --mk-radius-sm: 2px;
+  --mk-radius-md: 4px;
+  --mk-radius-pill: 999px; /* Filter chips, timeline thumb, photo play badge. */
+
+  /* Shadow — warm, quiet */
+  --mk-shadow-photo: 0 6px 18px rgba(30, 51, 69, 0.18);
+  --mk-shadow-panel: 0 10px 28px rgba(30, 51, 69, 0.12);
+  --mk-shadow-book: -16px 20px 44px rgba(30, 51, 69, 0.35);
+
+  /* Borders */
+  --mk-border-ink: 1.5px solid var(--mk-ink);
+  --mk-border-gold: 1px solid var(--mk-gold);
+  --mk-frame-inset: 8px; /* Double-frame inner gold offset */
+
+  /* Route line */
+  --mk-route-color: var(--mk-wine);
+  --mk-route-width: 4.5px; /* At a 1600px map artboard; scale with the map. */
+  --mk-route-dash: 1.2 11; /* Short dash, long gap → dotted */
+  --mk-route-cap: round;
+  --mk-route-origin-r: 9px; /* Filled origin (משם) */
+  --mk-route-dest-r: 13px; /* Ring destination (לכאן) */
+  --mk-route-dest-inner-r: 4.5px;
+  /* Second origin line (locked): same wine and dash, 75% width, drawn after the main route, ends at the same arrival ring. */
+  --mk-route-second-scale: 0.75;
+  --mk-route-second-width: calc(var(--mk-route-width) * var(--mk-route-second-scale));
+
+  /* Motion — slow, dignified, ink-and-paper. No bounce. See ILLUSTRATION_AND_MOTION.md */
+  --mk-ease-ink: cubic-bezier(0.22, 0.61, 0.36, 1); /* most UI and draws */
+  --mk-ease-paper: cubic-bezier(0.45, 0.02, 0.2, 1); /* slower start, ink on paper */
+  --mk-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --mk-duration-micro: 180ms; /* hover, focus, button */
+  --mk-duration-short: 320ms; /* small UI fade / settle. NOT used on the keepsake lid. */
+  --mk-duration-medium: 700ms; /* pin drop, photo place, chapter crossfade */
+  --mk-duration-long: 1400ms; /* title card; keepsake lid rotation ONLY — no fade */
+  --mk-duration-route: 1800ms; /* route-line drawing */
+  --mk-duration-reveal: 2400ms; /* ink-spread map reveal, film intro */
+  --mk-stagger: 90ms;
+  --mk-reveal-distance: 12px; /* scroll-rise, never more */
+
+  /* Illustration stroke language (at a 160–240px artboard; scale with the mark) */
+  --mk-illu-hair: 0.7px;
+  --mk-illu-thin: 1.1px;
+  --mk-illu-body: 1.5px;
+  --mk-illu-emphasis: 2px;
+  --mk-illu-hatch: 3.2px;
+  --mk-illu-hatch-width: 0.65px;
+}
+
+/* Helpers */
+.mk-page {
+  background: var(--mk-paper);
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-size-body);
+  line-height: var(--mk-leading-body);
+  direction: rtl;
+}
+
+.mk-h1,
+.mk-h2,
+.mk-h3 {
+  font-family: var(--mk-font-headline);
+  font-weight: var(--mk-weight-black);
+  line-height: var(--mk-leading-headline);
+  color: var(--mk-ink);
+}
+
+.mk-latin {
+  font-family: var(--mk-font-latin);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: var(--mk-tracking-latin);
+  color: var(--mk-gold);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.mk-btn-primary {
+  background: var(--mk-ink);
+  color: var(--mk-on-ink);
+  font-family: var(--mk-font-headline);
+  font-weight: var(--mk-weight-bold);
+  border: none;
+  outline: 1px solid var(--mk-gold);
+  outline-offset: -6px;
+  border-radius: var(--mk-radius-none);
+  padding: 0 44px;
+  min-height: 72px;
+}
+
+.mk-frame {
+  background: var(--mk-paper);
+  border: 1.5px solid var(--mk-ink);
+  outline: 1px solid var(--mk-gold);
+  outline-offset: -8px;
+  border-radius: var(--mk-radius-none);
+}
+
+
+/* Russian (LTR). The document flips to ltr; the type stack swaps to the Cyrillic pair. */
+:lang(ru) {
+  --mk-font-headline: var(--mk-font-headline-ru);
+  --mk-font-body: var(--mk-font-body-ru);
+  --mk-leading-body: var(--mk-leading-body-ru);
+}
+.mk-page:lang(ru),
+html:lang(ru) .mk-page {
+  direction: ltr;
+}
+:lang(ru) .mk-h1 {
+  font-weight: var(--mk-weight-headline-ru-h1);
+}
+:lang(ru) .mk-h2,
+:lang(ru) .mk-h3 {
+  font-weight: var(--mk-weight-bold);
+}
+/* Amatic SC (city names, years, chips) has Cyrillic and keeps its role. */
+:lang(ru) .mk-display,
+:lang(ru) .mk-chip {
+  font-family: var(--mk-font-display);
+}
+/* Latin tagline stays Latin, isolated, with its own tracking. */
+:lang(ru) .mk-latin {
+  letter-spacing: var(--mk-tracking-latin);
+}

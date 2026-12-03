@@ -1,0 +1,4 @@
+# Rebuildable output (pnpm --filter @fj/design-system build / shots)
+/lib/
+/docs-site/
+/screenshots/

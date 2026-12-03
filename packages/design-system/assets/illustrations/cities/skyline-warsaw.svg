@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: ורשה</title><desc>Warsaw as townhouses on a river and one slim historic spire. Architecture only.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <line class="water" x1="8" y1="112" x2="80" y2="112" stroke-width="1.1"/>
+  <line class="water" x1="12" y1="120" x2="72" y2="120" stroke-width="0.7"/>
+  <!-- terrace of townhouses -->
+  <rect class="ink" x="48" y="58" width="32" height="54" stroke-width="1.1"/>
+  <path class="ink" d="M48 58 L64 44 L80 58" stroke-width="1.1"/>
+  <rect class="ink" x="84" y="50" width="36" height="62" stroke-width="1.1"/>
+  <path class="ink" d="M84 50 L102 34 L120 50" stroke-width="1.1"/>
+  <rect class="ink" x="124" y="62" width="30" height="50" stroke-width="1.1"/>
+  <path class="ink" d="M124 62 L139 50 L154 62" stroke-width="1.1"/>
+  <!-- windows, a quiet grid -->
+  <path class="ink" d="M56 70 h8 v8 h-8 z M68 70 h8 v8 h-8 z M56 86 h8 v8 h-8 z M68 86 h8 v8 h-8 z" stroke-width="0.7"/>
+  <path class="ink" d="M92 62 h10 v10 h-10 z M108 62 h8 v10 h-8 z M92 82 h10 v10 h-10 z M108 82 h8 v10 h-8 z" stroke-width="0.7"/>
+  <path class="ink" d="M132 74 h10 v10 h-10 z M144 74 h6 v10 h-6 z" stroke-width="0.7"/>
+  <!-- slim historic spire, not a logo of a single building -->
+  <path class="ink" d="M168 112 V48 H180 V112" stroke-width="1.1"/>
+  <path class="ink" d="M168 48 L174 22 L180 48" stroke-width="1.1"/>
+  <circle class="ink" cx="174" cy="22" r="2.2" stroke-width="0.7"/>
+  <line class="ink" x1="8" y1="112" x2="232" y2="112" stroke-width="1.5"/>
+
+</svg>
