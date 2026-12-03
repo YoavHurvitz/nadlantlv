@@ -49,7 +49,7 @@ export function yearOf(fields: FieldsValue): {
   if (!trimmed) return { year: null, label: "", error: false };
   if (!/^\d{4}$/.test(trimmed)) return { year: null, label: trimmed, error: true };
   const year = Number(trimmed);
-  if (year < 1700 || year > 2100) return { year: null, label: trimmed, error: true };
+  if (year < 1700 || year > 2026) return { year: null, label: trimmed, error: true };
   return { year, label: trimmed, error: false };
 }
 

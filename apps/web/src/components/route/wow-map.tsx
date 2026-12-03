@@ -105,6 +105,17 @@ export function WowMap({ title, station }: { title: string; station: string }) {
   }, [view, step]);
 
   useEffect(() => {
+    if (view !== "result" || window.innerWidth > 760) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fix = document.querySelector(".wow-fix");
+    if (!fix) return;
+    const overflow = fix.getBoundingClientRect().bottom - window.innerHeight;
+    if (overflow > 0) {
+      window.scrollBy({ top: overflow + 12, behavior: reduce ? "auto" : "smooth" });
+    }
+  }, [view]);
+
+  useEffect(() => {
     const query = window.matchMedia("(max-width: 760px)");
     const apply = () => setNarrow(query.matches);
     const frame = requestAnimationFrame(apply);
@@ -141,7 +152,7 @@ export function WowMap({ title, station }: { title: string; station: string }) {
     if (decade) return decade;
     if (!/^\d{4}$/.test(yearText.trim())) return null;
     const year = Number(yearText.trim());
-    return year >= 1700 && year <= 2100 ? year : null;
+    return year >= 1700 && year <= 2026 ? year : null;
   }
 
   function livePoints(): MapPoint[] {
@@ -211,7 +222,7 @@ export function WowMap({ title, station }: { title: string; station: string }) {
       return;
     }
     if (yearText.trim() && yearNumber() == null && !decade) {
-      setError("שנה בין 1700 ל־2100, או בחרו עשור.");
+      setError("שנה בין 1700 ל־2026, או בחרו עשור.");
       return;
     }
     setError(null);
@@ -372,6 +383,11 @@ export function WowMap({ title, station }: { title: string; station: string }) {
             onSubmit={(event) => {
               event.preventDefault();
               if (narrow && step < 2) {
+                if (step === 1 && yearText.trim() && yearNumber() == null && !decade) {
+                  setError("שנה בין 1700 ל־2026, או בחרו עשור.");
+                  return;
+                }
+                setError(null);
                 setStep((value) => value + 1);
                 return;
               }
