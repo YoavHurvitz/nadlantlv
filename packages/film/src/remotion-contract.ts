@@ -5,6 +5,8 @@ import type { Storyboard } from "./story.ts";
  * The original template's composition id is FamilyStory, 1920×1080, 30 fps.
  * Rendering needs Remotion, ffmpeg, and a company license once the organization
  * passes the size threshold: https://www.remotion.dev/license
+ * The composition id is FamilyStory (MapStory). Its props are the emitted
+ * story, routes, places, meta, and timeline JSON.
  */
 export const REMOTION_COMPOSITION = {
   id: "FamilyStory",

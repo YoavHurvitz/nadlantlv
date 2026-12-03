@@ -43,8 +43,8 @@ export async function narrateStoryboard(
   const fps = REMOTION_COMPOSITION.fps;
   const scenes: SceneTimeline[] = [];
   let cursor = 0;
-  for (const [index, scene] of board.scenes.entries()) {
-    const card = index === 0 || scene.kind === "credits";
+  for (const scene of board.scenes) {
+    const card = Boolean(scene.card) || scene.kind === "credits";
     let t = LEAD + (card ? CARD_LEAD : 0);
     const lines: TimelineLine[] = [];
     for (const say of scene.say) {
