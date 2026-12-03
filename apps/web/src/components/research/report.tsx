@@ -155,9 +155,19 @@ export function ResearchReport({ familyId }: { familyId: string | null }) {
           return <li key={question.key}>{copyFor(question, lang).q}</li>;
         })}
       </ul>
-      <Link className="rq-ghost" href={`/journey/findings?family=${draft.familyId ?? ""}`}>
-        {t("backFindings")}
-      </Link>
+      <div className="rq-links">
+        <Link className="rq-primary" href={`/upload?family=${draft.familyId ?? ""}`}>
+          {t("toAlbum")}
+        </Link>
+        <Link className="rq-ghost" href={`/journey/findings?family=${draft.familyId ?? ""}`}>
+          {t("backFindings")}
+        </Link>
+        {draft.familyId ? (
+          <Link className="rq-ghost" href={`/journey/${draft.familyId}/report`}>
+            {t("toSources")}
+          </Link>
+        ) : null}
+      </div>
     </section>
   );
 }

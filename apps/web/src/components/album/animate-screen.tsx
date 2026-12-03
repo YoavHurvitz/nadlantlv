@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AiPill, useReducedMotion } from "@fj/design-system";
 
+import { Link } from "@/i18n/navigation";
+
 import { FramedPhoto } from "./framed-photo";
 import { KitMark } from "./kit-mark";
 import { displayUrl, isVideo, type AlbumMarks, type AlbumPhoto } from "./types";
@@ -18,12 +20,14 @@ export function AnimateScreen({
   marks,
   photos,
   loaded,
+  familyId,
   onAnimate,
   onMotion,
 }: {
   marks: AlbumMarks;
   photos: AlbumPhoto[];
   loaded: boolean;
+  familyId: string | null;
   onAnimate: (id: string, retry: boolean) => Promise<void>;
   onMotion: (id: string, motion: "still" | "approved") => void;
 }) {
@@ -69,6 +73,12 @@ export function AnimateScreen({
         <div className="album-stage">
           <KitMark svg={marks.success} className="kit-svg" />
         </div>
+        <Link
+          className="album-primary"
+          href={familyId ? `/checkout?family=${familyId}` : "/checkout"}
+        >
+          {t("toCheckout")}
+        </Link>
       </div>
     );
   }

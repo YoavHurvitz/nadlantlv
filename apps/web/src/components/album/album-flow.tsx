@@ -90,6 +90,7 @@ export function AlbumFlow({
       marks={marks}
       photos={album.photos}
       loaded={album.loaded}
+      familyId={album.familyId}
       onAnimate={async (id, retry) => {
         await album.requestAnimate(id, retry);
       }}

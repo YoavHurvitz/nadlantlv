@@ -349,6 +349,44 @@ textarea.rq-field {
   border: 0;
 }
 
+.offer-grid {
+  display: grid;
+  gap: var(--mk-space-4);
+}
+
+.offer-grid .mkds-card {
+  height: 100%;
+  cursor: pointer;
+}
+
+.offer-grid .mkds-card.is-locked {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.offer-mark {
+  width: 88px;
+  height: auto;
+}
+
+.offer-price {
+  margin: 0 0 var(--mk-space-2);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.offer-line {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.offer-gap {
+  margin: 0;
+  padding: var(--mk-space-3);
+  border: 1.5px dashed var(--mk-sepia);
+  color: var(--mk-sepia);
+}
+
 html.reduce-motion .rq-crawl path {
   animation: none;
 }

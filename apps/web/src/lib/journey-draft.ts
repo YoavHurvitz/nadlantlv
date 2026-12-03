@@ -8,6 +8,8 @@ import { useSyncExternalStore } from "react";
 import type { FamilyAnswer, FamilyTree, QuestionLang } from "@fj/research";
 import { isQuestionKey, questionByKey } from "@fj/research";
 
+import { isOfferId, type OfferId } from "@/lib/offers";
+
 export const DRAFT_KEY = "fj-journey-draft";
 
 export type JourneyDraft = {
@@ -25,6 +27,16 @@ export type JourneyDraft = {
   /** Confirmed family tree. Absent until the buyer confirms screen 2.25. */
   tree?: FamilyTree | null;
   treeConfirmed?: boolean;
+  /** Screen 1.2. Defaults to the album when missing. */
+  offer?: OfferId;
+  /** Screen 2.1. A relation, not a name sent to search. */
+  relation?: string;
+  occasion?: string;
+  surprise?: boolean;
+  /** Screen 10.1. Kept in this browser. Never a card number. */
+  address?: string;
+  abroad?: boolean;
+  orderSavedAt?: string | null;
 };
 
 export function emptyDraft(lang: QuestionLang): JourneyDraft {
@@ -61,7 +73,15 @@ export function readDraft(): JourneyDraft | null {
   }
   try {
     const parsed = JSON.parse(raw) as JourneyDraft;
-    cachedDraft = parsed && Array.isArray(parsed.answers) ? parsed : null;
+    if (!parsed || !Array.isArray(parsed.answers)) {
+      cachedDraft = null;
+    } else {
+      cachedDraft = {
+        ...parsed,
+        offer: isOfferId(parsed.offer) ? parsed.offer : undefined,
+        consent: parsed.consent === true,
+      };
+    }
   } catch {
     cachedDraft = null;
   }

@@ -242,6 +242,14 @@ export function FamilyReport({
         )}
       </section>
       <p className="report-note">{t("namesStay")}</p>
+      <div className="report-next">
+        <Link href={`/upload?family=${view.familyId}`} className="btn btn-primary">
+          {t("toAlbum")}
+        </Link>
+        <Link href={`/journey/report?family=${view.familyId}`} className="btn btn-secondary">
+          {t("told")}
+        </Link>
+      </div>
     </article>
   );
 }

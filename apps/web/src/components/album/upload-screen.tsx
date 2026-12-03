@@ -141,6 +141,11 @@ export function UploadScreen({
         <p className="album-note">{t("needMore", { count: MIN_PHOTOS - count })}</p>
       ) : null}
       <p className="album-note">{t("family")}</p>
+      {familyId ? (
+        <Link className="album-ghost" href={`/journey/invite?family=${familyId}`}>
+          {t("askFamily")}
+        </Link>
+      ) : null}
     </div>
   );
 }

@@ -2,7 +2,6 @@
 /* eslint-disable @next/next/no-img-element */
 import {
   AiPill,
-  EnvelopeStamp,
   KeepsakeReveal,
   PhotoFrameMark,
   RouteWaypoints,
@@ -12,9 +11,12 @@ import {
 
 import { HeroMap, JourneyStrip, LandingReveals, Ornament } from "@/components/landing-motion";
 import { SiteHeader } from "@/components/site-header";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { Link } from "@/i18n/navigation";
+import { OFFERS } from "@/lib/offers";
 
-export function Landing({ connected }: { connected: boolean }) {
+export function Landing() {
+  const film = OFFERS[0]!;
+  const album = OFFERS[1]!;
   return (
     <div className="landing" lang="he" dir="rtl">
       <a className="skip" href="#main">
@@ -45,9 +47,9 @@ export function Landing({ connected }: { connected: boolean }) {
               ולמזכרת שנשארים במשפחה.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#waitlist">
-                לשמור מקום
-              </a>
+              <Link className="btn btn-primary" href="/journey">
+                בואו נתחיל
+              </Link>
               <a className="btn btn-secondary" href="#example">
                 צפו בדוגמה
               </a>
@@ -104,7 +106,7 @@ export function Landing({ connected }: { connected: boolean }) {
                 <span className="step-num">04</span>
                 <h3>המזכרת</h3>
                 <p>
-                  ספר בד, הדפס של המפה, וכרטיס עם קישור לסרט — נשלחים הביתה, כדי שהדרך תישאר בידיים
+                  אלבום מודפס בכריכת בד, וכרטיס עם קישור לסרט — נשלחים הביתה, כדי שהדרך תישאר בידיים
                   שלכם.
                 </p>
               </li>
@@ -174,14 +176,11 @@ export function Landing({ connected }: { connected: boolean }) {
               <p>אותה מפה, בלי המסך. משהו שאפשר להחזיק, לפתוח בערב שישי, ולהעביר הלאה.</p>
               <ul className="keep-list">
                 <li>
-                  <strong>הספר.</strong> כריכת בד כחולה, עם הטבעת זהב של החותם והשם.
+                  <strong>האלבום.</strong> 24 עמודים, כריכת בד כחולה, עם הטבעת זהב של החותם והשם.
                 </li>
                 <li>
-                  <strong>ההדפס.</strong> מפת הדרך של המשפחה, ממוסגרת, בלי ממשק — רק הנייר והדיו.
-                </li>
-                <li>
-                  <strong>הכרטיס.</strong> קישור לסרט, כדי שהתמונות יישארו קרובות גם אחרי שהספר על
-                  המדף.
+                  <strong>הכרטיס.</strong> QR וקישור לסרט, כדי שהתמונות יישארו קרובות גם אחרי
+                  שהאלבום על המדף.
                 </li>
               </ul>
               <KeepsakeReveal
@@ -194,22 +193,31 @@ export function Landing({ connected }: { connected: boolean }) {
               <div className="frame">
                 <img
                   src="/landing/keepsake.png"
-                  alt="המזכרת: ספר בד כחול עם הטבעת זהב, הדפס ממוסגר של מפת הדרך, וכרטיס עם קוד לצפייה בסרט"
+                  alt="איור של אלבום בד וכרטיס. ההדפס הממוסגר וחותם השעווה שבאיור אינם כלולים בחבילה."
                   width={1600}
                   height={1000}
                 />
               </div>
+              <p className="caption">
+                בחבילה: אלבום מודפס וכרטיס עם קישור לסרט. ההדפס הממוסגר וחותם השעווה שבאיור אינם
+                כלולים.
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="section waitlist" id="waitlist" aria-labelledby="wait-title">
+        <section className="section waitlist" id="start" aria-labelledby="start-title">
           <div className="wrap-narrow">
             <div className="wait-panel mk-reveal">
-              <EnvelopeStamp className="wait-mark" size={96} />
-              <h2 id="wait-title">בואו נשמור את הסיפור שלהם.</h2>
-              <p className="lede">כשהמפות ייפתחו, נכתוב אליכם. בלי רעש, בלי הבטחות מיותרות.</p>
-              <WaitlistForm connected={connected} />
+              <StateKeepsakeBox className="wait-mark" size={96} />
+              <h2 id="start-title">בואו נתחיל.</h2>
+              <p className="lede">
+                סרט בלבד ₪{film.shekel}, או סרט ואלבום מודפס של {album.pages} עמודים בכריכת בד עם
+                קישור לסרט ₪{album.shekel}. משלוח בישראל כלול באלבום.
+              </p>
+              <Link className="btn btn-primary" href="/journey">
+                בואו נתחיל
+              </Link>
             </div>
           </div>
         </section>

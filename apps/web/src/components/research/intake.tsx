@@ -12,6 +12,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { questionByKey, type QuestionLang, type RouteHints } from "@fj/research";
 
+import { OfferStep, WhoStep } from "@/components/offer/start";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   answersForSave,
@@ -22,6 +23,7 @@ import {
   yearOrNull,
   type JourneyDraft,
 } from "@/lib/journey-draft";
+import { offerById } from "@/lib/offers";
 
 import { QuestionFields } from "./question-fields";
 import { TreeUpload } from "./tree-upload";
@@ -37,7 +39,9 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
   const t = useTranslations("Research");
   const locale = asLang(useLocale());
   const router = useRouter();
-  const [step, setStep] = useState<"names" | "tree" | "route" | "done">("names");
+  const [step, setStep] = useState<"offer" | "who" | "names" | "tree" | "route" | "done">(
+    familyId ? "done" : "offer",
+  );
   const [draft, setDraft] = useState<JourneyDraft>(() => ({
     ...emptyDraft(locale),
     familyId: familyId ?? undefined,
@@ -120,6 +124,36 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
     setDraft(next);
     setStep("done");
     router.replace(`/journey?family=${body.familyId}`);
+  }
+
+  if (step === "offer") {
+    return (
+      <OfferStep
+        value={draft.offer}
+        onChange={(offer) => update({ offer })}
+        onContinue={() => {
+          const next = { ...draft, offer: offerById(draft.offer).id };
+          writeDraft(next);
+          setDraft(next);
+          setStep("who");
+        }}
+      />
+    );
+  }
+
+  if (step === "who") {
+    return (
+      <WhoStep
+        relation={draft.relation ?? ""}
+        occasion={draft.occasion ?? ""}
+        surprise={draft.surprise === true}
+        onChange={(partial) => update(partial)}
+        onContinue={() => {
+          writeDraft(draft);
+          setStep("names");
+        }}
+      />
+    );
   }
 
   if (step === "names") {
@@ -205,11 +239,8 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
           </svg>
         </div>
         <div className="rq-links">
-          <Link className="rq-primary" href={`/journey/map?family=${draft.familyId ?? ""}`}>
-            {t("toMap")}
-          </Link>
-          <Link className="rq-ghost" href={`/journey/findings?family=${draft.familyId ?? ""}`}>
-            {t("toFindings")}
+          <Link className="rq-primary" href={`/journey/findings?family=${draft.familyId ?? ""}`}>
+            {t("toQuestions")}
           </Link>
           <Link className="rq-ghost" href={`/journey/invite?family=${draft.familyId ?? ""}`}>
             {t("toInvite")}
