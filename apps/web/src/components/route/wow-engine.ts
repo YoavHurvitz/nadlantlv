@@ -66,6 +66,7 @@ type Pin = {
   at: number;
   el: HTMLDivElement;
   label: HTMLDivElement;
+  leader: HTMLDivElement;
 };
 
 type Leg = {
@@ -150,7 +151,7 @@ export function mountWowEngine(els: Els, hooks: WowHooks): WowEngine {
     });
     for (const point of placed) {
       const pin = makePin(point);
-      els.layer.append(pin.el, pin.label);
+      els.layer.append(pin.el, pin.leader, pin.label);
       scene.pins.push(pin);
     }
     for (let i = 0; i < placed.length - 1; i += 1) {
@@ -247,6 +248,7 @@ export function mountWowEngine(els: Els, hooks: WowHooks): WowEngine {
       zoom,
       stage.width,
       stage.height,
+      mobile() ? free.y1 : stage.height,
     );
     els.cam.style.transform = `translate3d(${(focal.x - covered.cx * covered.z).toFixed(2)}px, ${(focal.y - covered.cy * covered.z).toFixed(2)}px, 0) scale(${covered.z.toFixed(4)})`;
     const cam = covered;
@@ -348,6 +350,7 @@ function empty(root: SVGGElement): Scene {
 function clear(scene: Scene) {
   for (const pin of scene.pins) {
     pin.el.remove();
+    pin.leader.remove();
     pin.label.remove();
   }
   for (const leg of scene.legs) {
@@ -384,7 +387,9 @@ function makePin(point: {
     year.textContent = point.year;
     label.append(year);
   }
-  return { ...point, at: 0, el, label };
+  const leader = document.createElement("div");
+  leader.className = "wow-leader";
+  return { ...point, at: 0, el, label, leader };
 }
 
 function makeLeg(
@@ -462,13 +467,16 @@ function coverSheet(
   z: number,
   stageW: number,
   stageH: number,
+  coverBottom: number,
 ) {
   const minZ = Math.max(stageW / BOARD.w, stageH / BOARD.h, 0.2);
   const zz = Math.max(z, minZ);
   const minCx = focal.x / zz;
   const maxCx = (focal.x - stageW) / zz + BOARD.w;
   const minCy = focal.y / zz;
-  const maxCy = (focal.y - stageH) / zz + BOARD.h;
+  // On a phone the card covers the bottom of the stage. The sheet only has to
+  // reach that edge, so a southern stop can sit in the map above the card.
+  const maxCy = (focal.y - coverBottom) / zz + BOARD.h;
   return {
     z: zz,
     cx: clamp(cx, Math.min(minCx, maxCx), Math.max(minCx, maxCx)),
@@ -515,7 +523,7 @@ function drawScene(
       leg.head.style.transform = `translate3d(${at.x}px, ${at.y}px, 0)`;
     }
   }
-  const placed: { x: number; y: number; width: number; height: number; le: number }[] = [];
+  const placed: PlacedLabel[] = [];
   scene.pins.forEach((pin) => {
     const p = still && clock >= pin.at ? 1 : clamp((clock - pin.at) / routeDraw.dotMs, 0, 1);
     const e = inkEase(p);
@@ -538,8 +546,9 @@ function drawScene(
     const height = Math.max(box.height, 36);
     const dir = labelDir(pin);
     const off = pin.kind === "dest" ? 22 : 16;
+    const inland = /חיפה|Haifa/i.test(pin.name) ? 12 : 0;
     const lx = clamp(
-      at.x + dir[0] * (off + width / 2) - width / 2,
+      at.x + dir[0] * (off + width / 2) - width / 2 + inland,
       free.x0 + 6,
       Math.max(free.x0 + 6, free.x1 - width - 6),
     );
@@ -548,14 +557,16 @@ function drawScene(
       free.y0 + 6,
       Math.max(free.y0 + 6, free.y1 - height - 6),
     );
-    placed.push({ x: lx, y: ly, width, height, le });
+    placed.push({ x: lx, y: ly, width, height, le, pinX: at.x, pinY: at.y });
   });
-  if (free.x1 - free.x0 < 520) separateLabels(placed, free);
+  const narrow = free.x1 - free.x0 < 520;
+  if (narrow) separateLabels(placed, free);
   placed.forEach((label, i) => {
     const pin = scene.pins[i];
     if (!pin) return;
     pin.label.style.opacity = String(label.le * opacity);
     pin.label.style.transform = `translate3d(${label.x.toFixed(1)}px, ${(label.y + (1 - label.le) * routeDraw.labelRisePx).toFixed(1)}px, 0)`;
+    placeLeader(pin.leader, label, label.le * opacity, narrow);
   });
 
   function screen(x: number, y: number) {
@@ -565,6 +576,7 @@ function drawScene(
 
 /** Land side of the pin. Aden sits south-east, off Sana'a's caption. */
 function labelDir(pin: Pin): [number, number] {
+  if (/קזבלנקה|Casablanca/i.test(pin.name)) return [0.9, -0.25];
   if (/צנעא|Sana/i.test(pin.name)) return [1, -0.2];
   if (/חיפה|Haifa/i.test(pin.name)) return [0.65, 0.9];
   if (/עדן|Aden/i.test(pin.name)) return [0.45, 1];
@@ -573,18 +585,33 @@ function labelDir(pin: Pin): [number, number] {
   return [0, -1];
 }
 
-function boxesClose(
-  a: { x: number; y: number; width: number; height: number },
-  b: { x: number; y: number; width: number; height: number },
-) {
+type PlacedLabel = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  le: number;
+  pinX: number;
+  pinY: number;
+};
+
+const LABEL_REACH = 60;
+
+function boxesClose(a: PlacedLabel, b: PlacedLabel) {
   const horiz = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
   const vert = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
   return horiz > -28 && vert > -18;
 }
 
-/** On a narrow map, push a colliding caption south, then east, until the two read apart. */
+function withinReach(label: PlacedLabel, x: number, y: number) {
+  const dx = x + label.width / 2 - label.pinX;
+  const dy = y + label.height / 2 - label.pinY;
+  return Math.hypot(dx, dy) <= LABEL_REACH;
+}
+
+/** On a narrow map, separate captions without walking them off their pins. */
 function separateLabels(
-  placed: { x: number; y: number; width: number; height: number }[],
+  placed: PlacedLabel[],
   free: { x0: number; x1: number; y0: number; y1: number },
 ) {
   for (let pass = 0; pass < 4; pass += 1) {
@@ -595,11 +622,16 @@ function separateLabels(
       for (let j = 0; j < i; j += 1) {
         const other = placed[j];
         if (!other || !boxesClose(label, other)) continue;
-        const roomBelow = free.y1 - label.height - 4 - label.y;
-        const roomAbove = other.y - (free.y0 + 4);
-        if (roomBelow > 18) label.y += Math.min(label.height + 10, roomBelow);
-        else if (roomAbove > 18) other.y -= Math.min(other.height + 10, roomAbove);
-        else label.x += Math.max(36, label.width * 0.6);
+        const south = { x: label.x, y: label.y + Math.min(label.height + 8, 28) };
+        const east = { x: label.x + 28, y: label.y };
+        const west = { x: label.x - 28, y: label.y };
+        const next = [south, east, west].find(
+          (spot) => withinReach(label, spot.x, spot.y) && !boxesClose({ ...label, ...spot }, other),
+        );
+        if (next) {
+          label.x = next.x;
+          label.y = next.y;
+        }
         label.x = clamp(label.x, free.x0 + 4, Math.max(free.x0 + 4, free.x1 - label.width - 4));
         label.y = clamp(label.y, free.y0 + 4, Math.max(free.y0 + 4, free.y1 - label.height - 4));
         moved = true;
@@ -607,4 +639,26 @@ function separateLabels(
     }
     if (!moved) break;
   }
+  for (const label of placed) {
+    const dx = label.x + label.width / 2 - label.pinX;
+    const dy = label.y + label.height / 2 - label.pinY;
+    const dist = Math.hypot(dx, dy);
+    if (dist <= LABEL_REACH) continue;
+    const scale = LABEL_REACH / dist;
+    label.x = label.pinX + dx * scale - label.width / 2;
+    label.y = label.pinY + dy * scale - label.height / 2;
+  }
+}
+
+function placeLeader(leader: HTMLDivElement, label: PlacedLabel, opacity: number, narrow: boolean) {
+  const dx = label.x + label.width / 2 - label.pinX;
+  const dy = label.y + label.height / 2 - label.pinY;
+  const dist = Math.hypot(dx, dy);
+  if (!narrow || dist < 48 || opacity < 0.05) {
+    leader.style.opacity = "0";
+    return;
+  }
+  leader.style.opacity = String(Math.min(opacity, 0.55));
+  leader.style.width = `${dist.toFixed(1)}px`;
+  leader.style.transform = `translate3d(${label.pinX.toFixed(1)}px, ${label.pinY.toFixed(1)}px, 0) rotate(${Math.atan2(dy, dx)}rad)`;
 }
