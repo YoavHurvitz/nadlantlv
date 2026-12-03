@@ -41,21 +41,33 @@ export function emptyDraft(lang: QuestionLang): JourneyDraft {
 
 const listeners = new Set<() => void>();
 
+/** useSyncExternalStore requires the same snapshot object until the draft changes. */
+let cachedRaw: string | null = null;
+let cachedDraft: JourneyDraft | null = null;
+
 export function readDraft(): JourneyDraft | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.sessionStorage.getItem(DRAFT_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as JourneyDraft;
-    if (!parsed || !Array.isArray(parsed.answers)) return null;
-    return parsed;
-  } catch {
+  if (typeof window === "undefined") return cachedDraft;
+  const raw = window.sessionStorage.getItem(DRAFT_KEY);
+  if (raw === cachedRaw) return cachedDraft;
+  cachedRaw = raw;
+  if (!raw) {
+    cachedDraft = null;
     return null;
   }
+  try {
+    const parsed = JSON.parse(raw) as JourneyDraft;
+    cachedDraft = parsed && Array.isArray(parsed.answers) ? parsed : null;
+  } catch {
+    cachedDraft = null;
+  }
+  return cachedDraft;
 }
 
 export function writeDraft(draft: JourneyDraft): void {
-  window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  const raw = JSON.stringify(draft);
+  cachedRaw = raw;
+  cachedDraft = draft;
+  window.sessionStorage.setItem(DRAFT_KEY, raw);
   for (const listener of listeners) listener();
 }
 

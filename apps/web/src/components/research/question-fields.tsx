@@ -113,6 +113,7 @@ export function QuestionFields({
               <input
                 className="rq-field"
                 list={`${LIST_ID}-${question.key}`}
+                aria-label={copy.q}
                 value={answer.placeId ?? ""}
                 placeholder={copy.placeholder}
                 onChange={(event) =>
@@ -165,6 +166,7 @@ export function QuestionFields({
             <input
               className="rq-field"
               inputMode="numeric"
+              aria-label={copy.q}
               value={yearText}
               placeholder="1991"
               onChange={(event) => {
@@ -184,6 +186,7 @@ export function QuestionFields({
           <label className="rq-label">
             {question.key === "q5_migrations" ? <span>{t("why")}</span> : null}
             <textarea
+              aria-label={copy.q}
               value={answer.text ?? ""}
               placeholder={copy.placeholder}
               onChange={(event) => patch({ text: event.target.value })}

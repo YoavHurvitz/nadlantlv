@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- brand-kit SVG marks, same as the atlas */
+
 /**
  * Screen 3.3. Family answers on the user's stops, sensitive questions last.
  * Archive research stays a quiet crawl. This screen does not invent a finding.
@@ -7,7 +9,6 @@
  */
 
 import { useEffect, useState } from "react";
-/* eslint-disable @next/next/no-img-element -- brand-kit SVG marks, same as the atlas */
 import { useLocale, useTranslations } from "next-intl";
 import { findingsQuestions, type FamilyAnswer, type QuestionLang } from "@fj/research";
 
