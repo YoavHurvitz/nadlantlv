@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" role="img" aria-labelledby="title">
+  <title id="title">ים וקווי מים</title><desc>Horizontal water-lines and a double engraved coastline.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <line class="water" x1="24" y1="42" x2="196" y2="42" stroke-width="0.7"/><line class="water" x1="30" y1="48" x2="200" y2="48" stroke-width="0.7"/><line class="water" x1="18" y1="54" x2="196" y2="54" stroke-width="0.7"/><line class="water" x1="24" y1="60" x2="200" y2="60" stroke-width="0.7"/><line class="water" x1="30" y1="66" x2="196" y2="66" stroke-width="0.7"/><line class="water" x1="18" y1="72" x2="200" y2="72" stroke-width="0.7"/><line class="water" x1="30" y1="84" x2="200" y2="84" stroke-width="0.7"/><line class="water" x1="18" y1="90" x2="196" y2="90" stroke-width="0.7"/><line class="water" x1="24" y1="96" x2="200" y2="96" stroke-width="0.7"/><line class="water" x1="30" y1="102" x2="196" y2="102" stroke-width="0.7"/><line class="water" x1="18" y1="108" x2="200" y2="108" stroke-width="0.7"/><line class="water" x1="24" y1="114" x2="196" y2="114" stroke-width="0.7"/><line class="water" x1="18" y1="126" x2="196" y2="126" stroke-width="0.7"/><line class="water" x1="24" y1="132" x2="200" y2="132" stroke-width="0.7"/><line class="water" x1="30" y1="138" x2="196" y2="138" stroke-width="0.7"/>
+  <!-- double coastline, east -->
+  <path class="ink" d="M206 24 C 200 50, 214 80, 198 110 S 210 150, 204 164" stroke-width="1.1"/>
+  <path class="ink" d="M214 24 C 208 50, 222 80, 206 110 S 218 150, 212 164" stroke-width="0.7"/>
+
+</svg>

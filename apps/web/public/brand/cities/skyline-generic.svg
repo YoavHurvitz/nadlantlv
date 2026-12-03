@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: עיר</title><desc>A generic city mark for any origin or stop without its own skyline: terrace houses, a civic hall with a clock, a tower, a tree, a quiet river. No landmark claimed.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  
+  <line class="water" x1="8" y1="112" x2="232" y2="112" stroke-width="1.1"/><line class="water" x1="20" y1="120" x2="214" y2="120" stroke-width="0.7"/><line class="water" x1="40" y1="128" x2="190" y2="128" stroke-width="0.7"/>
+  <line class="ink" x1="8" y1="104" x2="232" y2="104" stroke-width="1.5"/>
+  <!-- a quiet town: terrace, a civic hall with a clock, a tower, one tree -->
+  <rect class="ink" x="20" y="70" width="30" height="34" stroke-width="1.1"/><path class="ink" d="M18 70 L35 56 L52 70" stroke-width="1.1"/><path class="ink" d="M26 78 h6 v7 h-6 z M38 78 h6 v7 h-6 z M26 90 h6 v7 h-6 z M38 90 h6 v7 h-6 z" stroke-width="0.7"/>
+  <rect class="ink" x="54" y="80" width="26" height="24" stroke-width="1.1"/><path class="ink" d="M52 80 L67 68 L82 80" stroke-width="1.1"/><path class="ink" d="M60 86 h5 v6 h-5 z M71 86 h5 v6 h-5 z" stroke-width="0.7"/>
+  <rect class="ink" x="96" y="58" width="50" height="46" stroke-width="1.1"/>
+  <path class="ink" d="M92 58 H150 L121 38 Z" stroke-width="1.1"/>
+  <circle class="ink" cx="121" cy="50" r="5" stroke-width="0.7"/><path class="ink" d="M121 47 V50 L123 51.5" stroke-width="0.7"/>
+  <path class="ink" d="M101.5 104 V90 A4.5 4.5 0 0 1 110.5 90 V104" stroke-width="1.1"/><path class="ink" d="M116.5 104 V90 A4.5 4.5 0 0 1 125.5 90 V104" stroke-width="1.1"/><path class="ink" d="M131.5 104 V90 A4.5 4.5 0 0 1 140.5 90 V104" stroke-width="1.1"/>
+  <path class="ink" d="M102 66 h6 v8 h-6 z M113 66 h6 v8 h-6 z M124 66 h6 v8 h-6 z M135 66 h6 v8 h-6 z" stroke-width="0.7"/>
+  <line class="gold" x1="96" y1="62" x2="146" y2="62" stroke-width="0.7"/>
+  <rect class="ink" x="160" y="72" width="20" height="32" stroke-width="1.1"/><path class="ink" d="M158 72 L170 58 L182 72" stroke-width="1.1"/><path class="ink" d="M165 80 h4 v6 h-4 z M173 80 h4 v6 h-4 z M165 91 h4 v6 h-4 z M173 91 h4 v6 h-4 z" stroke-width="0.7"/>
+  <rect class="ink" x="186" y="46" width="14" height="58" stroke-width="1.1"/><path class="ink" d="M184 46 L193 30 L202 46" stroke-width="1.1"/>
+  <path class="ink" d="M190 58 V64 M196 58 V64 M190 74 V80 M196 74 V80" stroke-width="0.7"/>
+  <line class="ink" x1="218" y1="104" x2="218" y2="88" stroke-width="1.1"/>
+  <path class="ink" d="M208 80 C 206 68, 214 62, 220 66 C 228 62, 234 72, 228 80 C 226 88, 210 88, 208 80 Z" stroke-width="1.1"/>
+
+  
+
+</svg>

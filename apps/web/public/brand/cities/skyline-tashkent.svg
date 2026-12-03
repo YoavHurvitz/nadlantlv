@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: טשקנט</title><desc>Tashkent as the TV tower, a ribbed circular circus hall, and a row of plane trees along a canal. No monuments.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  
+  <line class="water" x1="8" y1="118" x2="232" y2="118" stroke-width="1.1"/><line class="water" x1="30" y1="126" x2="200" y2="126" stroke-width="0.7"/>
+  <line class="ink" x1="8" y1="112" x2="232" y2="112" stroke-width="1.5"/>
+  <!-- TV tower: splayed legs, shaft, three-tier pod, mast -->
+  <path class="ink" d="M100 112 L116 62 M140 112 L124 62" stroke-width="1.1"/>
+  <path class="ink" d="M106 94 L134 94 M110 82 L130 82 M113 72 L127 72" stroke-width="0.7"/>
+  <path class="ink" d="M106 94 L130 82 M134 94 L110 82 M110 82 L127 72 M130 82 L113 72" stroke-width="0.5"/>
+  <rect class="ink" x="117" y="14" width="6" height="48" stroke-width="1.1"/>
+  <rect class="ink" x="108" y="38" width="24" height="7" stroke-width="1.1"/><rect class="ink" x="112" y="45" width="16" height="5" stroke-width="1.1"/><rect class="ink" x="112" y="33" width="16" height="5" stroke-width="1.1"/>
+  <line class="ink" x1="120" y1="14" x2="120" y2="2" stroke-width="1.1"/>
+  <path class="ink" d="M117 24 H123 M117 20 H123" stroke-width="0.7"/>
+  <line class="gold" x1="108" y1="41" x2="132" y2="41" stroke-width="0.7"/>
+  <!-- circular modernist circus hall, ribbed -->
+  <path class="ink" d="M20 112 V98 C 20 72, 80 72, 80 98 V112" stroke-width="1.1"/>
+  <defs><clipPath id="circus"><path d="M20 112 V98 C 20 72, 80 72, 80 98 V112 Z"/></clipPath></defs>
+  <g clip-path="url(#circus)"><path class="ink" d="M50 70 L24 100" stroke-width="0.7"/><path class="ink" d="M50 70 L34 100" stroke-width="0.7"/><path class="ink" d="M50 70 L42 100" stroke-width="0.7"/><path class="ink" d="M50 70 L50 100" stroke-width="0.7"/><path class="ink" d="M50 70 L58 100" stroke-width="0.7"/><path class="ink" d="M50 70 L66 100" stroke-width="0.7"/><path class="ink" d="M50 70 L76 100" stroke-width="0.7"/></g>
+  <line class="ink" x1="20" y1="98" x2="80" y2="98" stroke-width="0.7"/>
+  <path class="ink" d="M45 112 V104 A5 5 0 0 1 55 104 V112" stroke-width="1.1"/>
+  <!-- plane trees -->
+  <line class="ink" x1="168" y1="112" x2="168" y2="94" stroke-width="1.1"/><path class="ink" d="M156 88 C154 76, 166 72, 168 76 C172 70, 184 76, 180 88 C178 96, 158 96, 156 88 Z" stroke-width="1.1"/><line class="ink" x1="196" y1="112" x2="196" y2="94" stroke-width="1.1"/><path class="ink" d="M184 88 C182 76, 194 72, 196 76 C200 70, 212 76, 208 88 C206 96, 186 96, 184 88 Z" stroke-width="1.1"/><line class="ink" x1="222" y1="112" x2="222" y2="94" stroke-width="1.1"/><path class="ink" d="M210 88 C208 76, 220 72, 222 76 C226 70, 238 76, 234 88 C232 96, 212 96, 210 88 Z" stroke-width="1.1"/>
+
+  
+
+</svg>

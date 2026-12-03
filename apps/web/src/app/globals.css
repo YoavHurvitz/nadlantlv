@@ -90,6 +90,21 @@ html {
   --mk-font-latin: var(--font-cormorant), "Cormorant Garamond", "Palatino", serif;
 }
 
+/* Russian copy. The landing page keeps its Hebrew faces via .landing[lang="he"]. */
+:lang(ru) {
+  --mk-font-headline: var(--font-pt-serif), "PT Serif", "Times New Roman", serif;
+  --mk-font-body: var(--font-source-sans), "Source Sans 3", "Helvetica Neue", sans-serif;
+  --mk-font-display: var(--font-pt-serif), "PT Serif", "Times New Roman", serif;
+  direction: ltr;
+}
+
+.landing[lang="he"] {
+  --mk-font-display: var(--font-amatic), "Amatic SC", cursive;
+  --mk-font-headline: var(--font-frank), "Frank Ruhl Libre", "Times New Roman", serif;
+  --mk-font-body: var(--font-assistant), "Assistant", "Arial Hebrew", "Helvetica Neue", sans-serif;
+  direction: rtl;
+}
+
 body {
   margin: 0;
   background: var(--mk-paper);

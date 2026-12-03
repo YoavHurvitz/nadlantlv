@@ -58,5 +58,23 @@
     "error": "Some details are missing",
     "unplaced": "No map point for: {places}",
     "kinds": "Stop kinds"
+  },
+  "Atlas": {
+    "title": "The journey is starting to take shape",
+    "body": "Add a stop if there was one: a city, a crossing, a port. Skip whatever is unclear.",
+    "add": "Add a stop",
+    "place": "A city or town, even by the family's name",
+    "play": "See the journey drawn",
+    "caption": "This is {name}'s journey. Next we add the faces.",
+    "photos": "Add photos",
+    "replay": "See it again",
+    "stops": "Stops",
+    "years": "Years",
+    "representative": "A representative route, not the exact road.",
+    "second": "Second origin",
+    "unplaced": "The name is kept. It has no point on the map.",
+    "empty": "The frame is ready. The route appears once there are two points.",
+    "language": "Language",
+    "home": "Misham Kan"
   }
 }
