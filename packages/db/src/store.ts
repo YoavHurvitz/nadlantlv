@@ -14,6 +14,7 @@ export interface JobStore {
   saveOriginal(input: SaveOriginalInput): Promise<string>;
   createPhotoWithJob(input: CreatePhotoInput): Promise<PhotoRecord>;
   getPhoto(id: string): Promise<PhotoRecord | null>;
+  jobsForPhoto(photoId: string): Promise<JobRecord[]>;
   claimNextJob(): Promise<JobRecord | null>;
   completeJob(jobId: string, result: unknown, photoPatch: PhotoPatch): Promise<void>;
   failJob(jobId: string, message: string): Promise<void>;

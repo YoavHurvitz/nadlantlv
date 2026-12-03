@@ -1,0 +1,131 @@
+a.mk-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.photo-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--mk-ink);
+}
+
+.photo-stage h1 {
+  margin: 0;
+  font-family: var(--mk-font-headline);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.photo-stage .photo-body {
+  margin: 0;
+  font-family: var(--mk-font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--mk-sepia);
+}
+
+.photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.photo-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  border: 1.5px solid var(--mk-ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.photo-ghost input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.photo-mark {
+  width: min(100%, 16rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--mk-parchment);
+}
+
+.photo-card img,
+.photo-card video {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  object-fit: cover;
+  filter: sepia(0.45);
+}
+
+.photo-card video {
+  filter: none;
+}
+
+.photo-caption {
+  margin: 0.4rem 0 0;
+  font-family: "Amatic SC", cursive;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.photo-ok {
+  position: absolute;
+  top: 0.4rem;
+  inset-inline-start: 0.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.photo-wait-line {
+  margin: 0;
+  font-family: var(--mk-font-headline);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--mk-ink);
+}
+
+.photo-crawl {
+  width: 8rem;
+  height: 0.4rem;
+}
+
+.photo-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--mk-sepia);
+}

@@ -23,6 +23,27 @@
     "note": "Sample route: Warsaw, Marseille, Haifa. Stops will later come from the family story.",
     "stops": "Stops"
   },
+  "Photos": {
+    "uploadTitle": "Time to open the album",
+    "uploadBody": "Photograph or choose 8–12 pictures. We keep the original, and restore it gently.",
+    "camera": "Photograph a page of the album",
+    "gallery": "Choose from the gallery",
+    "continue": "Continue with {count} photos",
+    "settling": "The photograph is settling into the frame.",
+    "error": "The line broke. You can try again.",
+    "waitTitle": "Restoring, gently",
+    "restoreTitle": "Here they are, sharper, and in color.",
+    "restoreBody": "We restored it gently. The original is kept, and you can always return to it.",
+    "before": "Before",
+    "after": "After",
+    "looksRight": "This looks right",
+    "backToOriginal": "Return to the original",
+    "stillRestoring": "The restoration is still running.",
+    "backToWait": "Back to the wait",
+    "animateTitle": "The photograph moves, gently",
+    "animateBody": "This is an interpretation, not a record. The face does not breathe.",
+    "animateWait": "Animating the photographs."
+  },
   "Upload": {
     "title": "Upload a photo",
     "help": "Without API keys the pipeline runs locally as a draft: the same photo comes back, and the page gently animates it. When a model provider is configured, the worker calls fal.ai or Replicate.",

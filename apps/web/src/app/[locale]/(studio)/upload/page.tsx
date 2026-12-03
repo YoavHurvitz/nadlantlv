@@ -1,15 +1,12 @@
 import { getTranslations } from "next-intl/server";
 
-import { UploadForm } from "@/components/upload-form";
+import { AlbumUpload } from "@/components/photos/album-upload";
 
-export default async function UploadPage() {
-  const t = await getTranslations("Upload");
+export async function generateMetadata() {
+  const t = await getTranslations("Photos");
+  return { title: t("uploadTitle") };
+}
 
-  return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-semibold">{t("title")}</h1>
-      <p className="text-sm leading-6 text-stone-600">{t("help")}</p>
-      <UploadForm />
-    </section>
-  );
+export default function UploadPage() {
+  return <AlbumUpload />;
 }

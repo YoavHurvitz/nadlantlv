@@ -136,6 +136,16 @@ export class FileJobStore implements JobStore {
     });
   }
 
+  async jobsForPhoto(photoId: string): Promise<JobRecord[]> {
+    return withLock(async () => {
+      const db = await readDb();
+      return db.jobs
+        .filter((job) => job.photoId === photoId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+        .map((job) => structuredClone(job));
+    });
+  }
+
   async claimNextJob(): Promise<JobRecord | null> {
     return withLock(async () => {
       const db = await readDb();

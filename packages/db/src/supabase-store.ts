@@ -167,6 +167,16 @@ export class SupabaseJobStore implements JobStore {
     return data ? toPhoto(data as PhotoRow) : null;
   }
 
+  async jobsForPhoto(photoId: string): Promise<JobRecord[]> {
+    const { data, error } = await this.client
+      .from("jobs")
+      .select("*")
+      .eq("photo_id", photoId)
+      .order("created_at", { ascending: true });
+    fail(error, "read photo jobs");
+    return ((data ?? []) as JobRow[]).map(toJob);
+  }
+
   async claimNextJob(): Promise<JobRecord | null> {
     const queued = await this.client
       .from("jobs")

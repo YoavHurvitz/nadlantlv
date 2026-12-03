@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מצב עיבוד — הדיו בדרך</title><desc>A closed dotted route in a gold ring. The processing loop follows the route, never a spinner.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <circle class="ink" cx="120" cy="90" r="66" stroke-width="0.7"/>
+  <circle class="gold" cx="120" cy="90" r="54" stroke-width="1.1"/>
+  <!-- route loop, the processing mark. Animate this path, never a spinner. -->
+  <path class="wine mk-process-route" d="M64 108 C 80 60, 120 50, 150 72 S 184 130, 120 132 S 70 128, 64 108"
+        stroke-width="2.0" stroke-dasharray="1.2 8" pathLength="100"/>
+  <circle class="fill-wine mk-process-dot" cx="64" cy="108" r="6"/>
+  <circle class="wine" cx="150" cy="72" r="6" stroke-width="1.5"/>
+  <circle class="wine" cx="120" cy="132" r="10" stroke-width="1.5"/>
+  <circle class="fill-wine" cx="120" cy="132" r="3"/>
+  <!-- still compass, needle does not spin -->
+  <line class="ink" x1="120" y1="74" x2="120" y2="60" stroke-width="1.1"/>
+  <circle class="ink" cx="120" cy="90" r="3" stroke-width="1.1"/>
+
+</svg>
