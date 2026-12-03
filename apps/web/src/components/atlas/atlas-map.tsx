@@ -131,6 +131,8 @@ export function AtlasMap({
       });
     };
 
+    const revealTimers: number[] = [];
+
     void (async () => {
       const maplibre = await import("maplibre-gl");
       if (cancelled || !mapNode.current) return;
@@ -153,12 +155,20 @@ export function AtlasMap({
       mapRef.current = created;
       created.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       created.touchZoomRotate.disableRotation();
-      created.on("load", () => {
-        if (cancelled) return;
+      let revealed = false;
+      const reveal = () => {
+        if (cancelled || revealed) return;
+        const width = created.getContainer().clientWidth;
+        const height = created.getContainer().clientHeight;
+        if (width < 32 || height < 32) return;
+        revealed = true;
+        created.resize();
         fit();
         paint();
         setReady(true);
-      });
+      };
+      created.on("load", reveal);
+      for (const ms of [400, 1200, 2500]) revealTimers.push(window.setTimeout(reveal, ms));
       created.on("move", paint);
       created.on("resize", () => {
         fit();
@@ -172,6 +182,7 @@ export function AtlasMap({
 
     return () => {
       cancelled = true;
+      for (const id of revealTimers) window.clearTimeout(id);
       map?.remove();
       mapRef.current = null;
       setReady(false);

@@ -623,7 +623,7 @@ html.reduce-motion .report-block {
 .report-route-line {
   fill: none;
   stroke: var(--mk-wine);
-  stroke-width: 1.6;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-dasharray: 1.2 11;
 }

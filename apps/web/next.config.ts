@@ -6,6 +6,7 @@ import path from "node:path";
 loadEnv({ path: path.resolve(process.cwd(), "../../.env") });
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
   transpilePackages: ["@fj/db", "@fj/pipeline", "@fj/film", "@fj/research"],
   turbopack: {
     rules: {
