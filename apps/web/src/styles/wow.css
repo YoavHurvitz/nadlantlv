@@ -105,6 +105,16 @@
   background: var(--mk-wine);
 }
 
+.wow-leader {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1px;
+  background: var(--mk-ink);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 .wow-lbl {
   position: absolute;
   left: 0;
