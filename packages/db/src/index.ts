@@ -10,9 +10,11 @@ export {
   journeyFormToFamilyTree,
   journeyFormToRows,
   parseJourneyForm,
+  storyFromJourney,
   type JourneyForm,
   type JourneyFormResult,
   type JourneyPlaceKind,
+  type StoryOptions,
 } from "./journey-form";
 export { createJobStore } from "./store";
 export { listResearchAnswers, saveResearchAnswers } from "./answers";
