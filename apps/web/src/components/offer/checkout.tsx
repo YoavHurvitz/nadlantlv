@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { QuestionLang } from "@fj/research";
 
 import { PackagePicker } from "@/components/offer/package-picker";
+import { RouteThumb } from "@/components/route/route-thumb";
 import {
   emptyDraft,
   readDraft,
@@ -48,7 +49,9 @@ export function Checkout({ familyId }: { familyId: string | null }) {
     <section className="rq" data-screen="10.1">
       <p className="rq-kicker">{t("screen")}</p>
       <h1 className="rq-title">{t("summaryTitle")}</h1>
+      <RouteThumb />
       <p className="rq-help">{t("summaryBody")}</p>
+      <p className="rq-note">{t("noChargeNow")}</p>
       <p className="rq-note">{t("payClosed")}</p>
       <p className="rq-note">{t("noCard")}</p>
       <PackagePicker value={offer.id} abroad={abroad} onChange={choose} />

@@ -1069,25 +1069,156 @@
   }
 }
 
-/* ── Keepsake: lid rotation only (FINAL). No opacity anywhere on the lid. ─ */
+/* ── Keepsake: a real CSS 3D box. SVG children flatten rotateX in Chrome, so the lid
+   never read as opening. Rotation only, 1400ms ease-paper. No fade on the lid. ─ */
 .mkds-keepsake {
   display: grid;
   justify-items: center;
   gap: var(--mk-space-4);
+  --box: 360px;
 }
 .mkds-keepsake__scene {
-  perspective: 700px;
+  perspective: 1100px;
+  width: var(--box);
+  height: calc(var(--box) * 380 / 360);
+  display: grid;
+  place-items: center;
 }
-.mkds-keepsake__scene svg {
-  overflow: visible;
+.mkds-keepsake__cube {
+  --w: calc(var(--box) * 220 / 360);
+  --h: calc(var(--box) * 104 / 360);
+  --d: calc(var(--box) * 150 / 360);
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(-26deg) rotateY(-34deg);
+  margin-top: calc(var(--box) * 150 / 360);
 }
+.mkds-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1.5px solid var(--mk-ink);
+  backface-visibility: hidden;
+}
+.mkds-face--front {
+  width: var(--w);
+  height: var(--h);
+  background: var(--mk-parchment);
+  transform: translateZ(calc(var(--d) / 2));
+}
+.mkds-face--back {
+  width: var(--w);
+  height: var(--h);
+  background: color-mix(in srgb, var(--mk-parchment) 72%, var(--mk-ink));
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+.mkds-face--right,
+.mkds-face--left {
+  width: var(--d);
+  height: var(--h);
+  left: calc((var(--w) - var(--d)) / 2);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--mk-paper) 0 3.2px,
+    color-mix(in srgb, var(--mk-ink) 55%, transparent) 3.2px 3.85px
+  );
+}
+.mkds-face--right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.mkds-face--left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+.mkds-face--bottom {
+  width: var(--w);
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  background: color-mix(in srgb, var(--mk-parchment) 58%, var(--mk-ink));
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+.mkds-face--content {
+  width: calc(var(--w) - var(--box) * 26 / 360);
+  height: calc(var(--d) - var(--box) * 26 / 360);
+  left: calc(var(--box) * 13 / 360);
+  top: calc((var(--h) - var(--d)) / 2 + var(--box) * 13 / 360);
+  background: var(--mk-navy-cloth);
+  border-color: var(--mk-ink);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 26px));
+  display: grid;
+  place-items: center;
+}
+.mkds-face__ring {
+  width: calc(var(--box) * 54 / 360);
+  height: calc(var(--box) * 54 / 360);
+  border-radius: 50%;
+  border: 1.5px solid var(--mk-gold-foil);
+  box-shadow:
+    inset 0 0 0 6px var(--mk-navy-cloth),
+    inset 0 0 0 7px var(--mk-gold-foil);
+}
+.mkds-face__twine {
+  position: absolute;
+  background: var(--mk-sepia);
+}
+.mkds-face--front .mkds-face__twine {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+}
+.mkds-face__twine--h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+}
+.mkds-face__twine--v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+}
+.mkds-face__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--box) * 30 / 360);
+  height: calc(var(--box) * 30 / 360);
+  margin: calc(var(--box) * -15 / 360) 0 0 calc(var(--box) * -15 / 360);
+  border-radius: 50%;
+  background: var(--mk-wine);
+  box-shadow:
+    0 0 0 3px var(--mk-paper),
+    0 0 0 4px var(--mk-gold);
+}
+.mkds-keepsake__hinge,
 .mkds-keepsake .mk-box-lid {
-  transform-box: view-box;
-  transform-origin: 50% 43%;
-  transform: rotateX(0deg);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--d) / -2)) rotateX(0deg);
+}
+.mkds-face--lid,
+.mkds-face--lid-in {
+  width: var(--w);
+  height: var(--d);
+  top: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background: var(--mk-paper);
+  border-width: 2px;
+}
+.mkds-face--lid-in {
+  transform: rotateX(90deg) rotateY(180deg);
+  background: color-mix(in srgb, var(--mk-parchment) 78%, var(--mk-paper));
 }
 .mkds-keepsake.is-open .mk-box-lid {
-  transform: rotateX(-118deg);
+  transform: translateZ(calc(var(--d) / -2)) rotateX(112deg);
   transition: transform var(--mk-duration-long) var(--mk-ease-paper);
 }
 .mkds-keepsake__inside {
@@ -1104,7 +1235,8 @@ html.reduce-motion .mkds-keepsake.is-open .mk-box-lid {
   transition: none !important;
 }
 html.reduce-motion .mkds-keepsake .mk-box-lid {
-  transform: rotateX(-118deg);
+  transform: translateZ(calc(var(--d) / -2)) rotateX(112deg);
+  transition: none !important;
 }
 html.reduce-motion :is(.mkds-waiting, .mkds-crawl) .mk-process-route {
   animation: none;
@@ -1119,7 +1251,8 @@ html.reduce-motion :is(.mkds-waiting, .mkds-crawl) .mk-process-route {
     transition: none !important;
   }
   .mkds-keepsake .mk-box-lid {
-    transform: rotateX(-118deg);
+    transform: translateZ(calc(var(--d) / -2)) rotateX(112deg);
+    transition: none !important;
   }
   :is(.mkds-waiting, .mkds-crawl) .mk-process-route {
     animation: none;

@@ -26,6 +26,7 @@ type FamilyRow = {
   people?: PersonInsert[];
   stops?: JourneyStopInsert[];
   reportPrefs?: ReportPrefs;
+  contact?: { channel: "email" | "whatsapp"; value: string };
 };
 
 type FileDb = {
@@ -391,6 +392,19 @@ export class FileJobStore implements JobStore {
       const family = db.families.find((item) => item.id === familyId);
       if (!family) throw new Error("family not found");
       family.viewTokenHash = hash;
+      await writeDb(db);
+    });
+  }
+
+  async saveFamilyContact(
+    familyId: string,
+    contact: { channel: "email" | "whatsapp"; value: string },
+  ): Promise<void> {
+    await withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      if (!family) throw new Error("family not found");
+      family.contact = contact;
       await writeDb(db);
     });
   }

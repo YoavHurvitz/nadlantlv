@@ -42,6 +42,7 @@ export function Findings({ familyId }: { familyId: string | null }) {
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     if (!familyId) return;
@@ -148,37 +149,54 @@ export function Findings({ familyId }: { familyId: string | null }) {
           </button>
         </div>
       ) : null}
-      {questions.map((question) => {
+      {(() => {
+        const question = questions[index];
+        if (!question) return null;
         const existing =
           draft.answers.find(
             (answer) => answer.questionKey === question.key && answer.source === "buyer",
           ) ?? blankAnswer(question.key, lang, "buyer", place, yearOrNull(draft.originYear));
+        const last = index >= questions.length - 1;
         return (
-          <QuestionFields
-            key={question.key}
-            question={question}
-            lang={lang}
-            answer={existing}
-            onChange={(next) => {
-              const answers = upsertAnswer(draft.answers, { ...next, lang, source: "buyer" });
-              writeDraft({ ...draft, answers });
-            }}
-          />
+          <>
+            <QuestionFields
+              key={question.key}
+              question={question}
+              lang={lang}
+              answer={existing}
+              onChange={(next) => {
+                const answers = upsertAnswer(draft.answers, { ...next, lang, source: "buyer" });
+                writeDraft({ ...draft, answers });
+              }}
+            />
+            <button
+              type="button"
+              className="rq-primary"
+              disabled={saving}
+              onClick={() => {
+                if (!last) {
+                  setIndex((value) => value + 1);
+                  return;
+                }
+                void save().then((ok) => {
+                  if (!ok) return;
+                  router.push(
+                    draft.familyId ? `/journey/map?family=${draft.familyId}` : "/journey",
+                  );
+                });
+              }}
+            >
+              {last ? t("saveAndMap") : t("next")}
+            </button>
+            <Link
+              className="rq-skip"
+              href={draft.familyId ? `/journey/invite?family=${draft.familyId}` : "/journey/more"}
+            >
+              אפשר לדלג
+            </Link>
+          </>
         );
-      })}
-      <button
-        type="button"
-        className="rq-primary"
-        disabled={saving}
-        onClick={() => {
-          void save().then((ok) => {
-            if (!ok) return;
-            router.push(draft.familyId ? `/journey/map?family=${draft.familyId}` : "/journey");
-          });
-        }}
-      >
-        {t("saveAndMap")}
-      </button>
+      })()}
       {saved ? <p className="rq-note">{t("saved")}</p> : null}
     </section>
   );

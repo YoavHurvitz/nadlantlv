@@ -443,6 +443,17 @@ export class SupabaseJobStore implements JobStore {
     fail(error, "set view token");
   }
 
+  async saveFamilyContact(
+    familyId: string,
+    contact: { channel: "email" | "whatsapp"; value: string },
+  ): Promise<void> {
+    const { error } = await this.client
+      .from("families")
+      .update({ contact_channel: contact.channel, contact_value: contact.value })
+      .eq("id", familyId);
+    fail(error, "save family contact");
+  }
+
   async saveIntake(familyId: string, rows: FamilyRows): Promise<void> {
     const clearedPeople = await this.client.from("people").delete().eq("family_id", familyId);
     fail(clearedPeople.error, "clear people");

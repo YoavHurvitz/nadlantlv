@@ -1,0 +1,518 @@
+/**
+ * Time-driven hero map. One clock, one family on the sheet, mask-drawn dotted legs.
+ * Timings live in routeDraw so the sequence can change without rewriting this file.
+ */
+import { EXAMPLE_FAMILIES, type ExampleFamily, type ExampleKind } from "./example-families";
+import { routeDraw, routeEase } from "./route-draw";
+
+const BOARD = routeDraw.board;
+const LON0 = -20;
+const LAT1 = 66;
+const PX = 20;
+const SVGNS = "http://www.w3.org/2000/svg";
+
+const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+const Y1 = merc(LAT1);
+
+export function projectMap(lon: number, lat: number): { x: number; y: number } {
+  return {
+    x: (lon - LON0) * PX,
+    y: (Y1 - merc(lat)) * ((PX * 180) / Math.PI),
+  };
+}
+
+function clamp(value: number, min: number, max: number) {
+  if (!Number.isFinite(value)) return min;
+  return Math.max(min, Math.min(max, value));
+}
+
+function inkEase(amount: number) {
+  const x1 = 0.22;
+  const y1 = 0.61;
+  const x2 = 0.36;
+  const y2 = 1;
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  let t = clamp(amount, 0, 1);
+  for (let i = 0; i < 6; i += 1) {
+    const slope = (3 * ax * t + 2 * bx) * t + cx;
+    if (Math.abs(slope) < 1e-6) break;
+    t -= (sampleX(t) - amount) / slope;
+    t = clamp(t, 0, 1);
+  }
+  return sampleY(t);
+}
+
+export type MapPoint = {
+  name: string;
+  year: string;
+  lon: number;
+  lat: number;
+  kind: ExampleKind;
+};
+
+type Pin = {
+  name: string;
+  year: string;
+  kind: ExampleKind;
+  x: number;
+  y: number;
+  at: number;
+  el: HTMLDivElement;
+  label: HTMLDivElement;
+};
+
+type Leg = {
+  at: number;
+  maskPath: SVGPathElement;
+  mask: SVGMaskElement;
+  visible: SVGPathElement;
+  head: HTMLDivElement;
+  ax: number;
+  ay: number;
+  cx: number;
+  cy: number;
+  bx: number;
+  by: number;
+};
+
+type Scene = { pins: Pin[]; legs: Leg[]; done: number; root: SVGGElement; showLabels: boolean };
+
+export type WowHooks = { onFirstArrival: () => void; onResult: () => void };
+
+export type WowEngine = {
+  stop: () => void;
+  openForm: () => void;
+  preview: (points: MapPoint[]) => void;
+  drawTheirs: (points: MapPoint[]) => void;
+  remeasure: () => void;
+  destroy: () => void;
+};
+
+type Els = {
+  stage: HTMLElement;
+  cam: HTMLElement;
+  example: SVGGElement;
+  theirs: SVGGElement;
+  layer: HTMLElement;
+  card: HTMLElement;
+  tag: HTMLElement;
+};
+
+export function mountWowEngine(els: Els, hooks: WowHooks): WowEngine {
+  const reduced =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    new URLSearchParams(location.search).has("still");
+  let stopped = reduced;
+  let index = 0;
+  let started = performance.now();
+  let fading = false;
+  let fadeAt = 0;
+  let arrived = false;
+  let mode: "cycle" | "form" | "theirs" = "cycle";
+  let exampleOpacity = 1;
+  let frame = 0;
+  let theirStarted = 0;
+  let resultSent = false;
+  let follow = !reduced;
+  const example = empty(els.example);
+  const mine = empty(els.theirs);
+
+  const mobile = () => window.matchMedia("(max-width: 760px)").matches;
+
+  function freeBox() {
+    const stage = els.stage.getBoundingClientRect();
+    const card = els.card.getBoundingClientRect();
+    if (mobile()) {
+      const y1 = Math.max(140, card.top - stage.top - 8);
+      return { x0: 0, x1: stage.width, y0: 52, y1, w: stage.width, h: y1 - 52 };
+    }
+    const x1 = Math.max(280, card.left - stage.left - 24);
+    return { x0: 0, x1, y0: 0, y1: stage.height, w: x1, h: stage.height };
+  }
+
+  function build(scene: Scene, points: MapPoint[], bends: number[], t0: number) {
+    clear(scene);
+    const placed = points.map((point) => {
+      const raw = projectMap(point.lon, point.lat);
+      const outside = raw.x < 8 || raw.y < 8 || raw.x > BOARD.w - 8 || raw.y > BOARD.h - 8;
+      return {
+        ...point,
+        x: outside ? clamp(raw.x, 40, BOARD.w - 40) : raw.x,
+        y: outside ? clamp(raw.y, 40, BOARD.h - 40) : raw.y,
+      };
+    });
+    for (const point of placed) {
+      const pin = makePin(point);
+      els.layer.append(pin.el, pin.label);
+      scene.pins.push(pin);
+    }
+    for (let i = 0; i < placed.length - 1; i += 1) {
+      const leg = makeLeg(scene, placed[i]!, placed[i + 1]!, bends[i] ?? -0.16);
+      els.layer.append(leg.head);
+      scene.legs.push(leg);
+    }
+    let t = t0;
+    if (scene.pins[0]) scene.pins[0].at = t;
+    t += routeDraw.dotMs + routeDraw.pauseMs;
+    scene.legs.forEach((leg, i) => {
+      leg.at = t;
+      t += routeDraw.legMs;
+      const next = scene.pins[i + 1];
+      if (next) next.at = t;
+      t += routeDraw.dotMs;
+      if (i + 1 < scene.legs.length) t += routeDraw.pauseMs;
+    });
+    scene.done = scene.pins.length ? t : t0;
+  }
+
+  function loadFamily(family: ExampleFamily) {
+    const bends = family.stops.length > 2 ? [-0.16, 0.13] : [-0.17];
+    example.showLabels = true;
+    build(example, [...family.stops], bends, routeDraw.startDelayMs);
+    exampleOpacity = 1;
+    els.tag.textContent = "דוגמה";
+    started = performance.now();
+    fading = false;
+    follow = mode === "cycle" && !reduced;
+  }
+
+  function paint(now: number) {
+    const free = freeBox();
+    const clock = reduced ? example.done : now - started;
+    if (mode === "cycle" && !stopped && !reduced) {
+      const arrival =
+        (example.pins.at(-1)?.at ?? example.done) + routeDraw.dotMs + routeDraw.ctaLagMs;
+      if (!arrived && clock >= arrival) {
+        arrived = true;
+        hooks.onFirstArrival();
+      }
+      if (!fading && clock >= example.done + routeDraw.holdMs) {
+        if (index >= EXAMPLE_FAMILIES.length - 1) stopped = true;
+        else {
+          fading = true;
+          fadeAt = now;
+        }
+      }
+      if (fading) {
+        const p = clamp((now - fadeAt) / routeDraw.fadeMs, 0, 1);
+        exampleOpacity = 1 - inkEase(p);
+        if (p >= 1) {
+          index += 1;
+          loadFamily(EXAMPLE_FAMILIES[index]!);
+        }
+      }
+    }
+    const shown = mode === "theirs" || mode === "form" ? mine.pins : example.pins;
+    const fit = fitStops(shown.length ? shown : example.pins, free);
+    const head =
+      mode === "theirs" ? headAt(mine, now - theirStarted) : headAt(example, Math.max(0, clock));
+    const span = Math.max(
+      1,
+      (mode === "theirs" ? mine.done : example.done) - routeDraw.startDelayMs,
+    );
+    const along = clamp(
+      mode === "theirs"
+        ? (now - theirStarted - routeDraw.submitLegDelayMs) / span
+        : (Math.max(0, clock) - routeDraw.startDelayMs) / span,
+      0,
+      1,
+    );
+    const gain = follow && !reduced ? routeEase(along) : 0;
+    const z = fit.z * (1 + (routeDraw.camera.to - routeDraw.camera.from) * gain);
+    const followK = mobile() ? routeDraw.followMobile : routeDraw.follow;
+    const cx = follow ? fit.cx + (head.x - fit.cx) * followK : fit.cx;
+    const cy = follow ? fit.cy + (head.y - fit.cy) * followK : fit.cy;
+    const focal = { x: free.x0 + free.w / 2, y: free.y0 + free.h / 2 };
+    els.cam.style.transform = `translate3d(${(focal.x - cx * z).toFixed(2)}px, ${(focal.y - cy * z).toFixed(2)}px, 0) scale(${z.toFixed(4)})`;
+    const cam = { cx, cy, z };
+    drawScene(example, clock, exampleOpacity, cam, focal, free, reduced || stopped);
+    const theirsClock = mode === "form" ? 1e9 : mode === "theirs" ? now - theirStarted : -1;
+    drawScene(mine, theirsClock, 1, cam, focal, free, reduced);
+    if (mode === "theirs" && !resultSent && (reduced || theirsClock >= mine.done + 150)) {
+      resultSent = true;
+      hooks.onResult();
+    }
+  }
+
+  function loop() {
+    paint(performance.now());
+    frame = requestAnimationFrame(loop);
+  }
+
+  loadFamily(EXAMPLE_FAMILIES[0]!);
+  if (reduced) {
+    stopped = true;
+    follow = false;
+    arrived = true;
+    paint(performance.now());
+    hooks.onFirstArrival();
+  } else frame = requestAnimationFrame(loop);
+
+  const onScroll = () => {
+    if (window.scrollY > 24) stop();
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", paintNow);
+
+  function paintNow() {
+    paint(performance.now());
+  }
+
+  function stop() {
+    if (stopped || mode !== "cycle") return;
+    stopped = true;
+    fading = false;
+    exampleOpacity = 1;
+    const family = EXAMPLE_FAMILIES[index] ?? EXAMPLE_FAMILIES[0]!;
+    loadFamily(family);
+    started = performance.now() - example.done;
+    follow = false;
+    paintNow();
+  }
+
+  return {
+    stop,
+    openForm() {
+      stop();
+      mode = "form";
+      example.showLabels = false;
+      exampleOpacity = routeDraw.exampleFormFade;
+      follow = false;
+      paintNow();
+    },
+    preview(points) {
+      mode = "form";
+      follow = false;
+      mine.showLabels = true;
+      build(mine, points, [], 0);
+      for (const leg of mine.legs) leg.at = Number.POSITIVE_INFINITY;
+      paintNow();
+    },
+    drawTheirs(points) {
+      mode = "theirs";
+      resultSent = false;
+      example.showLabels = false;
+      exampleOpacity = routeDraw.exampleFade;
+      els.tag.textContent = "המסלול של המשפחה שלך";
+      mine.showLabels = true;
+      const bends = points.length > 2 ? [-0.16, 0.13] : [-0.17];
+      build(mine, points, bends, routeDraw.submitLegDelayMs);
+      theirStarted = performance.now();
+      follow = !reduced;
+      if (reduced) {
+        paintNow();
+        if (!resultSent) {
+          resultSent = true;
+          hooks.onResult();
+        }
+      }
+    },
+    remeasure: paintNow,
+    destroy() {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", paintNow);
+      clear(example);
+      clear(mine);
+    },
+  };
+}
+
+function empty(root: SVGGElement): Scene {
+  return { pins: [], legs: [], done: 0, root, showLabels: true };
+}
+
+function clear(scene: Scene) {
+  for (const pin of scene.pins) {
+    pin.el.remove();
+    pin.label.remove();
+  }
+  for (const leg of scene.legs) {
+    leg.head.remove();
+    leg.mask.remove();
+    leg.visible.remove();
+  }
+  scene.pins = [];
+  scene.legs = [];
+}
+
+function makePin(point: {
+  name: string;
+  year: string;
+  kind: ExampleKind;
+  x: number;
+  y: number;
+}): Pin {
+  const el = document.createElement("div");
+  el.className = `wow-pin ${point.kind}`;
+  el.innerHTML =
+    point.kind === "dest"
+      ? '<i class="pulse"></i><i class="ring"></i><i class="core"></i>'
+      : '<i class="pulse"></i><i class="core"></i>';
+  const label = document.createElement("div");
+  label.className = "wow-lbl";
+  const name = document.createElement("span");
+  name.className = "nm";
+  name.textContent = point.name;
+  label.append(name);
+  if (point.year) {
+    const year = document.createElement("span");
+    year.className = "yr";
+    year.textContent = point.year;
+    label.append(year);
+  }
+  return { ...point, at: 0, el, label };
+}
+
+function makeLeg(
+  scene: Scene,
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+  bend: number,
+): Leg {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  let nx = -dy / len;
+  let ny = dx / len;
+  if (bend < 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  const k = Math.abs(bend) * len;
+  const cx = (a.x + b.x) / 2 + nx * k;
+  const cy = (a.y + b.y) / 2 + ny * k;
+  const d = `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  const mask = document.createElementNS(SVGNS, "mask");
+  const id = `wow-${Math.random().toString(36).slice(2, 8)}`;
+  mask.id = id;
+  mask.setAttribute("maskUnits", "userSpaceOnUse");
+  mask.setAttribute("width", String(BOARD.w));
+  mask.setAttribute("height", String(BOARD.h));
+  const maskPath = document.createElementNS(SVGNS, "path");
+  maskPath.setAttribute("d", d);
+  maskPath.setAttribute("pathLength", "100");
+  maskPath.setAttribute("fill", "none");
+  maskPath.setAttribute("stroke", "#fff");
+  maskPath.setAttribute("stroke-width", "28");
+  maskPath.setAttribute("stroke-linecap", "round");
+  maskPath.setAttribute("stroke-dasharray", "100");
+  maskPath.setAttribute("stroke-dashoffset", "100");
+  mask.append(maskPath);
+  scene.root.ownerSVGElement?.querySelector("defs")?.append(mask);
+  const visible = document.createElementNS(SVGNS, "path");
+  visible.setAttribute("d", d);
+  visible.setAttribute("fill", "none");
+  visible.setAttribute("stroke", "#9A3B2B");
+  visible.setAttribute("stroke-linecap", "round");
+  visible.setAttribute("mask", `url(#${id})`);
+  scene.root.append(visible);
+  const head = document.createElement("div");
+  head.className = "wow-head";
+  return { at: 0, maskPath, mask, visible, head, ax: a.x, ay: a.y, cx, cy, bx: b.x, by: b.y };
+}
+
+function quad(u: number, leg: Leg) {
+  const k = 1 - u;
+  return {
+    x: k * k * leg.ax + 2 * k * u * leg.cx + u * u * leg.bx,
+    y: k * k * leg.ay + 2 * k * u * leg.cy + u * u * leg.by,
+  };
+}
+
+function headAt(scene: Scene, clock: number) {
+  const first = scene.pins[0];
+  if (!first) return { x: BOARD.w / 2, y: BOARD.h / 2 };
+  let point = { x: first.x, y: first.y };
+  for (const leg of scene.legs) {
+    if (clock >= leg.at)
+      point = quad(routeEase(clamp((clock - leg.at) / routeDraw.legMs, 0, 1)), leg);
+  }
+  return point;
+}
+
+function fitStops(pins: Pin[], free: { w: number; h: number }) {
+  if (!pins.length) return { cx: BOARD.w / 2, cy: BOARD.h / 2, z: 0.45 };
+  const xs = pins.map((pin) => pin.x);
+  const ys = pins.map((pin) => pin.y);
+  const bw = Math.max(Math.max(...xs) - Math.min(...xs), 280);
+  const bh = Math.max(Math.max(...ys) - Math.min(...ys), 180);
+  const z = clamp(Math.min((free.w * 0.62) / bw, (free.h * 0.52) / bh), 0.28, 1.35);
+  return {
+    cx: (Math.min(...xs) + Math.max(...xs)) / 2,
+    cy: (Math.min(...ys) + Math.max(...ys)) / 2,
+    z,
+  };
+}
+
+function drawScene(
+  scene: Scene,
+  clock: number,
+  opacity: number,
+  cam: { cx: number; cy: number; z: number },
+  focal: { x: number; y: number },
+  free: { x0: number; x1: number; y0: number; y1: number },
+  still: boolean,
+) {
+  const w = 3.6 / Math.max(cam.z, 0.3);
+  for (const leg of scene.legs) {
+    leg.visible.setAttribute("stroke-width", w.toFixed(2));
+    leg.visible.setAttribute("stroke-dasharray", `0.01 ${(w * 2.7).toFixed(2)}`);
+    const pr = clamp((clock - leg.at) / routeDraw.legMs, 0, 1);
+    const eased = still && clock >= leg.at ? 1 : routeEase(pr);
+    leg.maskPath.setAttribute("stroke-dashoffset", (100 * (1 - eased)).toFixed(2));
+    const drawing = !still && pr > 0 && pr < 1;
+    leg.head.style.opacity = drawing ? String(opacity) : "0";
+    if (drawing) {
+      const pt = quad(eased, leg);
+      const at = screen(pt.x, pt.y);
+      leg.head.style.transform = `translate3d(${at.x}px, ${at.y}px, 0)`;
+    }
+  }
+  scene.pins.forEach((pin, i) => {
+    const p = still && clock >= pin.at ? 1 : clamp((clock - pin.at) / routeDraw.dotMs, 0, 1);
+    const e = inkEase(p);
+    const at = screen(pin.x, pin.y);
+    pin.el.style.opacity = String((p > 0 ? e : 0) * opacity);
+    pin.el.style.transform = `translate3d(${at.x}px, ${at.y}px, 0) scale(${(0.6 + 0.4 * e).toFixed(3)})`;
+    const pulse = pin.el.querySelector<HTMLElement>(".pulse");
+    if (pulse) {
+      const q = still ? 1 : clamp((clock - pin.at) / routeDraw.ringMs, 0, 1);
+      pulse.style.opacity = !still && p > 0 && q < 1 ? (0.55 * (1 - q)).toFixed(3) : "0";
+      pulse.style.transform = `scale(${(1 + 1.8 * inkEase(q)).toFixed(3)})`;
+    }
+    const lp =
+      still && clock >= pin.at
+        ? 1
+        : clamp((clock - pin.at - routeDraw.labelLagMs) / routeDraw.labelMs, 0, 1);
+    const le = scene.showLabels ? inkEase(lp) : 0;
+    const box = pin.label.getBoundingClientRect();
+    const width = Math.max(box.width, 120);
+    const height = Math.max(box.height, 44);
+    const dir = i === 0 ? [-0.35, -1] : pin.kind === "dest" ? [0.1, 1] : [0, -1];
+    const off = pin.kind === "dest" ? 22 : 16;
+    const lx = clamp(
+      at.x + dir[0]! * (off + width / 2) - width / 2,
+      free.x0 + 6,
+      Math.max(free.x0 + 6, free.x1 - width - 6),
+    );
+    const ly = clamp(
+      at.y + dir[1]! * (off + height / 2) - height / 2,
+      free.y0 + 6,
+      Math.max(free.y0 + 6, free.y1 - height - 6),
+    );
+    pin.label.style.opacity = String(le * opacity);
+    pin.label.style.transform = `translate3d(${lx.toFixed(1)}px, ${(ly + (1 - le) * routeDraw.labelRisePx).toFixed(1)}px, 0)`;
+  });
+
+  function screen(x: number, y: number) {
+    return { x: focal.x + (x - cam.cx) * cam.z, y: focal.y + (y - cam.cy) * cam.z };
+  }
+}
