@@ -1,5 +1,16 @@
 /* Approved kit art. The landing CSS sizes these images; next/image would override that. */
 /* eslint-disable @next/next/no-img-element */
+import {
+  AiPill,
+  EnvelopeStamp,
+  KeepsakeReveal,
+  PhotoFrameMark,
+  RouteWaypoints,
+  StateKeepsakeBox,
+  StateUpload,
+} from "@fj/design-system";
+
+import { HeroMap, JourneyStrip, LandingReveals, Ornament } from "@/components/landing-motion";
 import { SiteHeader } from "@/components/site-header";
 import { WaitlistForm } from "@/components/waitlist-form";
 
@@ -51,44 +62,27 @@ export function Landing({ connected }: { connected: boolean }) {
             </ul>
           </div>
           <div className="hero-map">
-            <img
-              src="/landing/hero-map.png"
-              alt="מפה חרוטה של הים התיכון ואירופה, עם מסלולים מנוקדים ביין מקזבלנקה, מרסיי וורשה אל חיפה"
-              width={838}
-              height={908}
-              fetchPriority="high"
-            />
+            <HeroMap />
           </div>
         </section>
 
-        <div className="ornament" aria-hidden="true">
-          <svg viewBox="0 0 120 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M108 14 C 84 24, 36 24, 12 14"
-              stroke="#9A3B2B"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray="1.2 7"
-            />
-            <circle cx="108" cy="14" r="5" fill="#9A3B2B" />
-            <circle cx="12" cy="14" r="6" stroke="#9A3B2B" strokeWidth="2" />
-            <circle cx="12" cy="14" r="2.2" fill="#9A3B2B" />
-          </svg>
-        </div>
+        <Ornament />
 
         <section className="section" id="how" aria-labelledby="how-title">
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head mk-reveal">
               <p className="kicker">איך זה עובד</p>
               <h2 id="how-title">מפה, תמונות, סרט ומזכרת.</h2>
             </div>
             <ol className="steps">
-              <li className="step">
+              <li className="step mk-reveal">
+                <RouteWaypoints className="step-mark" size="auto" />
                 <span className="step-num">01</span>
                 <h3>המפה</h3>
                 <p>אתם מספרים מאיפה באה המשפחה. אנחנו מציירים את הדרך, מתחנה לתחנה — משם לכאן.</p>
               </li>
-              <li className="step">
+              <li className="step mk-reveal mk-reveal-stagger-1">
+                <StateUpload className="step-mark" size="auto" />
                 <span className="step-num">02</span>
                 <h3>התמונות</h3>
                 <p>
@@ -96,7 +90,8 @@ export function Landing({ connected }: { connected: boolean }) {
                   פנים חסרות.
                 </p>
               </li>
-              <li className="step">
+              <li className="step mk-reveal mk-reveal-stagger-2">
+                <PhotoFrameMark className="step-mark" size="auto" />
                 <span className="step-num">03</span>
                 <h3>הסרט</h3>
                 <p>
@@ -104,7 +99,8 @@ export function Landing({ connected }: { connected: boolean }) {
                   המקורית נשארת איתכם. כל קטע נושא את המקום ואת השנה.
                 </p>
               </li>
-              <li className="step">
+              <li className="step mk-reveal mk-reveal-stagger-3">
+                <StateKeepsakeBox className="step-mark" size="auto" />
                 <span className="step-num">04</span>
                 <h3>המזכרת</h3>
                 <p>
@@ -113,8 +109,9 @@ export function Landing({ connected }: { connected: boolean }) {
                 </p>
               </li>
             </ol>
-            <figure className="figure">
-              <div className="frame frame--night">
+            <figure className="figure mk-reveal">
+              <div className="frame frame--night has-ai-pill">
+                <AiPill />
                 <img
                   src="/landing/film-player.png"
                   alt="נגן הסרט: תמונה בספיה של משפחה, כיתוב ״סבתא רחל עולה על האונייה, קזבלנקה 1956״, ומיני־מפה בפינה שמראה את התחנה"
@@ -136,6 +133,7 @@ export function Landing({ connected }: { connected: boolean }) {
                 סבתא רחל ממשפחת כהן עלתה מקזבלנקה, עברה במרסיי, והגיעה לנמל חיפה. הדרך נשמרת על
                 המפה, והתמונות חוזרות לנוע בסרט.
               </p>
+              <JourneyStrip />
               <ol className="stations">
                 <li>
                   <span className="dot" aria-hidden="true" />
@@ -154,7 +152,7 @@ export function Landing({ connected }: { connected: boolean }) {
                 </li>
               </ol>
             </div>
-            <div className="split-visual">
+            <div className="split-visual mk-reveal">
               <div className="frame">
                 <img
                   src="/landing/map-ui.png"
@@ -186,8 +184,13 @@ export function Landing({ connected }: { connected: boolean }) {
                   המדף.
                 </li>
               </ul>
+              <KeepsakeReveal
+                className="keepsake-reveal"
+                size={200}
+                label="חבילת המזכרת נפתחת: המכסה מסתובב לאחור"
+              />
             </div>
-            <div className="split-visual">
+            <div className="split-visual mk-reveal">
               <div className="frame">
                 <img
                   src="/landing/keepsake.png"
@@ -202,7 +205,8 @@ export function Landing({ connected }: { connected: boolean }) {
 
         <section className="section waitlist" id="waitlist" aria-labelledby="wait-title">
           <div className="wrap-narrow">
-            <div className="wait-panel">
+            <div className="wait-panel mk-reveal">
+              <EnvelopeStamp className="wait-mark" size={96} />
               <h2 id="wait-title">בואו נשמור את הסיפור שלהם.</h2>
               <p className="lede">כשהמפות ייפתחו, נכתוב אליכם. בלי רעש, בלי הבטחות מיותרות.</p>
               <WaitlistForm connected={connected} />
@@ -229,6 +233,10 @@ export function Landing({ connected }: { connected: boolean }) {
           </div>
         </div>
       </footer>
+      <LandingReveals />
+      <noscript>
+        <style>{`.landing .mk-reveal { opacity: 1; transform: none; }`}</style>
+      </noscript>
     </div>
   );
 }
