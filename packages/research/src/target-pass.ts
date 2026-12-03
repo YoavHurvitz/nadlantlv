@@ -177,11 +177,16 @@ export async function researchTarget(input: {
   };
 }
 
-/** Documented and probable claims can enter the film. Tradition and speculation stay on the dossier. */
+/**
+ * Documented and probable claims can enter the film.
+ * Tradition and speculation stay on the dossier.
+ * A claim marked includeInFilm: false stays out even when it is sourced.
+ */
 export function claimsForStory(claims: DossierClaim[]): DossierClaim[] {
-  return claims.filter(
-    (claim) => claim.confidence === "documented" || claim.confidence === "probable",
-  );
+  return claims.filter((claim) => {
+    if (claim.includeInFilm === false) return false;
+    return claim.confidence === "documented" || claim.confidence === "probable";
+  });
 }
 
 export function dossierFromPasses(tree: FamilyTree, passes: TargetPass[]): ResearchDossier {

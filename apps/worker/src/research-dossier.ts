@@ -8,10 +8,12 @@
  * guard; this step still searches by place and year.
  */
 import {
+  attachAnswerClaims,
   collectPersonNames,
   dossierFromPasses,
+  foldAnswersIntoTree,
+  mergeAnswerTargets,
   researchTarget,
-  researchTargets,
   type FamilyTree,
   type FetchLike,
   type ResearchDossier,
@@ -29,10 +31,12 @@ export type GatherDossierInput = {
 
 export async function gatherDossier(input: GatherDossierInput): Promise<ResearchDossier> {
   const env = input.env ?? {};
-  const names = collectPersonNames(input.tree);
+  const tree = foldAnswersIntoTree(input.tree);
+  const names = collectPersonNames(tree);
   const consent = input.consentNameSearch === true;
+  const { targets, withheld } = mergeAnswerTargets(tree, names);
   const passes: TargetPass[] = [];
-  for (const target of researchTargets(input.tree)) {
+  for (const target of targets) {
     passes.push(
       await researchTarget({
         target,
@@ -46,5 +50,11 @@ export async function gatherDossier(input: GatherDossierInput): Promise<Research
       }),
     );
   }
-  return dossierFromPasses(input.tree, passes);
+  const dossier = attachAnswerClaims(dossierFromPasses(tree, passes), tree);
+  if (withheld > 0) {
+    dossier.warnings.push(
+      "Skipped a research query because the place label contained a person's name. Search stays place and year.",
+    );
+  }
+  return dossier;
 }

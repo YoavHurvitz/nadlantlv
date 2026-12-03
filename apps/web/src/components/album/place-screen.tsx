@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { copyFor, questionByKey, type QuestionLang } from "@fj/research";
 
 import { Link } from "@/i18n/navigation";
 
@@ -23,11 +24,17 @@ export function PlaceScreen({
   onAudio: (id: string, blob: Blob) => Promise<void>;
 }) {
   const t = useTranslations("Album");
+  const locale = useLocale();
+  const lang: QuestionLang = locale === "en" || locale === "ru" ? locale : "he";
+  // q9 on screen 4.3. Russian wording in the question module still needs a native proofread.
+  const remains = copyFor(questionByKey("q9_what_is_still_there"), lang);
 
   return (
-    <div className="album">
+    <div className="album" data-screen="4.3">
       <h1 className="album-title">{t("placeTitle")}</h1>
       <p className="album-body">{t("placeBody")}</p>
+      <p className="album-body">{remains.q}</p>
+      <p className="album-body">{remains.helper}</p>
       {photos.map((photo) => (
         <PlaceCard key={photo.id} photo={photo} marks={marks} onSave={onSave} onAudio={onAudio} />
       ))}

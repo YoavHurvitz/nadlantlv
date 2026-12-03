@@ -3,13 +3,18 @@
  * one person, the places they lived or passed through, and the years.
  * Hebrew or English text is fine. preferredLang defaults to Hebrew.
  */
-import type { FamilyTree } from "@fj/research";
+import {
+  foldAnswersIntoTree,
+  parseFamilyAnswers,
+  type FamilyAnswer,
+  type FamilyTree,
+} from "@fj/research";
 import { mapFamilyTree, type FamilyRows } from "./map.ts";
 
 export type JourneyPlaceKind = "origin" | "transit" | "residence" | "arrival";
 
 export type JourneyForm = {
-  preferredLang: "he" | "en";
+  preferredLang: "he" | "en" | "ru";
   consentNameSearch: boolean;
   person: {
     given: string;
@@ -24,6 +29,8 @@ export type JourneyForm = {
     kind: JourneyPlaceKind;
   }[];
   oralHistory?: string;
+  /** Ten questions, plus the suitcase note. Skipped rows carry no sentence. */
+  answers?: FamilyAnswer[];
 };
 
 export type JourneyFormResult = { ok: true; value: JourneyForm } | { ok: false; errors: string[] };
@@ -45,8 +52,12 @@ export function parseJourneyForm(input: unknown): JourneyFormResult {
       ? "he"
       : raw.preferredLang === "en"
         ? "en"
-        : null;
-  if (!preferredLang) errors.push("preferredLang must be he or en");
+        : raw.preferredLang === "ru"
+          ? "ru"
+          : null;
+  if (!preferredLang) errors.push("preferredLang must be he, en, or ru");
+  const answers = parseFamilyAnswers(raw.answers);
+  if (!answers.ok) errors.push(...answers.errors);
   const placesRaw = Array.isArray(raw.places) ? raw.places : [];
   if (!placesRaw.length) errors.push("at least one place is required");
   const places: JourneyForm["places"] = [];
@@ -74,6 +85,7 @@ export function parseJourneyForm(input: unknown): JourneyFormResult {
         typeof raw.oralHistory === "string" && raw.oralHistory.trim()
           ? raw.oralHistory.trim()
           : undefined,
+      answers: answers.ok && answers.value.length ? answers.value : undefined,
     },
   };
 }
@@ -95,7 +107,7 @@ function optionalYear(value: unknown, label: string, errors: string[]): number |
 
 export function journeyFormToFamilyTree(form: JourneyForm): FamilyTree {
   const birth = form.places.find((place) => place.kind === "origin") ?? form.places[0];
-  return {
+  return foldAnswersIntoTree({
     subject: "p0",
     source: { type: "user journey form", file: null, imported: null },
     people: [
@@ -125,8 +137,31 @@ export function journeyFormToFamilyTree(form: JourneyForm): FamilyTree {
     oral_history: form.oralHistory
       ? [{ about: ["p0"], text: form.oralHistory, from: "journey form" }]
       : [],
+    answers: linkedAnswers(form),
     review: [],
-  };
+  });
+}
+
+/**
+ * Point each answer at the person. Only q1 inherits the origin place:
+ * a register or a waypoint must not be invented from the birthplace.
+ */
+function linkedAnswers(form: JourneyForm): FamilyAnswer[] | undefined {
+  if (!form.answers?.length) return undefined;
+  const origin = form.places.find((place) => place.kind === "origin") ?? form.places[0];
+  return form.answers.map((answer) => {
+    const placeId =
+      answer.placeId ??
+      (answer.questionKey === "q1_name_and_state" ? (origin?.place ?? null) : null);
+    return {
+      ...answer,
+      personIds: answer.personIds.length ? answer.personIds : ["p0"],
+      placeId,
+      stopId: answer.stopId ?? placeId,
+      year:
+        answer.year ?? (answer.questionKey === "q1_name_and_state" ? (origin?.year ?? null) : null),
+    };
+  });
 }
 
 export function journeyFormToRows(familyId: string, form: JourneyForm): FamilyRows {

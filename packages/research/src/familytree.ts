@@ -8,6 +8,7 @@
  * Dates: "1903-04-12", "1903", "~1849", "1849/1851".
  * Coordinates elsewhere are [longitude, latitude].
  */
+import type { FamilyAnswer } from "./answers.ts";
 
 export type Confidence = "documented" | "probable" | "tradition" | "speculative";
 
@@ -53,6 +54,8 @@ export type FamilyTree = {
   people: FamilyPerson[];
   events?: FamilyEvent[];
   oral_history?: OralHistory[];
+  /** Family answers to the ten questions, plus the suitcase note. Local only. */
+  answers?: FamilyAnswer[];
   review?: string[];
 };
 
@@ -179,6 +182,11 @@ export type ResearchTarget = {
   personIds: string[];
   window: [number, number] | null;
   firstYear: number | null;
+  /**
+   * Extra place/year topic words from a family answer.
+   * A topic word, never the family's sentence and never a person's name.
+   */
+  topics?: string[];
 };
 
 /**
@@ -249,10 +257,17 @@ export function researchTargets(tree: FamilyTree): ResearchTarget[] {
 export function queriesForTarget(target: ResearchTarget): string[] {
   const span = target.window ? `${target.window[0]}-${target.window[1]}` : "";
   const place = target.place;
-  return [
+  const queries = [
     [place, span, "Jewish community"].filter(Boolean).join(" "),
     [place, span, "emigration"].filter(Boolean).join(" "),
   ];
+  for (const topic of target.topics ?? []) {
+    const word = topic.trim();
+    if (!word) continue;
+    const query = [place, span, word].filter(Boolean).join(" ");
+    if (!queries.includes(query)) queries.push(query);
+  }
+  return queries;
 }
 
 export function researchQueries(tree: FamilyTree): string[] {

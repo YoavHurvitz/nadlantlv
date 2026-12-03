@@ -4,6 +4,7 @@ import {
   journeyFormToRows,
   mintViewToken,
   parseJourneyForm,
+  saveResearchAnswers,
 } from "@fj/db";
 
 import { isUuid } from "@/lib/album-server";
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
     const { token, hash } = mintViewToken();
     await store.setFamilyViewToken(familyId, hash);
     const tree = journeyFormToFamilyTree(parsed.value);
+    if (tree.answers?.length) await saveResearchAnswers(familyId, tree.answers);
     const rows = journeyFormToRows(familyId, parsed.value);
     await store.saveIntake(familyId, rows);
     const jobId = await store.enqueue({
@@ -36,7 +38,7 @@ export async function POST(request: Request) {
       payload: {
         tree,
         consentNameSearch: parsed.value.consentNameSearch,
-        lang: parsed.value.preferredLang,
+        lang: parsed.value.preferredLang === "en" ? "en" : "he",
       },
     });
     await writeViewToken(familyId, token);

@@ -15,6 +15,7 @@ export {
   type JourneyPlaceKind,
 } from "./journey-form";
 export { createJobStore } from "./store";
+export { listResearchAnswers, saveResearchAnswers } from "./answers";
 export { joinWaitlist, waitlistConfigured } from "./waitlist";
 export type { WaitlistJoinResult } from "./waitlist";
 export type { JobStore } from "./store";
