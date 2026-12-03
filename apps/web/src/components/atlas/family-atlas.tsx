@@ -9,6 +9,8 @@ import { Link } from "@/i18n/navigation";
 import type { AtlasLang } from "@/lib/atlas-types";
 import type { FamilyView } from "@/lib/family-types";
 
+import { RouteQuestion } from "@/components/research/route-question";
+
 import { AtlasLangNav } from "./atlas-lang";
 import { AtlasMap } from "./atlas-map";
 import { claimCopy } from "./claim-copy";
@@ -226,6 +228,7 @@ export function FamilyAtlas({
           <img src="/brand/map/route-waypoints.svg" alt="" width={72} height={28} />
           <span>{t("representative")}</span>
         </div>
+        <RouteQuestion />
         <div className="atlas-actions">
           {view.status === "succeeded" ? (
             <Link href="/upload" className="btn btn-primary">

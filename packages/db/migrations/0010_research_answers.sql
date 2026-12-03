@@ -1,7 +1,5 @@
 -- Family answers to the ten research questions, and the suitcase oral-history note.
--- Apply after 0008 while that is still the latest migration on main.
--- The map/report PR takes 0009_family_view_token.sql. Once that lands, rename this
--- file to 0010_research_answers.sql before merging. Do not apply two 0009 files.
+-- Apply after 0009_family_view_token.sql.
 -- The suitcase key oral_history_trunk is allowed and is not one of the ten.
 --
 -- Owner-only. auth.uid() must own the family. The service role (journey API, worker)

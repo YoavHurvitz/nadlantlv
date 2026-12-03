@@ -10,11 +10,14 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import {
+  SENSITIVE_TOPICS,
   claimsFromAnswers,
   copyFor,
   foldAnswersIntoTree,
   questionsInAskOrder,
+  renderConfidence,
   skippedLines,
+  sourceLabel,
   type FamilyAnswer,
   type QuestionLang,
 } from "@fj/research";
@@ -103,22 +106,17 @@ export function ResearchReport({ familyId }: { familyId: string | null }) {
           const answer = draft.answers.find(
             (item) => item.id === claim.id?.replace(/^c-answer-/, ""),
           );
-          const label =
-            claim.confidence === "documented"
-              ? t("documented")
-              : claim.confidence === "probable"
-                ? t("probable")
-                : claim.confidence === "speculative"
-                  ? t("perhaps")
-                  : t("tradition");
-          const sentence =
-            claim.confidence === "tradition"
-              ? t("traditionLine", { text: claim.text.he })
-              : claim.text.he;
+          const spoken = lang === "en" ? claim.text.en : claim.text.he;
+          const rendered = renderConfidence({
+            key: claim.confidence,
+            locale: lang,
+            claim: spoken,
+            source: claim.sources?.[0] ? sourceLabel(claim.sources[0]) : undefined,
+          });
           return (
             <article key={claim.id} className="rq-claim">
-              <span className="rq-tag">{label}</span>
-              <p>{sentence}</p>
+              <span className="rq-tag">{rendered.label}</span>
+              <p>{rendered.report}</p>
               <p className="rq-note">
                 {claim.place}
                 {claim.when ? ` · ${claim.when}` : ""}
@@ -126,10 +124,7 @@ export function ResearchReport({ familyId }: { familyId: string | null }) {
                   ? ` · ${claim.sources.join(", ")}`
                   : ` · ${t("noExternalSource")}`}
               </p>
-              {answer &&
-              (claim.questionKey === "q4_wars_and_violence" ||
-                claim.questionKey === "q6_other_side_of_mirror" ||
-                claim.questionKey === "q7_disasters_and_disease") ? (
+              {answer && (SENSITIVE_TOPICS as readonly string[]).includes(claim.topic ?? "") ? (
                 <label className="rq-check">
                   <input
                     type="checkbox"
