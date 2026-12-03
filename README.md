@@ -33,7 +33,7 @@ pnpm dev
 - Web: http://localhost:3000 (redirects to `/he`)
 - Worker: logs `[fj] worker up (store=file, provider=stub)`
 
-`pnpm dev` runs both. Upload a photo on `/he/upload`. The worker picks up restore, then colorize if the box is checked, then animate.
+`pnpm dev` runs both. Upload photos on `/he/upload`. The worker picks up restore, then colorize if the buyer asked for color. Animation is a separate job the album screen enqueues after the still looks right. With `MEDIA_PROVIDER=stub` (the default, and what CI uses) the upload page advances those jobs itself, so no model is called. `MEDIA_PROVIDER=fal` only queues the job for the worker.
 
 Apply `packages/db/migrations/0001_init.sql` in the Supabase SQL editor, then fill `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The service role stays on the server. Do not prefix it with `NEXT_PUBLIC_`.
 

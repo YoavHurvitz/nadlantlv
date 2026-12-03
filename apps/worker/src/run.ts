@@ -1,9 +1,10 @@
-import { createJobStore, type JobRecord, type JobStore, type PhotoPatch } from "@fj/db";
+import { createJobStore, type JobRecord, type JobStore } from "@fj/db";
 import { buildStoryboard } from "@fj/film/plan";
 import { buildStory } from "./build-story.ts";
 import {
   createMediaProvider,
-  nextPhotoStep,
+  followUpStep,
+  patchAfterStep,
   runPhotoStep,
   type MediaProvider,
   type PhotoStep,
@@ -21,12 +22,6 @@ function sleep(ms: number): Promise<void> {
 
 function isPhotoStep(step: JobRecord["step"]): step is PhotoStep {
   return step === "restore" || step === "colorize" || step === "animate";
-}
-
-function patchFor(step: PhotoStep, url: string): PhotoPatch {
-  if (step === "restore") return { restoredUrl: url, status: "processing" };
-  if (step === "colorize") return { colorizedUrl: url, status: "processing" };
-  return { animatedUrl: url, status: "ready" };
 }
 
 async function processJob(store: JobStore, provider: MediaProvider, job: JobRecord): Promise<void> {
@@ -61,10 +56,15 @@ async function processJob(store: JobStore, provider: MediaProvider, job: JobReco
   }
   if (!job.payload.imageUrl) throw new Error("Job is missing imageUrl");
 
+  const colorize = job.payload.colorize === true;
   const output = await runPhotoStep(provider, job.step, { imageUrl: job.payload.imageUrl });
-  await store.completeJob(job.id, { url: output.url }, patchFor(job.step, output.url));
+  await store.completeJob(
+    job.id,
+    { url: output.url },
+    patchAfterStep(job.step, output.url, colorize),
+  );
 
-  const next = nextPhotoStep(job.step, job.payload.colorize === true);
+  const next = followUpStep(job.step, colorize);
   if (!next) return;
   await store.enqueue({
     photoId: job.photoId,

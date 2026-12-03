@@ -5,6 +5,10 @@ export type { PipelineStep };
 
 export type PhotoStatus = "uploaded" | "queued" | "processing" | "ready" | "failed";
 
+export type RestoreChoice = "pending" | "keep" | "original";
+
+export type PhotoMotion = "pending" | "still" | "approved";
+
 export type JobStatus = "queued" | "running" | "succeeded" | "failed";
 
 export type FilmClipPayload = {
@@ -46,6 +50,23 @@ export type PhotoRecord = {
   status: PhotoStatus;
   error: string | null;
   createdAt: string;
+  caption: string | null;
+  placeName: string | null;
+  preferOriginal: boolean;
+  restoreChoice: RestoreChoice;
+  motion: PhotoMotion;
+  animateAttempts: number;
+  audioUrl: string | null;
+};
+
+export type AlbumPatch = {
+  caption?: string | null;
+  placeName?: string | null;
+  restoreChoice?: RestoreChoice;
+  motion?: PhotoMotion;
+  audioUrl?: string | null;
+  status?: PhotoStatus;
+  error?: string | null;
 };
 
 export type PhotoPatch = Partial<
