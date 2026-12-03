@@ -20,7 +20,7 @@ export function Header() {
           <img src="/landing/logo-header.svg" alt="משם לכאן" width={172} height={69} />
         </Link>
         <nav className="studio-nav">
-          <Link href="/map">{t("map")}</Link>
+          <Link href="/journey/map">{t("map")}</Link>
           <Link href="/upload">{t("upload")}</Link>
           <Link href="/journey">{t("journey")}</Link>
           <Link href={pathname} locale={other}>

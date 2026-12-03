@@ -54,6 +54,19 @@ const ENTRIES: Entry[] = [
   { name: "Tehran", keys: ["Tehran", "טהרן"], c: [51.389, 35.6892] },
   { name: "Safed", keys: ["Safed", "Tzfat", "צפת"], c: [35.496, 32.9646] },
   { name: "Tiberias", keys: ["Tiberias", "טבריה"], c: [35.5312, 32.7959] },
+  {
+    name: "Kharkiv",
+    keys: ["Kharkiv", "Kharkov", "חרקוב", "Харьков", "Харків"],
+    c: [36.2304, 49.9935],
+  },
+  { name: "Moscow", keys: ["Moscow", "Москва", "מוסקבה"], c: [37.6173, 55.7558] },
+  { name: "Ashdod", keys: ["Ashdod", "אשדוד", "Ашдод"], c: [34.6553, 31.8044] },
+  { name: "Kyiv", keys: ["Kyiv", "Kiev", "קייב", "Киев", "Київ"], c: [30.5234, 50.4501] },
+  { name: "Addis Ababa", keys: ["Addis Ababa", "אדיס אבבה"], c: [38.7578, 9.032] },
+  { name: "Beer Sheva", keys: ["Beer Sheva", "Be'er Sheva", "באר שבע"], c: [34.7915, 31.2529] },
+  { name: "Tbilisi", keys: ["Tbilisi", "טביליסי"], c: [44.8271, 41.7151] },
+  { name: "Baku", keys: ["Baku", "באקו"], c: [49.8671, 40.4093] },
+  { name: "Tashkent", keys: ["Tashkent", "טשקנט"], c: [69.2401, 41.2995] },
 ];
 
 function norm(value: string): string {

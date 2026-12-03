@@ -6,7 +6,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./plan": "./src/plan.ts",
-    "./api": "./src/api.ts"
+    "./api": "./src/api.ts",
+    "./geometry": "./src/map-geometry.ts",
+    "./gazetteer": "./src/gazetteer.ts"
   },
   "scripts": {
     "studio": "remotion studio src/index.ts",

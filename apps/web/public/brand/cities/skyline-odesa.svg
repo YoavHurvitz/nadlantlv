@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: אודסה</title><desc>Odesa as the Primorsky Stairs in perspective, a colonnaded boulevard above, an opera house, and a quiet mole. No monuments.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  
+  <line class="water" x1="8" y1="118" x2="232" y2="118" stroke-width="1.1"/><line class="water" x1="20" y1="126" x2="220" y2="126" stroke-width="0.7"/>
+  <line class="ink" x1="8" y1="112" x2="232" y2="112" stroke-width="1.5"/>
+  <!-- stairs, side walls and landings -->
+  <path class="ink" d="M60 112 L100 36 H140 L180 112" stroke-width="1.1"/>
+  <line class="ink" x1="64.3" y1="103.8" x2="175.7" y2="103.8" stroke-width="0.7"/><line class="ink" x1="68.5" y1="95.8" x2="171.5" y2="95.8" stroke-width="0.7"/><line class="ink" x1="72.5" y1="88.3" x2="167.5" y2="88.3" stroke-width="0.7"/><line class="ink" x1="76.3" y1="81.1" x2="163.7" y2="81.1" stroke-width="0.7"/><line class="ink" x1="79.8" y1="74.3" x2="160.2" y2="74.3" stroke-width="0.7"/><line class="ink" x1="83.2" y1="67.9" x2="156.8" y2="67.9" stroke-width="0.7"/><line class="ink" x1="86.3" y1="62.0" x2="153.7" y2="62.0" stroke-width="0.7"/><line class="ink" x1="89.2" y1="56.4" x2="150.8" y2="56.4" stroke-width="0.7"/><line class="ink" x1="91.9" y1="51.4" x2="148.1" y2="51.4" stroke-width="0.7"/><line class="ink" x1="94.3" y1="46.9" x2="145.7" y2="46.9" stroke-width="0.7"/><line class="ink" x1="96.3" y1="43.0" x2="143.7" y2="43.0" stroke-width="0.7"/><line class="ink" x1="98.0" y1="39.7" x2="142.0" y2="39.7" stroke-width="0.7"/><line class="ink" x1="99.3" y1="37.3" x2="140.7" y2="37.3" stroke-width="0.7"/>
+  <defs><clipPath id="stairs"><path d="M60 112 L100 36 H140 L180 112 Z"/></clipPath></defs>
+  <g clip-path="url(#stairs)"><line class="ink" x1="108" y1="36" x2="84" y2="112" stroke-width="0.5"/><line class="ink" x1="114" y1="36" x2="102" y2="112" stroke-width="0.5"/><line class="ink" x1="120" y1="36" x2="120" y2="112" stroke-width="0.5"/><line class="ink" x1="126" y1="36" x2="138" y2="112" stroke-width="0.5"/><line class="ink" x1="132" y1="36" x2="156" y2="112" stroke-width="0.5"/></g>
+  <path class="ink" d="M100 36 V32 H140 V36" stroke-width="1.1"/>
+  <!-- boulevard colonnade at the top -->
+  <line class="ink" x1="84" y1="30" x2="156" y2="30" stroke-width="1.1"/>
+  <line class="ink" x1="86" y1="22" x2="86" y2="30" stroke-width="0.7"/><line class="ink" x1="92" y1="22" x2="92" y2="30" stroke-width="0.7"/><line class="ink" x1="98" y1="22" x2="98" y2="30" stroke-width="0.7"/><line class="ink" x1="104" y1="22" x2="104" y2="30" stroke-width="0.7"/><line class="ink" x1="110" y1="22" x2="110" y2="30" stroke-width="0.7"/><line class="ink" x1="116" y1="22" x2="116" y2="30" stroke-width="0.7"/><line class="ink" x1="122" y1="22" x2="122" y2="30" stroke-width="0.7"/><line class="ink" x1="128" y1="22" x2="128" y2="30" stroke-width="0.7"/><line class="ink" x1="134" y1="22" x2="134" y2="30" stroke-width="0.7"/><line class="ink" x1="140" y1="22" x2="140" y2="30" stroke-width="0.7"/><line class="ink" x1="146" y1="22" x2="146" y2="30" stroke-width="0.7"/><line class="ink" x1="152" y1="22" x2="152" y2="30" stroke-width="0.7"/>
+  <line class="ink" x1="84" y1="22" x2="156" y2="22" stroke-width="1.1"/>
+  <!-- opera house, left -->
+  <rect class="ink" x="14" y="66" width="44" height="46" stroke-width="1.1"/>
+  <path class="ink" d="M12 66 L36 52 L60 66" stroke-width="1.1"/>
+  <path class="ink" d="M24 52 C24 38, 48 38, 48 52" stroke-width="1.1"/>
+  <path class="ink" d="M19.5 112 V90 A4.5 4.5 0 0 1 28.5 90 V112" stroke-width="1.1"/><path class="ink" d="M31.5 112 V90 A4.5 4.5 0 0 1 40.5 90 V112" stroke-width="1.1"/><path class="ink" d="M43.5 112 V90 A4.5 4.5 0 0 1 52.5 90 V112" stroke-width="1.1"/>
+  <path class="ink" d="M20 72 h6 v8 h-6 z M30 72 h6 v8 h-6 z M40 72 h6 v8 h-6 z M50 72 h6 v8 h-6 z" stroke-width="0.7"/>
+  <!-- mole and a small lantern, right -->
+  <path class="ink" d="M186 112 V86 H196 V112" stroke-width="1.1"/>
+  <path class="ink" d="M184 86 H198 L196 80 H186 Z" stroke-width="1.1"/>
+
+  
+
+</svg>

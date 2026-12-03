@@ -19,6 +19,54 @@ export function createProjector(bb: BBox, scale = 20): (point: LonLat) => [numbe
   return ([lon, lat]) => [(lon - bb.w) * scale, (mercY(bb.n) - mercY(lat)) * scale];
 }
 
+export function unproject(bb: BBox, scale: number, point: [number, number]): LonLat {
+  const lon = point[0] / scale + bb.w;
+  const merc = mercY(bb.n) - point[1] / scale;
+  const lat = (2 * Math.atan(Math.exp(merc * D2R)) - Math.PI / 2) * R2D;
+  return [lon, lat];
+}
+
+function paddedBBox(points: LonLat[]): BBox {
+  const lons = points.map((point) => point[0]);
+  const lats = points.map((point) => point[1]);
+  let w = Math.min(...lons);
+  let e = Math.max(...lons);
+  let s = Math.min(...lats);
+  let n = Math.max(...lats);
+  if (e - w < 1e-6) {
+    w -= 0.5;
+    e += 0.5;
+  }
+  if (n - s < 1e-6) {
+    s -= 0.5;
+    n += 0.5;
+  }
+  return { w, e, s, n };
+}
+
+/**
+ * Geographic samples of one representative route.
+ * The curve is `routePoly` (same bend the film stores on each map segment).
+ * The web map draws these coordinates, so the site and the film share one path.
+ */
+export function representativeRoute(points: LonLat[], bend = 0.18): LonLat[] {
+  if (points.length < 2) return points.map((point) => [point[0], point[1]]);
+  const bbox = paddedBBox(points);
+  const scale = 20;
+  const poly = routePoly(points, createProjector(bbox, scale), bend);
+  return poly.pts.map((point) => unproject(bbox, scale, point));
+}
+
+/** Join segment curves into one line, dropping the duplicated joint. */
+export function joinRoutes(segments: LonLat[][]): LonLat[] {
+  const out: LonLat[] = [];
+  for (const segment of segments) {
+    const start = out.length > 0 ? 1 : 0;
+    for (let index = start; index < segment.length; index++) out.push(segment[index]!);
+  }
+  return out;
+}
+
 export type Poly = { pts: [number, number][]; cum: number[]; len: number };
 
 const bez = (

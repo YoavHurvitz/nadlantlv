@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: חרקוב</title><desc>Kharkiv as the constructivist Derzhprom ensemble: stepped concrete blocks, glazed strips, sky-bridges. Architecture only.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  
+  <line class="ink" x1="8" y1="112" x2="232" y2="112" stroke-width="1.5"/>
+  <line class="water" x1="28" y1="120" x2="212" y2="120" stroke-width="0.7"/>
+  <!-- Derzhprom: stepped concrete blocks joined by sky-bridges -->
+  <rect class="ink" x="36" y="50" width="40" height="62" stroke-width="1.1"/><line class="ink" x1="41" y1="54" x2="41" y2="108" stroke-width="0.7"/><line class="ink" x1="46" y1="54" x2="46" y2="108" stroke-width="0.7"/><line class="ink" x1="51" y1="54" x2="51" y2="108" stroke-width="0.7"/><line class="ink" x1="56" y1="54" x2="56" y2="108" stroke-width="0.7"/><line class="ink" x1="61" y1="54" x2="61" y2="108" stroke-width="0.7"/><line class="ink" x1="66" y1="54" x2="66" y2="108" stroke-width="0.7"/><line class="ink" x1="71" y1="54" x2="71" y2="108" stroke-width="0.7"/><rect class="ink" x="42" y="42" width="28" height="8" stroke-width="1.1"/>
+  <rect class="ink" x="98" y="38" width="48" height="74" stroke-width="1.1"/><line class="ink" x1="103" y1="42" x2="103" y2="108" stroke-width="0.7"/><line class="ink" x1="108" y1="42" x2="108" y2="108" stroke-width="0.7"/><line class="ink" x1="113" y1="42" x2="113" y2="108" stroke-width="0.7"/><line class="ink" x1="118" y1="42" x2="118" y2="108" stroke-width="0.7"/><line class="ink" x1="123" y1="42" x2="123" y2="108" stroke-width="0.7"/><line class="ink" x1="128" y1="42" x2="128" y2="108" stroke-width="0.7"/><line class="ink" x1="133" y1="42" x2="133" y2="108" stroke-width="0.7"/><line class="ink" x1="138" y1="42" x2="138" y2="108" stroke-width="0.7"/><rect class="ink" x="104" y="30" width="36" height="8" stroke-width="1.1"/><rect class="ink" x="110" y="22" width="24" height="8" stroke-width="1.1"/>
+  <rect class="ink" x="168" y="50" width="40" height="62" stroke-width="1.1"/><line class="ink" x1="173" y1="54" x2="173" y2="108" stroke-width="0.7"/><line class="ink" x1="178" y1="54" x2="178" y2="108" stroke-width="0.7"/><line class="ink" x1="183" y1="54" x2="183" y2="108" stroke-width="0.7"/><line class="ink" x1="188" y1="54" x2="188" y2="108" stroke-width="0.7"/><line class="ink" x1="193" y1="54" x2="193" y2="108" stroke-width="0.7"/><line class="ink" x1="198" y1="54" x2="198" y2="108" stroke-width="0.7"/><line class="ink" x1="203" y1="54" x2="203" y2="108" stroke-width="0.7"/><rect class="ink" x="174" y="42" width="28" height="8" stroke-width="1.1"/>
+  <rect class="ink fill-paper" x="76" y="64" width="22" height="7" stroke-width="1.1"/>
+  <rect class="ink fill-paper" x="146" y="64" width="22" height="7" stroke-width="1.1"/>
+  <rect class="ink fill-paper" x="76" y="88" width="22" height="6" stroke-width="1.1"/>
+  <rect class="ink fill-paper" x="146" y="88" width="22" height="6" stroke-width="1.1"/>
+  <rect class="ink" x="12" y="84" width="24" height="28" stroke-width="1.1"/>
+  <rect class="ink" x="208" y="84" width="24" height="28" stroke-width="1.1"/>
+  <line class="ink" x1="14" y1="92" x2="34" y2="92" stroke-width="0.7"/><line class="ink" x1="14" y1="98" x2="34" y2="98" stroke-width="0.7"/><line class="ink" x1="14" y1="104" x2="34" y2="104" stroke-width="0.7"/><line class="ink" x1="210" y1="92" x2="230" y2="92" stroke-width="0.7"/><line class="ink" x1="210" y1="98" x2="230" y2="98" stroke-width="0.7"/><line class="ink" x1="210" y1="104" x2="230" y2="104" stroke-width="0.7"/>
+  <line class="gold" x1="98" y1="60" x2="146" y2="60" stroke-width="0.7"/>
+
+  
+
+</svg>
