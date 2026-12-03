@@ -9,6 +9,8 @@ import { Link } from "@/i18n/navigation";
 import { mainStops, routeThrough } from "@/lib/atlas-route";
 import type { AtlasCoord, AtlasDemo, AtlasLang, AtlasPlace, AtlasStop } from "@/lib/atlas-types";
 
+import { RouteQuestion } from "@/components/research/route-question";
+
 import { AtlasMap } from "./atlas-map";
 
 const INK_MS = 2400;
@@ -276,6 +278,7 @@ export function JourneyAtlas({ demo, locale }: Props) {
             </div>
           </form>
         ) : null}
+        <RouteQuestion />
         <div className="atlas-actions">
           {phase === "build" ? (
             <button

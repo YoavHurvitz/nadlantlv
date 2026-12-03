@@ -19,6 +19,15 @@ export type DossierClaim = {
   sources: string[];
   /** Local person ids. Never put these into a search query. */
   people?: string[];
+  /** Local journey-stop id. Not sent on a research query. */
+  stopId?: string | null;
+  /** One of the ten question keys, when the claim came from a family answer. */
+  questionKey?: string;
+  /**
+   * Sensitive claims stay out of the film until someone turns this on.
+   * Omitted means the usual confidence rule applies.
+   */
+  includeInFilm?: boolean;
 };
 
 /** A dated event on the world spine. It is context, not proof that an ancestor was present. */

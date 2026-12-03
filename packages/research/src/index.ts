@@ -20,6 +20,46 @@ export {
 } from "./familytree.ts";
 export { parseGedcom, parseGedcomDate, type GedcomImportOptions } from "./gedcom.ts";
 export { assertPlaceYearQuery, collectPersonNames, nameInQuery } from "./privacy.ts";
+export {
+  LANGUAGE_CHIPS,
+  ORAL_HISTORY_KEY,
+  ORAL_HISTORY_TRUNK,
+  QUESTION_KEYS,
+  RESEARCH_META,
+  RESEARCH_QUESTIONS,
+  RU_NEEDS_NATIVE_REVIEW,
+  TOPIC_QUERY_WORDS,
+  chipsFor,
+  copyFor,
+  findingsQuestions,
+  grandmaPrompts,
+  isAnswerQuestionKey,
+  isQuestionKey,
+  isSensitive,
+  promptByKey,
+  questionByKey,
+  questionsForScreen,
+  questionsInAskOrder,
+  type AnswerQuestionKey,
+  type QuestionCopy,
+  type QuestionKey,
+  type QuestionLang,
+  type QuestionTopic,
+  type ResearchQuestion,
+} from "./questions.ts";
+export {
+  attachAnswerClaims,
+  claimsFromAnswers,
+  confidenceFor,
+  foldAnswersIntoTree,
+  mergeAnswerTargets,
+  parseFamilyAnswers,
+  skippedLines,
+  type AnswerParseResult,
+  type AnswerSource,
+  type FamilyAnswer,
+} from "./answers.ts";
+export { inviteIncludesSuitcase, whatsAppInvite, type WhatsAppInvite } from "./whatsapp.ts";
 export { failureDecision, recordPass, type ResearchPhase } from "./chain.ts";
 export {
   claimsForStory,

@@ -12,8 +12,10 @@ import {
   assertPlaceYearQuery,
   collectPersonNames,
   createNarrationProvider,
+  foldAnswersIntoTree,
   validateFamilyTree,
   type DossierClaim,
+  type FamilyAnswer,
   type FamilyTree,
   type FetchLike,
   type ImageCredit,
@@ -31,6 +33,8 @@ export type BuildStoryInput = {
   periodImages?: ImageCredit[];
   claims?: DossierClaim[];
   consentNameSearch?: boolean;
+  /** Family answers. Also read from tree.answers when this is omitted. */
+  answers?: FamilyAnswer[];
   lang?: "he" | "en";
   env?: NodeJS.ProcessEnv;
   /** Injected in tests. Production uses the platform fetch. */
@@ -54,13 +58,17 @@ export type BuildStoryResult = {
 
 export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResult> {
   const lang = input.lang ?? "he";
-  const validation = validateFamilyTree(input.tree);
+  const tree = foldAnswersIntoTree({
+    ...input.tree,
+    answers: input.answers ?? input.tree.answers,
+  });
+  const validation = validateFamilyTree(tree);
   if (!validation.ok) {
     throw new Error(`familytree.json is not usable: ${validation.errors.join("; ")}`);
   }
-  const names = collectPersonNames(input.tree);
+  const names = collectPersonNames(tree);
   const dossier = await gatherDossier({
-    tree: input.tree,
+    tree,
     consentNameSearch: input.consentNameSearch,
     fetch: input.fetch,
     env: input.env ?? process.env,
@@ -70,7 +78,7 @@ export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResu
   }
 
   const { outline, storyboard, warnings, files } = buildStoryPackage({
-    tree: input.tree,
+    tree,
     claims: [...(input.claims ?? []), ...claimsForStory(dossier.claims)],
     world: dossier.world,
     media: input.media,
@@ -86,7 +94,7 @@ export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResu
     storyboard,
     files,
     timeline,
-    rows: mapFamilyTree(input.familyId, input.tree),
+    rows: mapFamilyTree(input.familyId, tree),
     researchQueries: dossier.queries,
     dossier,
     warnings: [...validation.warnings, ...dossier.warnings, ...warnings],

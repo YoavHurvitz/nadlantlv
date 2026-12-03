@@ -122,6 +122,64 @@ test("build_story returns an outline, a storyboard, and rows, and does not query
   );
 });
 
+test("a family answer is a tradition claim on the person and the stop, and the query stays place and year", async () => {
+  const tree = parseGedcom(GEDCOM, { today: "2026-12-02" });
+  tree.answers = [
+    {
+      id: "a-q3",
+      questionKey: "q3_what_people_did",
+      personIds: ["pI2"],
+      stopId: "Odessa",
+      placeId: "Odessa",
+      text: "David Cohen taught in Odessa",
+      chips: ["A trade"],
+      skipped: false,
+      lang: "en",
+      source: "buyer",
+      createdAt: "2026-12-03T00:00:00.000Z",
+      year: 1905,
+    },
+    {
+      id: "a-trunk",
+      questionKey: "oral_history_trunk",
+      personIds: ["pI2"],
+      text: "One suitcase.",
+      skipped: false,
+      lang: "en",
+      source: "grandparent",
+      createdAt: "2026-12-03T00:00:00.000Z",
+    },
+  ];
+  const result = await buildStory({
+    familyId: "fam_cohen",
+    tree,
+    consentNameSearch: false,
+    lang: "en",
+    env: {},
+    fetch: emptyFetch,
+  });
+  const claim = result.dossier.claims.find((item) => item.questionKey === "q3_what_people_did");
+  assert.equal(claim?.confidence, "tradition");
+  assert.deepEqual(claim?.people, ["pI2"]);
+  assert.equal(claim?.stopId, "Odessa");
+  assert.equal(
+    result.dossier.claims.some((item) => item.topic === "oral" && item.text.en === "One suitcase."),
+    true,
+  );
+  for (const query of result.researchQueries) {
+    assert.equal(/cohen|david|miriam|leah/i.test(query), false, query);
+    assert.equal(query.includes("taught"), false);
+  }
+  const said = result.storyboard.scenes
+    .flatMap((scene) => scene.say.map((line) => line.en))
+    .join(" ");
+  assert.equal(said.includes("taught in Odessa"), false);
+  const facts = result.storyboard.scenes
+    .flatMap((scene) => scene.facts.map((line) => line.en))
+    .join(" ");
+  assert.match(facts, /One suitcase/);
+});
+
 test("build_story fails when the tree is broken", async () => {
   await assert.rejects(
     () =>
