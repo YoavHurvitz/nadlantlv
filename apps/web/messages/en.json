@@ -25,7 +25,7 @@
   },
   "Upload": {
     "title": "Upload a photo",
-    "help": "Without API keys the pipeline runs locally as a draft: the same photo comes back, and the page gently animates it. When a model provider is configured, the worker calls fal.ai or Replicate.",
+    "help": "Without Supabase this page runs a local draft and the same photo comes back. With Supabase, restore and animate are queued for Edge Functions. fal.ai runs only when that project has a key.",
     "file": "Photo file",
     "colorize": "Colorize the photo",
     "submit": "Send",
@@ -55,6 +55,7 @@
     "oral": "What the family tells",
     "consent": "Name searches are allowed. Without this, research uses place and year only.",
     "submit": "Check the journey",
+    "queued": "Research is queued. It uses place and year, unless you allowed a name search.",
     "error": "Some details are missing",
     "unplaced": "No map point for: {places}",
     "kinds": "Stop kinds"

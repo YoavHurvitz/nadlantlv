@@ -36,7 +36,7 @@ export function useAlbum(initialFamilyId: string | null) {
     let stop = false;
 
     async function tick() {
-      if (provider !== "fal" && provider !== "replicate") {
+      if (provider !== "fal" && provider !== "replicate" && provider !== "edge") {
         const response = await fetch("/api/photos/advance", {
           method: "POST",
           headers: { "content-type": "application/json" },

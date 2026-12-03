@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
-import { journeyFormToRows, parseJourneyForm, type JourneyPlaceKind } from "@fj/db/form";
+import { useLocale, useTranslations } from "next-intl";
+import { parseJourneyForm, type JourneyPlaceKind } from "@fj/db/form";
 
 import { Button } from "@/components/ui/button";
 
@@ -10,8 +10,9 @@ const KINDS: JourneyPlaceKind[] = ["origin", "transit", "residence", "arrival"];
 
 type StopView = { place: string; year: number | null; note: string | null };
 
-export function JourneyForm() {
+export function JourneyForm({ familyId }: { familyId?: string | null }) {
   const t = useTranslations("Journey");
+  const locale = useLocale();
   const [given, setGiven] = useState("");
   const [surname, setSurname] = useState("");
   const [birthYear, setBirthYear] = useState("");
@@ -22,33 +23,47 @@ export function JourneyForm() {
   const [oral, setOral] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [queued, setQueued] = useState(false);
   const [stops, setStops] = useState<StopView[] | null>(null);
 
-  function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    const parsed = parseJourneyForm({
+    const payload = {
+      preferredLang: locale === "en" ? "en" : "he",
+      familyId: familyId ?? undefined,
       person: { given, surname, birthYear: birthYear || undefined },
       places: [
-        { place: origin, year: originYear || undefined, kind: "origin" },
-        { place: arrival, year: arrivalYear || undefined, kind: "arrival" },
+        { place: origin, year: originYear || undefined, kind: "origin" as const },
+        { place: arrival, year: arrivalYear || undefined, kind: "arrival" as const },
       ].filter((place) => place.place.trim()),
       oralHistory: oral,
       consentNameSearch: consent,
-    });
+    };
+    const parsed = parseJourneyForm(payload);
     if (!parsed.ok) {
       setStops(null);
+      setQueued(false);
       setError(parsed.errors[0] ?? t("error"));
       return;
     }
-    const rows = journeyFormToRows("preview", parsed.value);
-    setError(rows.unplaced.length ? t("unplaced", { places: rows.unplaced.join(", ") }) : null);
-    setStops(
-      rows.journeyStops.map((stop) => ({
-        place: stop.place_name,
-        year: stop.year,
-        note: stop.note,
-      })),
-    );
+    const response = await fetch("/api/journey", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const body = (await response.json().catch(() => null)) as {
+      error?: string;
+      unplaced?: string[];
+      stops?: StopView[];
+    } | null;
+    if (!response.ok || !body?.stops) {
+      setQueued(false);
+      setError(body?.error ?? t("error"));
+      return;
+    }
+    setQueued(true);
+    setError(body.unplaced?.length ? t("unplaced", { places: body.unplaced.join(", ") }) : null);
+    setStops(body.stops);
   }
 
   return (
@@ -137,6 +152,7 @@ export function JourneyForm() {
         {t("kinds")}: {KINDS.join(", ")}
       </p>
       <Button type="submit">{t("submit")}</Button>
+      {queued ? <p className="studio-muted text-sm">{t("queued")}</p> : null}
       {error ? <p className="studio-muted text-sm">{error}</p> : null}
       {stops ? (
         <ul className="space-y-1 text-sm">

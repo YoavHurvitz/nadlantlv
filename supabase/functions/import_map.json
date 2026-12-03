@@ -1,0 +1,11 @@
+{
+  "imports": {
+    "@fj/db": "../../packages/db/src/index.ts",
+    "@fj/db/map": "../../packages/db/src/map.ts",
+    "@fj/research": "../../packages/research/src/index.ts",
+    "@fj/pipeline": "../../packages/pipeline/src/index.ts",
+    "@fj/pipeline/media": "../../packages/pipeline/src/media.ts",
+    "@fj/film/api": "../../packages/film/src/api.ts",
+    "@fj/film/plan": "../../packages/film/src/plan.ts"
+  }
+}

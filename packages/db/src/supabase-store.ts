@@ -192,16 +192,28 @@ export class SupabaseJobStore implements JobStore {
       .single();
     fail(photoInsert.error, "create photo");
 
-    const jobInsert = await this.client.from("jobs").insert({
-      photo_id: input.id,
-      family_id: familyId,
-      step: "restore",
-      status: "queued",
-      payload: { imageUrl: input.originalUrl, colorize: input.colorize },
-    });
+    const jobInsert = await this.client
+      .from("jobs")
+      .insert({
+        photo_id: input.id,
+        family_id: familyId,
+        step: "restore",
+        status: "queued",
+        payload: { imageUrl: input.originalUrl, colorize: input.colorize },
+      })
+      .select("id")
+      .single();
     fail(jobInsert.error, "enqueue restore");
+    await kickEdgeJob((jobInsert.data as { id: string }).id);
 
     return toPhoto(photoInsert.data as PhotoRow);
+  }
+
+  async createFamily(title = "Family Journey"): Promise<string> {
+    const id = crypto.randomUUID();
+    const created = await this.client.from("families").insert({ id, title });
+    fail(created.error, "create family");
+    return id;
   }
 
   async getPhoto(id: string): Promise<PhotoRecord | null> {
@@ -368,27 +380,63 @@ export class SupabaseJobStore implements JobStore {
     fail(photo.error, "mark photo failed");
   }
 
-  async enqueue(input: EnqueueInput): Promise<void> {
-    const { error } = await this.client.from("jobs").insert({
-      photo_id: input.photoId,
-      family_id: input.familyId,
-      step: input.step,
-      status: "queued",
-      payload: input.payload,
-    });
-    fail(error, "enqueue job");
-    if (input.step !== "animate" || !input.photoId) return;
-
-    const current = await this.getPhoto(input.photoId);
-    if (!current) return;
-    const { error: photoError } = await this.client
-      .from("photos")
-      .update({
-        animate_attempts: current.animateAttempts + 1,
-        error: null,
-        status: current.status === "failed" ? current.status : "processing",
+  async enqueue(input: EnqueueInput): Promise<string> {
+    const inserted = await this.client
+      .from("jobs")
+      .insert({
+        photo_id: input.photoId,
+        family_id: input.familyId,
+        step: input.step,
+        status: "queued",
+        payload: input.payload,
       })
-      .eq("id", input.photoId);
-    fail(photoError, "count animate attempt");
+      .select("id")
+      .single();
+    if (inserted.error) {
+      if (inserted.error.code === "23505") {
+        throw new Error("a job for this step is already active");
+      }
+      fail(inserted.error, "enqueue job");
+    }
+    const jobId = (inserted.data as { id: string }).id;
+    await kickEdgeJob(jobId);
+    if (input.step === "animate" && input.photoId) {
+      const current = await this.getPhoto(input.photoId);
+      if (current) {
+        const { error: photoError } = await this.client
+          .from("photos")
+          .update({
+            animate_attempts: current.animateAttempts + 1,
+            error: null,
+            status: current.status === "failed" ? current.status : "processing",
+          })
+          .eq("id", input.photoId);
+        fail(photoError, "count animate attempt");
+      }
+    }
+    return jobId;
+  }
+}
+
+async function kickEdgeJob(jobId: string): Promise<void> {
+  const secret = process.env.FJ_DISPATCH_SECRET?.trim();
+  const base = process.env.SUPABASE_URL?.trim();
+  if (!secret || !base) return;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    await fetch(`${base.replace(/\/$/, "")}/functions/v1/process-job`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-fj-dispatch": secret,
+      },
+      body: JSON.stringify({ job_id: jobId }),
+      signal: controller.signal,
+    });
+  } catch {
+    // The jobs trigger is the other dispatcher. A missing function must not fail the insert.
+  } finally {
+    clearTimeout(timer);
   }
 }

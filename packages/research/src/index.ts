@@ -20,6 +20,14 @@ export {
 } from "./familytree.ts";
 export { parseGedcom, parseGedcomDate, type GedcomImportOptions } from "./gedcom.ts";
 export { assertPlaceYearQuery, collectPersonNames, nameInQuery } from "./privacy.ts";
+export { failureDecision, recordPass, type ResearchPhase } from "./chain.ts";
+export {
+  claimsForStory,
+  dossierFromPasses,
+  researchTarget,
+  type TargetPass,
+  type TargetPassEnv,
+} from "./target-pass.ts";
 export {
   type DossierClaim,
   type DossierPlace,
