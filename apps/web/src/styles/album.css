@@ -191,10 +191,38 @@
 
 .album-pair figcaption,
 .album-place {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mk-space-2);
   font-family: var(--mk-font-display);
   font-size: var(--mk-size-map-label);
   line-height: 1;
   color: var(--mk-ink);
+}
+
+/* 4.3: the waypoint pin drops and settles once (700ms ease-ink, no bounce). */
+.album-place-pin {
+  flex: none;
+  animation: album-pin-settle var(--mk-duration-medium) var(--mk-ease-ink) both;
+}
+
+@keyframes album-pin-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+/* 6.1: «הנפשה מלאכותית» sits on the clip's corner. */
+.album-clip-frame {
+  position: relative;
+  display: inline-block;
+  width: min(100%, 280px);
+}
+
+.album-clip-frame .album-clip {
+  display: block;
+  width: 100%;
 }
 
 .album-row {
@@ -304,4 +332,12 @@
   .album-clip {
     transition: none;
   }
+
+  .album-place-pin {
+    animation: none;
+  }
+}
+
+html.reduce-motion .album-place-pin {
+  animation: none;
 }
