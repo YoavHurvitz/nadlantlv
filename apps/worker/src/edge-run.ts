@@ -10,6 +10,7 @@ import { mapFamilyTree } from "@fj/db/map";
 import type { EnqueueInput, JobPayload, PhotoPatch } from "../../../packages/db/src/types.ts";
 import { buildStoryPackage, narrateStoryboard } from "@fj/film/api";
 import { buildStoryboard } from "@fj/film/plan";
+import { falEndpoint, falQueueBody } from "../../../packages/pipeline/src/fal-models.ts";
 import { followUpStep, patchAfterStep } from "../../../packages/pipeline/src/settle.ts";
 import type { PhotoStep } from "../../../packages/pipeline/src/steps.ts";
 import {
@@ -81,12 +82,6 @@ export type EdgeOutcome =
   | { status: "waiting"; requestId: string }
   | { status: "succeeded" }
   | { status: "failed"; message: string };
-
-const MODELS = {
-  restore: "fal-ai/image-apps-v2/photo-restoration",
-  colorize: "fal-ai/ddcolor",
-  animate: "fal-ai/wan/v2.7/image-to-video",
-} as const;
 
 export async function runEdgeJob(
   jobId: string,
@@ -274,7 +269,7 @@ async function submitFal(
       "FJ_DISPATCH_SECRET and SUPABASE_URL are required for the fal webhook",
     );
   }
-  const model = falModel(step, deps.env);
+  const model = falEndpoint(step, deps.env);
   const response = await deps.fetch(
     `https://queue.fal.run/${model}?fal_webhook=${encodeURIComponent(webhook)}`,
     {
@@ -283,7 +278,7 @@ async function submitFal(
         Authorization: `Key ${key}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ image_url: imageUrl }),
+      body: JSON.stringify(falQueueBody(step, imageUrl)),
     },
   );
   if (!response.ok) {
@@ -296,12 +291,6 @@ async function submitFal(
   const saved = await deps.store.savePayload(job.id, payload);
   if (!saved) return { status: "skipped" };
   return { status: "waiting", requestId: body.request_id };
-}
-
-function falModel(step: PhotoStep, env: EdgeEnv): string {
-  if (step === "restore") return env.FAL_RESTORE_MODEL?.trim() || MODELS.restore;
-  if (step === "colorize") return env.FAL_COLORIZE_MODEL?.trim() || MODELS.colorize;
-  return env.FAL_ANIMATE_MODEL?.trim() || MODELS.animate;
 }
 
 export function falWebhookUrl(env: EdgeEnv): string | null {

@@ -195,6 +195,12 @@ test("restore submits to the fal queue once and the webhook chains colorize, not
     urls.push(url);
     assert.equal(init?.method, "POST");
     assert.equal(init?.headers?.Authorization, "Key test-key");
+    const body = JSON.parse(init?.body ?? "{}") as {
+      fix_colors?: boolean;
+      remove_scratches?: boolean;
+    };
+    assert.equal(body.remove_scratches, true);
+    assert.equal(body.fix_colors, false);
     assert.equal(urls.length, 1);
     return {
       ok: true,
@@ -214,7 +220,7 @@ test("restore submits to the fal queue once and the webhook chains colorize, not
   assert.equal(waiting.status, "waiting");
   assert.equal(job.status, "running");
   assert.equal(job.payload.falRequestId, "req-1");
-  assert.ok(urls[0]?.startsWith("https://queue.fal.run/"));
+  assert.ok(urls[0]?.startsWith("https://queue.fal.run/fal-ai/image-apps-v2/photo-restoration"));
   assert.equal(
     urls.some((url) => url.startsWith("https://fal.run/")),
     false,

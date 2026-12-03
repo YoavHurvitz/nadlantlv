@@ -1,6 +1,8 @@
+import type { SecretLookup } from "./secrets.ts";
+
 /** Shared dispatch secret. The service role stays on the server; this header is not a user session. */
-export function authorized(req: Request): boolean {
-  const secret = Deno.env.get("FJ_DISPATCH_SECRET")?.trim() ?? "";
+export async function authorized(req: Request, lookup: SecretLookup): Promise<boolean> {
+  const secret = (await lookup("FJ_DISPATCH_SECRET")).trim();
   if (!secret) return false;
   const header = req.headers.get("x-fj-dispatch") ?? "";
   const token = new URL(req.url).searchParams.get("token") ?? "";

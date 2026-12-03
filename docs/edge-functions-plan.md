@@ -61,7 +61,7 @@ Chaining is one database job, not a function calling another function. Each chun
 
 Supabase free-plan quotas above are not a bill. Past the quota the project is throttled rather than charged. These are the things that do cost money:
 
-- **fal.ai** (`FAL_KEY`): restore, colorize, and animate. Each submission is a paid inference. The webhook path submits once. Do not retry a row that already has `falRequestId`.
+- **fal.ai** (`fal_key` in Vault, or `FAL_KEY` in the environment): restore, colorize, and animate. Each submission is a paid inference. The webhook path submits once. Do not retry a row that already has `falRequestId`. Approximate list prices are in the model table below.
 - **fal.ai or ElevenLabs narration**, only if you set `EDGE_ALLOW_PAID_NARRATION=1` and the provider key. Off by default.
 - **Europeana and OpenAlex keys** are application keys, not metered by this repo. Europeana is optional.
 - **Remotion** company license is out of scope and not incurred here.
@@ -69,38 +69,53 @@ Supabase free-plan quotas above are not a bill. Past the quota the project is th
 
 Wikidata, Wikimedia Commons, Internet Archive, OpenAlex (without a key), and Crossref are public HTTP APIs. The user-agent is `FamilyJourney/0.1`.
 
+## Models
+
+Chosen from the fal catalog on 2026-12-03. Endpoint ids and request bodies live in `packages/pipeline/src/fal-models.ts`. Prices are fal's list prices from each model's `llms.txt` page, not a quote. A 2 megapixel scan is the example size for color.
+
+| Step     | Endpoint                                 | Why                                                                                                                       | Approx. cost                                               |
+| -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Restore  | `fal-ai/image-apps-v2/photo-restoration` | Old photos, scratches, resolution. Commercial use on fal. `fix_colors` is sent false so color stays a separate choice.    | $0.04 per image                                            |
+| Colorize | `fal-ai/ddcolor`                         | Optional. Black-and-white to color, including faces. Commercial use on fal.                                               | $0.001 per megapixel (about $0.002 for a 2 megapixel scan) |
+| Animate  | `fal-ai/ltx-video/image-to-video`        | About 5 seconds. The prompt asks for a fixed camera and slight motion. It does not ask the photograph to breathe or zoom. | $0.02 per video                                            |
+
+One photo is about **$0.06** without color and about **$0.062** with color at 2 megapixels. Ten photos with color are about **$0.62**. Queue time is not billed.
+
+CodeFormer (`fal-ai/codeformer`, about $0.0021 per megapixel) is not used. fal marks that endpoint commercial, and the upstream weights are under the S-Lab license, which is non-commercial. Wan image-to-video is not used: it is a longer, more expensive generative clip than this still needs.
+
 ## Secrets to set after merge
 
-Do not put these in git. Set the function secrets in the Supabase dashboard (Edge Functions → Secrets). `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are injected. Do not create a secret whose name starts with `SUPABASE_`.
+Do not put these in git. There is no Supabase management token in this setup, so app secrets go in Vault through SQL. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are injected into Edge Functions. Do not create a secret whose name starts with `SUPABASE_`.
 
-| Secret                                                         | Required                              | Where                                                             |
-| -------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------- |
-| `FAL_KEY`                                                      | Yes, for restore / colorize / animate | Edge Function secret                                              |
-| `FJ_DISPATCH_SECRET`                                           | Yes                                   | Edge Function secret. Same value as Vault `fj_dispatch_secret`.   |
-| `EUROPEANA_API_KEY`                                            | No                                    | Edge Function secret. Omit to skip Europeana. Never the demo key. |
-| `OPENALEX_API_KEY`                                             | No                                    | Edge Function secret.                                             |
-| `EDGE_ALLOW_PAID_NARRATION`                                    | No                                    | Set to `1` only if you accept narration charges.                  |
-| `FAL_RESTORE_MODEL`, `FAL_COLORIZE_MODEL`, `FAL_ANIMATE_MODEL` | No                                    | Override the defaults in `packages/pipeline`.                     |
+A function reads `Deno.env` first and Vault second, once per request. The Vault names are `fj_dispatch_secret`, `fal_key`, and `europeana_api_key`. `fj_get_secret` refuses any other name.
 
-Then in the SQL editor, store the dispatch URL and the same secret in Vault (this is not in the migration, because the migration must not contain the secret):
+| What the code looks up | Vault name           | Required                                                   |
+| ---------------------- | -------------------- | ---------------------------------------------------------- |
+| `FJ_DISPATCH_SECRET`   | `fj_dispatch_secret` | Yes. The pg_net trigger reads this same name.              |
+| `FAL_KEY`              | `fal_key`            | Yes, for restore / colorize / animate                      |
+| `EUROPEANA_API_KEY`    | `europeana_api_key`  | No. Never the demo key.                                    |
+| `fj_dispatch_url`      | `fj_dispatch_url`    | Yes for the trigger. Not readable through `fj_get_secret`. |
 
 ```sql
+select public.fj_set_secret('fj_dispatch_secret', '<random string>');
+select public.fj_set_secret('fal_key', '<fal key>');
+-- optional
+select public.fj_set_secret('europeana_api_key', '<application key>');
 select vault.create_secret(
   'https://gvnbcrfwhqawwbmybjaq.supabase.co/functions/v1/process-job',
   'fj_dispatch_url'
 );
-select vault.create_secret('<same value as FJ_DISPATCH_SECRET>', 'fj_dispatch_secret');
 ```
 
-The web server may also set `FJ_DISPATCH_SECRET` so the upload and journey routes poke `process-job` after insert. That poke is safe to repeat: a second claim no-ops. The database trigger is what chains the following chunks.
+`fj_set_secret` updates the row when the name already exists. The Next server may still set `FJ_DISPATCH_SECRET` so an upload or journey insert pokes `process-job`. That poke is safe to repeat. The database trigger chains the following chunks. `OPENALEX_API_KEY`, narration keys, and `FAL_*_MODEL` overrides stay environment variables; they are not in the Vault whitelist.
 
 ## Apply
 
-1. Run `packages/db/migrations/0006_edge_job_chain.sql` in the SQL editor (after 0001–0005).
-2. Set the secrets and the two Vault rows above.
-3. `supabase functions deploy process-job` and `supabase functions deploy fal-webhook` from this repo. `verify_jwt` is false in `supabase/config.toml`; both functions require `x-fj-dispatch` or, for fal, the `token` query on the webhook URL.
-4. In the fal dashboard, no extra webhook configuration is required: the submit call passes `fal_webhook`.
-5. Kick any rows that were queued before Vault existed: `select public.fj_dispatch_queued();`
+1. Run `packages/db/migrations/0006_edge_job_chain.sql`, then `packages/db/migrations/0007_app_secrets.sql`.
+2. Run the SQL above. Do not set Edge Function secrets through the management API.
+3. `supabase functions deploy process-job` and `supabase functions deploy fal-webhook` from this repo. `verify_jwt` is false in `supabase/config.toml`. Both functions accept `x-fj-dispatch` or, for fal, the `token` query on the webhook URL.
+4. No extra fal dashboard webhook is required: the submit call passes `fal_webhook`.
+5. Kick rows queued before the dispatch secret existed: `select public.fj_dispatch_queued();`
 
 ## Functions
 
