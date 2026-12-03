@@ -2,15 +2,18 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import type { JobStore } from "./store";
 import type {
+  AlbumPatch,
   CreatePhotoInput,
   EnqueueInput,
   JobPayload,
   JobRecord,
   JobStatus,
+  PhotoMotion,
   PhotoPatch,
   PhotoRecord,
   PhotoStatus,
   PipelineStep,
+  RestoreChoice,
   SaveOriginalInput,
 } from "./types";
 
@@ -27,6 +30,13 @@ type PhotoRow = {
   status: PhotoStatus;
   error: string | null;
   created_at: string;
+  caption?: string | null;
+  place_name?: string | null;
+  prefer_original?: boolean | null;
+  restore_choice?: string | null;
+  motion?: string | null;
+  animate_attempts?: number | null;
+  audio_url?: string | null;
 };
 
 type JobRow = {
@@ -52,7 +62,18 @@ function asPayload(value: unknown): JobPayload {
   return value as JobPayload;
 }
 
+function asRestoreChoice(value: string | null | undefined): RestoreChoice {
+  if (value === "keep" || value === "original" || value === "pending") return value;
+  return "pending";
+}
+
+function asMotion(value: string | null | undefined): PhotoMotion {
+  if (value === "still" || value === "approved" || value === "pending") return value;
+  return "pending";
+}
+
 function toPhoto(row: PhotoRow): PhotoRecord {
+  const restoreChoice = asRestoreChoice(row.restore_choice);
   return {
     id: row.id,
     familyId: row.family_id,
@@ -64,6 +85,13 @@ function toPhoto(row: PhotoRow): PhotoRecord {
     status: row.status,
     error: row.error,
     createdAt: row.created_at,
+    caption: row.caption ?? null,
+    placeName: row.place_name ?? null,
+    restoreChoice,
+    preferOriginal: restoreChoice === "original" || row.prefer_original === true,
+    motion: asMotion(row.motion),
+    animateAttempts: row.animate_attempts ?? 0,
+    audioUrl: row.audio_url ?? null,
   };
 }
 
@@ -88,6 +116,21 @@ function photoUpdate(patch: PhotoPatch): Record<string, unknown> {
   if (patch.restoredUrl !== undefined) row.restored_url = patch.restoredUrl;
   if (patch.colorizedUrl !== undefined) row.colorized_url = patch.colorizedUrl;
   if (patch.animatedUrl !== undefined) row.animated_url = patch.animatedUrl;
+  if (patch.status !== undefined) row.status = patch.status;
+  if (patch.error !== undefined) row.error = patch.error;
+  return row;
+}
+
+function albumUpdate(patch: AlbumPatch): Record<string, unknown> {
+  const row: Record<string, unknown> = {};
+  if (patch.caption !== undefined) row.caption = patch.caption;
+  if (patch.placeName !== undefined) row.place_name = patch.placeName;
+  if (patch.audioUrl !== undefined) row.audio_url = patch.audioUrl;
+  if (patch.restoreChoice !== undefined) {
+    row.restore_choice = patch.restoreChoice;
+    row.prefer_original = patch.restoreChoice === "original";
+  }
+  if (patch.motion !== undefined) row.motion = patch.motion;
   if (patch.status !== undefined) row.status = patch.status;
   if (patch.error !== undefined) row.error = patch.error;
   return row;
@@ -167,6 +210,53 @@ export class SupabaseJobStore implements JobStore {
     return data ? toPhoto(data as PhotoRow) : null;
   }
 
+  async listPhotos(familyId: string): Promise<PhotoRecord[]> {
+    const { data, error } = await this.client
+      .from("photos")
+      .select("*")
+      .eq("family_id", familyId)
+      .order("created_at", { ascending: true });
+    fail(error, "list photos");
+    return ((data ?? []) as PhotoRow[]).map((row) => toPhoto(row));
+  }
+
+  async listJobs(photoId: string): Promise<JobRecord[]> {
+    const { data, error } = await this.client
+      .from("jobs")
+      .select("*")
+      .eq("photo_id", photoId)
+      .order("created_at", { ascending: true });
+    fail(error, "list jobs");
+    return ((data ?? []) as JobRow[]).map((row) => toJob(row));
+  }
+
+  async patchAlbum(photoId: string, patch: AlbumPatch): Promise<PhotoRecord | null> {
+    const row = albumUpdate(patch);
+    if (Object.keys(row).length === 0) return this.getPhoto(photoId);
+    const { data, error } = await this.client
+      .from("photos")
+      .update(row)
+      .eq("id", photoId)
+      .select("*")
+      .maybeSingle();
+    fail(error, "update album");
+    return data ? toPhoto(data as PhotoRow) : null;
+  }
+
+  async cancelQueuedAnimate(photoId: string): Promise<void> {
+    const { error } = await this.client
+      .from("jobs")
+      .update({
+        status: "failed",
+        error: "kept still",
+        finished_at: new Date().toISOString(),
+      })
+      .eq("photo_id", photoId)
+      .eq("step", "animate")
+      .eq("status", "queued");
+    fail(error, "cancel animate");
+  }
+
   async claimNextJob(): Promise<JobRecord | null> {
     const queued = await this.client
       .from("jobs")
@@ -195,6 +285,41 @@ export class SupabaseJobStore implements JobStore {
         .update({ status: "processing" })
         .eq("id", job.photoId)
         .in("status", ["uploaded", "queued"]);
+      fail(photo.error, "mark photo processing");
+    }
+    return job;
+  }
+
+  async claimNextPhotoJob(familyId: string): Promise<JobRecord | null> {
+    const queued = await this.client
+      .from("jobs")
+      .select("*")
+      .eq("status", "queued")
+      .eq("family_id", familyId)
+      .in("step", ["restore", "colorize", "animate"])
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    fail(queued.error, "read photo queue");
+    if (!queued.data) return null;
+
+    const claimed = await this.client
+      .from("jobs")
+      .update({ status: "running", started_at: new Date().toISOString() })
+      .eq("id", (queued.data as JobRow).id)
+      .eq("status", "queued")
+      .select("*")
+      .maybeSingle();
+    fail(claimed.error, "claim photo job");
+    if (!claimed.data) return null;
+
+    const job = toJob(claimed.data as JobRow);
+    if (job.photoId) {
+      const photo = await this.client
+        .from("photos")
+        .update({ status: "processing" })
+        .eq("id", job.photoId)
+        .in("status", ["uploaded", "queued", "ready"]);
       fail(photo.error, "mark photo processing");
     }
     return job;
@@ -252,5 +377,18 @@ export class SupabaseJobStore implements JobStore {
       payload: input.payload,
     });
     fail(error, "enqueue job");
+    if (input.step !== "animate" || !input.photoId) return;
+
+    const current = await this.getPhoto(input.photoId);
+    if (!current) return;
+    const { error: photoError } = await this.client
+      .from("photos")
+      .update({
+        animate_attempts: current.animateAttempts + 1,
+        error: null,
+        status: current.status === "failed" ? current.status : "processing",
+      })
+      .eq("id", input.photoId);
+    fail(photoError, "count animate attempt");
   }
 }

@@ -1,14 +1,17 @@
 import { mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { dataDir } from "./paths";
+import { dataDir } from "./paths.ts";
 import type { JobStore } from "./store";
 import type {
+  AlbumPatch,
   CreatePhotoInput,
   EnqueueInput,
   JobRecord,
   PhotoPatch,
   PhotoRecord,
+  RestoreChoice,
+  PhotoMotion,
   SaveOriginalInput,
 } from "./types";
 
@@ -53,7 +56,11 @@ async function withLock<T>(fn: () => Promise<T>): Promise<T> {
 async function readDb(): Promise<FileDb> {
   try {
     const raw = await readFile(dbPath(), "utf8");
-    return JSON.parse(raw) as FileDb;
+    const db = JSON.parse(raw) as FileDb;
+    db.families = db.families ?? [];
+    db.jobs = db.jobs ?? [];
+    db.photos = (db.photos ?? []).map((photo) => normalizePhoto(photo));
+    return db;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return empty();
     throw error;
@@ -67,10 +74,64 @@ async function writeDb(db: FileDb): Promise<void> {
   await rename(tmp, target);
 }
 
+const RESTORE: RestoreChoice[] = ["pending", "keep", "original"];
+const MOTION: PhotoMotion[] = ["pending", "still", "approved"];
+const PHOTO_STEPS = new Set(["restore", "colorize", "animate"]);
+
+function albumDefaults(): Pick<
+  PhotoRecord,
+  | "caption"
+  | "placeName"
+  | "preferOriginal"
+  | "restoreChoice"
+  | "motion"
+  | "animateAttempts"
+  | "audioUrl"
+> {
+  return {
+    caption: null,
+    placeName: null,
+    preferOriginal: false,
+    restoreChoice: "pending",
+    motion: "pending",
+    animateAttempts: 0,
+    audioUrl: null,
+  };
+}
+
+function normalizePhoto(photo: PhotoRecord): PhotoRecord {
+  const restoreChoice = RESTORE.includes(photo.restoreChoice) ? photo.restoreChoice : "pending";
+  const motion = MOTION.includes(photo.motion) ? photo.motion : "pending";
+  return {
+    ...albumDefaults(),
+    ...photo,
+    caption: photo.caption ?? null,
+    placeName: photo.placeName ?? null,
+    restoreChoice,
+    preferOriginal: restoreChoice === "original",
+    motion,
+    animateAttempts: Number.isFinite(photo.animateAttempts) ? photo.animateAttempts : 0,
+    audioUrl: photo.audioUrl ?? null,
+  };
+}
+
 function applyPhotoPatch(photo: PhotoRecord, patch: PhotoPatch): void {
   if (patch.restoredUrl !== undefined) photo.restoredUrl = patch.restoredUrl;
   if (patch.colorizedUrl !== undefined) photo.colorizedUrl = patch.colorizedUrl;
   if (patch.animatedUrl !== undefined) photo.animatedUrl = patch.animatedUrl;
+  if (patch.status !== undefined) photo.status = patch.status;
+  if (patch.error !== undefined) photo.error = patch.error;
+}
+
+function applyAlbumPatch(photo: PhotoRecord, patch: AlbumPatch): void {
+  if (patch.caption !== undefined) photo.caption = patch.caption;
+  if (patch.placeName !== undefined) photo.placeName = patch.placeName;
+  if (patch.audioUrl !== undefined) photo.audioUrl = patch.audioUrl;
+  if (patch.restoreChoice !== undefined) {
+    photo.restoreChoice = patch.restoreChoice;
+    photo.preferOriginal = patch.restoreChoice === "original";
+  }
+  if (patch.motion !== undefined) photo.motion = patch.motion;
   if (patch.status !== undefined) photo.status = patch.status;
   if (patch.error !== undefined) photo.error = patch.error;
 }
@@ -109,6 +170,7 @@ export class FileJobStore implements JobStore {
         status: "queued",
         error: null,
         createdAt: now,
+        ...albumDefaults(),
       };
       db.photos.push(photo);
       db.jobs.push({
@@ -136,6 +198,50 @@ export class FileJobStore implements JobStore {
     });
   }
 
+  async listPhotos(familyId: string): Promise<PhotoRecord[]> {
+    return withLock(async () => {
+      const db = await readDb();
+      return db.photos
+        .filter((photo) => photo.familyId === familyId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    });
+  }
+
+  async listJobs(photoId: string): Promise<JobRecord[]> {
+    return withLock(async () => {
+      const db = await readDb();
+      return db.jobs
+        .filter((job) => job.photoId === photoId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    });
+  }
+
+  async patchAlbum(photoId: string, patch: AlbumPatch): Promise<PhotoRecord | null> {
+    return withLock(async () => {
+      const db = await readDb();
+      const photo = db.photos.find((item) => item.id === photoId);
+      if (!photo) return null;
+      applyAlbumPatch(photo, patch);
+      await writeDb(db);
+      return structuredClone(photo);
+    });
+  }
+
+  async cancelQueuedAnimate(photoId: string): Promise<void> {
+    await withLock(async () => {
+      const db = await readDb();
+      const now = new Date().toISOString();
+      for (const job of db.jobs) {
+        if (job.photoId === photoId && job.step === "animate" && job.status === "queued") {
+          job.status = "failed";
+          job.error = "kept still";
+          job.finishedAt = now;
+        }
+      }
+      await writeDb(db);
+    });
+  }
+
   async claimNextJob(): Promise<JobRecord | null> {
     return withLock(async () => {
       const db = await readDb();
@@ -148,6 +254,34 @@ export class FileJobStore implements JobStore {
       next.startedAt = new Date().toISOString();
       const photo = db.photos.find((item) => item.id === next.photoId);
       if (photo && (photo.status === "uploaded" || photo.status === "queued")) {
+        photo.status = "processing";
+      }
+      await writeDb(db);
+      return structuredClone(next);
+    });
+  }
+
+  async claimNextPhotoJob(familyId: string): Promise<JobRecord | null> {
+    return withLock(async () => {
+      const db = await readDb();
+      const next = db.jobs
+        .filter(
+          (job) =>
+            job.status === "queued" &&
+            job.familyId === familyId &&
+            job.photoId !== null &&
+            PHOTO_STEPS.has(job.step),
+        )
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+      if (!next) return null;
+
+      next.status = "running";
+      next.startedAt = new Date().toISOString();
+      const photo = db.photos.find((item) => item.id === next.photoId);
+      if (
+        photo &&
+        (photo.status === "uploaded" || photo.status === "queued" || photo.status === "ready")
+      ) {
         photo.status = "processing";
       }
       await writeDb(db);
@@ -190,6 +324,7 @@ export class FileJobStore implements JobStore {
   async enqueue(input: EnqueueInput): Promise<void> {
     await withLock(async () => {
       const db = await readDb();
+      const now = new Date().toISOString();
       db.jobs.push({
         id: crypto.randomUUID(),
         photoId: input.photoId,
@@ -199,10 +334,18 @@ export class FileJobStore implements JobStore {
         payload: input.payload,
         result: null,
         error: null,
-        createdAt: new Date().toISOString(),
+        createdAt: now,
         startedAt: null,
         finishedAt: null,
       });
+      if (input.step === "animate" && input.photoId) {
+        const photo = db.photos.find((item) => item.id === input.photoId);
+        if (photo) {
+          photo.animateAttempts += 1;
+          photo.error = null;
+          if (photo.status !== "failed") photo.status = "processing";
+        }
+      }
       await writeDb(db);
     });
   }

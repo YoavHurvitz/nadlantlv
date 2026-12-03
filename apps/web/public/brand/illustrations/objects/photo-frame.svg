@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 176" width="160" height="176" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מסגרת לתמונה</title><desc>Double frame, ink outside and gold inside. The well is for a real photograph.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="ink" x="22" y="18" width="116" height="140" stroke-width="1.5"/>
+  <rect class="gold" x="28" y="24" width="104" height="128" stroke-width="1.1"/>
+  <!-- photo well, empty parchment -->
+  <rect class="fill-parchment" x="36" y="32" width="88" height="100"/>
+  <rect class="ink" x="36" y="32" width="88" height="100" stroke-width="0.7"/>
+  <!-- reserved space, not a face -->
+  <line class="sepia" x1="50" y1="82" x2="110" y2="82" stroke-width="0.7"/>
+
+</svg>

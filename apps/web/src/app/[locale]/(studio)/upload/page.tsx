@@ -1,15 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { AlbumFlow } from "@/components/album/album-flow";
+import { loadAlbumMarks } from "@/lib/album-marks";
 
-import { UploadForm } from "@/components/upload-form";
+export const dynamic = "force-dynamic";
 
-export default async function UploadPage() {
-  const t = await getTranslations("Upload");
-
-  return (
-    <section className="space-y-4">
-      <h1 className="text-3xl font-semibold">{t("title")}</h1>
-      <p className="text-sm leading-6 text-stone-600">{t("help")}</p>
-      <UploadForm />
-    </section>
-  );
+export default async function UploadPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ family?: string }>;
+}) {
+  const { family } = await searchParams;
+  const marks = await loadAlbumMarks();
+  return <AlbumFlow step="upload" familyId={family ?? null} marks={marks} />;
 }

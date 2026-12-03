@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 176" width="160" height="176" fill="none" role="img" aria-labelledby="title">
+  <title id="title">פינות אלבום</title><desc>Four triangular photo-corner mounts. The photograph sits under them, never drawn.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="fill-parchment" x="36" y="32" width="88" height="108"/>
+  <rect class="ink" x="36" y="32" width="88" height="108" stroke-width="0.7"/>
+  <path class="ink" d="M36 32 H52 L36 48 Z" stroke-width="1.1"/><path class="ink" d="M40 36 H48" stroke-width="0.7"/>
+  <path class="ink" d="M124 32 H108 L124 48 Z" stroke-width="1.1"/><path class="ink" d="M120 36 H112" stroke-width="0.7"/>
+  <path class="ink" d="M36 140 H52 L36 124 Z" stroke-width="1.1"/><path class="ink" d="M40 136 H48" stroke-width="0.7"/>
+  <path class="ink" d="M124 140 H108 L124 124 Z" stroke-width="1.1"/><path class="ink" d="M120 136 H112" stroke-width="0.7"/>
+
+</svg>

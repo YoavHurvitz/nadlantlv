@@ -121,6 +121,11 @@
   direction: rtl;
 }
 
+/* English and Russian documents are LTR. Hebrew stays RTL. The landing sets its own dir. */
+html[dir="ltr"] .mk-page {
+  direction: ltr;
+}
+
 .mk-h1,
 .mk-h2,
 .mk-h3 {
@@ -159,4 +164,29 @@
   outline: 1px solid var(--mk-gold);
   outline-offset: -8px;
   border-radius: var(--mk-radius-none);
+}
+
+/* Russian is LTR. Frank Ruhl and Assistant have no Cyrillic, so the stack swaps. */
+:lang(ru) {
+  --mk-font-headline: var(--mk-font-headline-ru);
+  --mk-font-body: var(--mk-font-body-ru);
+  --mk-leading-body: var(--mk-leading-body-ru, 1.55);
+}
+
+.mk-page:lang(ru),
+html:lang(ru),
+html:lang(ru) .mk-page {
+  direction: ltr;
+}
+
+:lang(ru) .mk-h1,
+:lang(ru) .studio-title,
+:lang(ru) .album-title {
+  font-weight: var(--mk-weight-headline-ru-h1, 700);
+}
+
+:lang(ru) .mk-display,
+:lang(ru) .album-chip,
+:lang(ru) .album-place {
+  font-family: var(--mk-font-display);
 }

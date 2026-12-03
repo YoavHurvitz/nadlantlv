@@ -13,15 +13,18 @@ export type { WaitlistJoinResult } from "./waitlist";
 export type { JobStore } from "./store";
 export { dataDir, repoRoot } from "./paths";
 export type {
+  AlbumPatch,
   CreatePhotoInput,
   EnqueueInput,
   FilmClipPayload,
   JobPayload,
   JobRecord,
   JobStatus,
+  PhotoMotion,
   PhotoPatch,
   PhotoRecord,
   PhotoStatus,
+  RestoreChoice,
   PipelineStep,
   RouteStopPayload,
   SaveOriginalInput,

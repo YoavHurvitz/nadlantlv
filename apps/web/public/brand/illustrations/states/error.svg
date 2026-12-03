@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מצב שגיאה — הקו נקטע</title><desc>A gentle broken route in sepia, with a pause mark. No system-red, no crash icon.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="ink" x="28" y="24" width="184" height="132" stroke-width="1.5"/>
+  <rect class="gold" x="34" y="30" width="172" height="120" stroke-width="1.1"/>
+  <path class="sepia" d="M56 108 C 84 108, 92 64, 118 64" stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <path class="sepia" d="M150 72 C 170 90, 180 120, 196 112" stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <circle class="sepia fill-paper" cx="56" cy="108" r="6" stroke-width="1.5"/>
+  <!-- the gap is the error -->
+  <circle class="sepia" cx="134" cy="66" r="4" stroke-width="1.1"/>
+  <circle class="sepia" cx="196" cy="112" r="8" stroke-width="1.1"/>
+  <!-- a small pause mark: two short ink ticks, not a warning triangle -->
+  <path class="ink" d="M116 128 V142 M126 128 V142" stroke-width="1.5"/>
+
+</svg>
