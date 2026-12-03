@@ -7,7 +7,7 @@ loadEnv({ path: path.resolve(process.cwd(), "../../.env") });
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
-  transpilePackages: ["@fj/db", "@fj/pipeline", "@fj/film", "@fj/research"],
+  transpilePackages: ["@fj/db", "@fj/pipeline", "@fj/film", "@fj/research", "@fj/design-system"],
   turbopack: {
     rules: {
       "*.css": {

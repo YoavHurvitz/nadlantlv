@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fj/design-system/styles.css";
 @import "../styles/tokens.css";
 @import "../styles/mk-motion.css";
 @import "../styles/motion.css" layer(mk-gallery);
@@ -73,7 +74,7 @@
   --secondary-foreground: var(--mk-ink);
   --accent: var(--mk-parchment);
   --accent-foreground: var(--mk-ink);
-  --destructive: var(--mk-wine);
+  --destructive: var(--mk-sepia); /* wine is reserved for the route */
   --destructive-foreground: var(--mk-on-ink);
   --border: color-mix(in srgb, var(--mk-ink) 28%, transparent);
   --input: var(--mk-ink);
@@ -82,8 +83,9 @@
 }
 
 /* next/font sets --font-amatic / --font-frank / --font-assistant / --font-cormorant
-   on <html>. Prefer those files, then the kit family names. */
-html {
+   on <html>. Prefer those files, then the kit family names. html:root so this wins over the
+   design-system :root tokens. */
+html:root {
   --mk-font-display: var(--font-amatic), "Amatic SC", cursive;
   --mk-font-headline:
     var(--font-frank), "Frank Ruhl Libre", var(--font-pt-serif), "PT Serif", "Times New Roman",
@@ -100,11 +102,11 @@ html {
   --mk-leading-body-ru: 1.55;
 }
 
-/* Russian copy. The landing page keeps its Hebrew faces via .landing[lang="he"]. */
+/* Russian copy: headline and body swap to the Cyrillic pair. Amatic SC keeps its role for map
+   labels and years (it has Cyrillic). The landing page keeps its Hebrew faces via .landing[lang="he"]. */
 :lang(ru) {
-  --mk-font-headline: var(--font-pt-serif), "PT Serif", "Times New Roman", serif;
-  --mk-font-body: var(--font-source-sans), "Source Sans 3", "Helvetica Neue", sans-serif;
-  --mk-font-display: var(--font-pt-serif), "PT Serif", "Times New Roman", serif;
+  --mk-font-headline: var(--mk-font-headline-ru);
+  --mk-font-body: var(--mk-font-body-ru);
   direction: ltr;
 }
 
