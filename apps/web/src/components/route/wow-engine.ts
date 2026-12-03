@@ -524,6 +524,7 @@ function drawScene(
     }
   }
   const placed: PlacedLabel[] = [];
+  const narrowWidth = free.x1 - free.x0;
   scene.pins.forEach((pin) => {
     const p = still && clock >= pin.at ? 1 : clamp((clock - pin.at) / routeDraw.dotMs, 0, 1);
     const e = inkEase(p);
@@ -557,16 +558,18 @@ function drawScene(
       free.y0 + 6,
       Math.max(free.y0 + 6, free.y1 - height - 6),
     );
-    placed.push({ x: lx, y: ly, width, height, le, pinX: at.x, pinY: at.y });
+    placed.push({ x: lx, y: ly, width, height, le, pinX: at.x, pinY: at.y, clamped: false });
   });
-  const narrow = free.x1 - free.x0 < 520;
+  const narrow = narrowWidth < 520;
   if (narrow) separateLabels(placed, free);
+  const haifaEast = narrowHaifaEast(narrowWidth);
   placed.forEach((label, i) => {
     const pin = scene.pins[i];
     if (!pin) return;
+    if (haifaEast && /חיפה|Haifa/i.test(pin.name)) label.x += haifaEast;
     pin.label.style.opacity = String(label.le * opacity);
     pin.label.style.transform = `translate3d(${label.x.toFixed(1)}px, ${(label.y + (1 - label.le) * routeDraw.labelRisePx).toFixed(1)}px, 0)`;
-    placeLeader(pin.leader, label, label.le * opacity, narrow);
+    placeLeader(pin.leader, label, label.le * opacity);
   });
 
   function screen(x: number, y: number) {
@@ -593,6 +596,8 @@ type PlacedLabel = {
   le: number;
   pinX: number;
   pinY: number;
+  /** True only after the 60px reach clamp moved this caption. */
+  clamped: boolean;
 };
 
 const LABEL_REACH = 60;
@@ -647,17 +652,26 @@ function separateLabels(
     const scale = LABEL_REACH / dist;
     label.x = label.pinX + dx * scale - label.width / 2;
     label.y = label.pinY + dy * scale - label.height / 2;
+    label.clamped = true;
   }
 }
 
-function placeLeader(leader: HTMLDivElement, label: PlacedLabel, opacity: number, narrow: boolean) {
-  const dx = label.x + label.width / 2 - label.pinX;
-  const dy = label.y + label.height / 2 - label.pinY;
-  const dist = Math.hypot(dx, dy);
-  if (!narrow || dist < 48 || opacity < 0.05) {
+/** Extra east on a phone, after the reach clamp. 8px at 360, 6px by 414. Desktop adds none. */
+function narrowHaifaEast(freeWidth: number): number {
+  if (freeWidth >= 520) return 0;
+  if (freeWidth <= 370) return 8;
+  if (freeWidth <= 400) return 7;
+  return 6;
+}
+
+function placeLeader(leader: HTMLDivElement, label: PlacedLabel, opacity: number) {
+  if (!label.clamped || opacity < 0.05) {
     leader.style.opacity = "0";
     return;
   }
+  const dx = label.x + label.width / 2 - label.pinX;
+  const dy = label.y + label.height / 2 - label.pinY;
+  const dist = Math.hypot(dx, dy);
   leader.style.opacity = String(Math.min(opacity, 0.55));
   leader.style.width = `${dist.toFixed(1)}px`;
   leader.style.transform = `translate3d(${label.pinX.toFixed(1)}px, ${label.pinY.toFixed(1)}px, 0) rotate(${Math.atan2(dy, dx)}rad)`;
