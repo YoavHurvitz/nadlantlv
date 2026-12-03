@@ -25,6 +25,8 @@ type Props = {
   showPins: boolean;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Dots crawl the representative route while research is still gathering. */
+  crawling?: boolean;
 };
 
 type Lines = {
@@ -67,6 +69,7 @@ export function AtlasMap({
   showPins,
   selectedId,
   onSelect,
+  crawling = false,
 }: Props) {
   const mapNode = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -205,7 +208,10 @@ export function AtlasMap({
   const drawingTail = Boolean(tail && paths.tail);
 
   return (
-    <div className="atlas-map-frame" data-testid="atlas-map">
+    <div
+      className={crawling ? "atlas-map-frame is-crawling" : "atlas-map-frame"}
+      data-testid="atlas-map"
+    >
       <div className={ink && ready ? "atlas-map-canvas is-inking" : "atlas-map-canvas"}>
         <div ref={mapNode} className="atlas-maplibre" />
         {ready ? (

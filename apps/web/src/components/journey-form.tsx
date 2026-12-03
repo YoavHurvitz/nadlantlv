@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { parseJourneyForm, type JourneyPlaceKind } from "@fj/db/form";
 
 import { Button } from "@/components/ui/button";
+import { useRouter } from "@/i18n/navigation";
 
 const KINDS: JourneyPlaceKind[] = ["origin", "transit", "residence", "arrival"];
 
@@ -13,6 +14,7 @@ type StopView = { place: string; year: number | null; note: string | null };
 export function JourneyForm({ familyId }: { familyId?: string | null }) {
   const t = useTranslations("Journey");
   const locale = useLocale();
+  const router = useRouter();
   const [given, setGiven] = useState("");
   const [surname, setSurname] = useState("");
   const [birthYear, setBirthYear] = useState("");
@@ -23,7 +25,6 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
   const [oral, setOral] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [queued, setQueued] = useState(false);
   const [stops, setStops] = useState<StopView[] | null>(null);
 
   async function onSubmit(event: FormEvent) {
@@ -42,7 +43,6 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
     const parsed = parseJourneyForm(payload);
     if (!parsed.ok) {
       setStops(null);
-      setQueued(false);
       setError(parsed.errors[0] ?? t("error"));
       return;
     }
@@ -53,17 +53,15 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
     });
     const body = (await response.json().catch(() => null)) as {
       error?: string;
-      unplaced?: string[];
+      familyId?: string;
       stops?: StopView[];
     } | null;
-    if (!response.ok || !body?.stops) {
-      setQueued(false);
+    if (!response.ok || !body?.familyId || !body.stops) {
       setError(body?.error ?? t("error"));
       return;
     }
-    setQueued(true);
-    setError(body.unplaced?.length ? t("unplaced", { places: body.unplaced.join(", ") }) : null);
     setStops(body.stops);
+    router.push(`/journey/map?family=${body.familyId}`);
   }
 
   return (
@@ -152,7 +150,6 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
         {t("kinds")}: {KINDS.join(", ")}
       </p>
       <Button type="submit">{t("submit")}</Button>
-      {queued ? <p className="studio-muted text-sm">{t("queued")}</p> : null}
       {error ? <p className="studio-muted text-sm">{error}</p> : null}
       {stops ? (
         <ul className="space-y-1 text-sm">

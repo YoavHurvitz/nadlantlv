@@ -84,3 +84,19 @@ export {
   type WordStamp,
 } from "./narration.ts";
 export { asrDrift, flagDrift, normalizeLine } from "./asr.ts";
+export {
+  SENSITIVE_TOPICS,
+  confidenceCopy,
+  confidenceLevel,
+  confidenceLevels,
+  defaultIncludeInFilm,
+  renderConfidence,
+  sourceLabel,
+  type ConfidenceCopy,
+  type ConfidenceKey,
+  type ConfidenceLevel,
+  type ConfidenceLocale,
+  type ConfidenceSentence,
+  type ConfidenceVisual,
+  type SensitiveTopic,
+} from "./confidence.ts";

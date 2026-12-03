@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Diaspora-to-Israel family intake and place/year research. Adapted from family-migration-story (MIT).",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./confidence": "./src/confidence.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

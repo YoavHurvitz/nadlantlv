@@ -1,0 +1,112 @@
+{
+  "confidence_levels": [
+    {
+      "key": "documented",
+      "he": {
+        "label": "מתועד",
+        "report_template": "על פי [מקור], [טענה].",
+        "film_caption": "[טענה כמשפט ישר, בלי גידור.]"
+      },
+      "ru": {
+        "label": "По документам",
+        "report_template": "Согласно [источнику], [утверждение].",
+        "film_caption": "[Прямое утверждение, без оговорок.]",
+        "needs_native_review": true
+      },
+      "en": {
+        "label": "Documented",
+        "report_template": "According to [source], [claim].",
+        "film_caption": "[A plain statement, no hedge.]"
+      },
+      "report_template": "על פי [מקור], [טענה].",
+      "film_caption": "Plain statement, no hedge.",
+      "visual": {
+        "route": "wine solid-dotted house style, full --mk-route-width, --mk-wine",
+        "pin": "ink/wine at full opacity",
+        "badge": "optional quiet ink-on-paper, radius 2px, no system-green check",
+        "tokens": ["--mk-wine", "--mk-ink", "--mk-paper"]
+      }
+    },
+    {
+      "key": "probable",
+      "he": {
+        "label": "קרוב לוודאי",
+        "report_template": "קרוב לוודאי ש[טענה]. הרישומים מצביעים על [פרט], על פי [מקור].",
+        "film_caption": "קרוב לוודאי ש[טענה]. / הרישומים מראים ש[טענה]."
+      },
+      "ru": {
+        "label": "Весьма вероятно",
+        "report_template": "Весьма вероятно, что [утверждение]. Сведения указывают на [деталь], согласно [источнику].",
+        "film_caption": "Весьма вероятно, что [утверждение]. / Сведения показывают, что [утверждение].",
+        "needs_native_review": true
+      },
+      "en": {
+        "label": "Most likely",
+        "report_template": "Most likely, [claim]. The records point to [detail], according to [source].",
+        "film_caption": "Most likely, [claim]. / The records point to [claim]."
+      },
+      "report_template": "קרוב לוודאי ש[טענה]. הרישומים מצביעים על [פרט], על פי [מקור].",
+      "film_caption": "קרוב לוודאי ש… / הרישומים מראים ש…",
+      "visual": {
+        "route": "same wine route as documented",
+        "pin": "full opacity wine/ink",
+        "badge": "small sepia label «קרוב לוודאי»",
+        "tokens": ["--mk-wine", "--mk-sepia", "--mk-ink"]
+      }
+    },
+    {
+      "key": "tradition",
+      "he": {
+        "label": "כפי שמסופר במשפחה",
+        "report_template": "כפי שמסופר במשפחה, [טענה]. [משפט מתועד נפרד, אם יש.]",
+        "film_caption": "במשפחה מספרים ש[טענה]."
+      },
+      "ru": {
+        "label": "Как рассказывают в семье",
+        "report_template": "Как рассказывают в семье, [утверждение]. [Отдельное задокументированное предложение, если есть.]",
+        "film_caption": "В семье рассказывают, что [утверждение].",
+        "needs_native_review": true
+      },
+      "en": {
+        "label": "The family says",
+        "report_template": "The family says [claim]. [A separate documented sentence, if any.]",
+        "film_caption": "The family says [claim]. / Local memory has it that [claim]."
+      },
+      "report_template": "כפי שמסופר במשפחה, [טענה]. [משפט מתועד נפרד, אם יש.]",
+      "film_caption": "במשפחה מספרים ש…",
+      "visual": {
+        "route": "if the path itself is only oral: representative dotted wine route, dasharray 1.2 11, legend «מסלול ייצוגי»",
+        "pin": "wine, claim lives in the story panel rather than as hard geometry",
+        "badge": "sepia «כפי שמסופר במשפחה»",
+        "tokens": ["--mk-wine", "--mk-sepia"]
+      }
+    },
+    {
+      "key": "speculative",
+      "he": {
+        "label": "ייתכן",
+        "report_template": "ייתכן ש[טענה]. זה ניחוש סביר, ולא מתועד.",
+        "film_caption": "ייתכן ש[טענה]. / אולי [טענה]. אם אי אפשר לגדר בכבוד — לא נכנס לסרט."
+      },
+      "ru": {
+        "label": "Возможно",
+        "report_template": "Возможно, [утверждение]. Это разумное предположение, оно не задокументировано.",
+        "film_caption": "Возможно, [утверждение]. / Быть может, [утверждение]. Если нельзя сказать это осторожно — не включать в фильм.",
+        "needs_native_review": true
+      },
+      "en": {
+        "label": "Perhaps",
+        "report_template": "Perhaps [claim]. This is a reasonable guess, and it is not documented.",
+        "film_caption": "Perhaps [claim]. / It may have been [claim]. If it cannot be hedged with care, omit it from the film."
+      },
+      "report_template": "ייתכן ש[טענה]. זה ניחוש סביר, ולא מתועד.",
+      "film_caption": "ייתכן ש… / אולי…",
+      "visual": {
+        "route": "sepia or paler dotted representative path, never as hard fact",
+        "pin": "sepia waypoint, not states/error.svg",
+        "badge": "sepia «ייתכן»",
+        "tokens": ["--mk-sepia", "--mk-parchment", "--mk-wine"]
+      }
+    }
+  ]
+}

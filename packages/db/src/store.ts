@@ -1,10 +1,13 @@
+import type { FamilyRows } from "./map";
 import type {
   AlbumPatch,
   CreatePhotoInput,
   EnqueueInput,
   JobRecord,
+  JobUpdate,
   PhotoPatch,
   PhotoRecord,
+  ReportPrefs,
   SaveOriginalInput,
 } from "./types";
 import { FileJobStore } from "./file-store";
@@ -25,6 +28,16 @@ export interface JobStore {
   failJob(jobId: string, message: string): Promise<void>;
   createFamily(title?: string): Promise<string>;
   enqueue(input: EnqueueInput): Promise<string>;
+  getFamilyAccess(familyId: string): Promise<{ id: string; viewTokenHash: string | null } | null>;
+  setFamilyViewToken(familyId: string, hash: string): Promise<void>;
+  saveIntake(familyId: string, rows: FamilyRows): Promise<void>;
+  getIntake(familyId: string): Promise<Pick<FamilyRows, "people" | "journeyStops">>;
+  listFamilyJobs(familyId: string): Promise<JobRecord[]>;
+  /** Claims a queued build_story for this family. File-store only in the web app. */
+  claimStoryJob(familyId: string): Promise<JobRecord | null>;
+  updateJob(jobId: string, update: JobUpdate): Promise<void>;
+  getReportPrefs(familyId: string): Promise<ReportPrefs>;
+  setReportPrefs(familyId: string, prefs: ReportPrefs): Promise<void>;
 }
 
 export function createJobStore(): JobStore {

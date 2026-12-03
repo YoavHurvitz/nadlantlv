@@ -1,21 +1,25 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+import type { FamilyRows, JourneyStopInsert, PersonInsert } from "./map";
 import type { JobStore } from "./store";
-import type {
-  AlbumPatch,
-  CreatePhotoInput,
-  EnqueueInput,
-  JobPayload,
-  JobRecord,
-  JobStatus,
-  PhotoMotion,
-  PhotoPatch,
-  PhotoRecord,
-  PhotoStatus,
-  PipelineStep,
-  RestoreChoice,
-  SaveOriginalInput,
-} from "./types";
+import {
+  emptyReportPrefs,
+  type AlbumPatch,
+  type CreatePhotoInput,
+  type EnqueueInput,
+  type JobPayload,
+  type JobRecord,
+  type JobStatus,
+  type JobUpdate,
+  type PhotoMotion,
+  type PhotoPatch,
+  type PhotoRecord,
+  type PhotoStatus,
+  type PipelineStep,
+  type ReportPrefs,
+  type RestoreChoice,
+  type SaveOriginalInput,
+} from "./types.ts";
 
 const BUCKET = "photos";
 
@@ -416,6 +420,184 @@ export class SupabaseJobStore implements JobStore {
     }
     return jobId;
   }
+
+  async getFamilyAccess(
+    familyId: string,
+  ): Promise<{ id: string; viewTokenHash: string | null } | null> {
+    const { data, error } = await this.client
+      .from("families")
+      .select("id, view_token_hash")
+      .eq("id", familyId)
+      .maybeSingle();
+    fail(error, "read family access");
+    if (!data) return null;
+    const row = data as { id: string; view_token_hash: string | null };
+    return { id: row.id, viewTokenHash: row.view_token_hash };
+  }
+
+  async setFamilyViewToken(familyId: string, hash: string): Promise<void> {
+    const { error } = await this.client
+      .from("families")
+      .update({ view_token_hash: hash })
+      .eq("id", familyId);
+    fail(error, "set view token");
+  }
+
+  async saveIntake(familyId: string, rows: FamilyRows): Promise<void> {
+    const clearedPeople = await this.client.from("people").delete().eq("family_id", familyId);
+    fail(clearedPeople.error, "clear people");
+    const clearedStops = await this.client.from("journey_stops").delete().eq("family_id", familyId);
+    fail(clearedStops.error, "clear stops");
+    if (rows.people.length) {
+      const inserted = await this.client.from("people").insert(
+        rows.people.map((person) => ({
+          family_id: person.family_id,
+          name: person.name,
+          relationship: person.relationship,
+          birth_year: person.birth_year,
+          notes: person.notes,
+        })),
+      );
+      fail(inserted.error, "insert people");
+    }
+    if (rows.journeyStops.length) {
+      const inserted = await this.client.from("journey_stops").insert(
+        rows.journeyStops.map((stop) => ({
+          family_id: stop.family_id,
+          place_name: stop.place_name,
+          country: stop.country,
+          lat: stop.lat,
+          lng: stop.lng,
+          year: stop.year,
+          sort_order: stop.sort_order,
+          note: stop.note,
+        })),
+      );
+      fail(inserted.error, "insert stops");
+    }
+  }
+
+  async getIntake(familyId: string): Promise<Pick<FamilyRows, "people" | "journeyStops">> {
+    const people = await this.client
+      .from("people")
+      .select("family_id, name, relationship, birth_year, notes")
+      .eq("family_id", familyId);
+    fail(people.error, "read people");
+    const stops = await this.client
+      .from("journey_stops")
+      .select("family_id, place_name, country, lat, lng, year, sort_order, note")
+      .eq("family_id", familyId)
+      .order("sort_order", { ascending: true });
+    fail(stops.error, "read stops");
+    return {
+      people: ((people.data ?? []) as PersonInsert[]).map((person) => ({
+        family_id: person.family_id,
+        name: person.name,
+        relationship: person.relationship,
+        birth_year: person.birth_year,
+        notes: person.notes,
+      })),
+      journeyStops: ((stops.data ?? []) as JourneyStopInsert[]).map((stop) => ({
+        family_id: stop.family_id,
+        place_name: stop.place_name,
+        country: stop.country,
+        lat: stop.lat,
+        lng: stop.lng,
+        year: stop.year,
+        sort_order: stop.sort_order,
+        note: stop.note,
+      })),
+    };
+  }
+
+  async listFamilyJobs(familyId: string): Promise<JobRecord[]> {
+    const { data, error } = await this.client
+      .from("jobs")
+      .select("*")
+      .eq("family_id", familyId)
+      .order("created_at", { ascending: true });
+    fail(error, "list family jobs");
+    return ((data ?? []) as JobRow[]).map((row) => toJob(row));
+  }
+
+  async claimStoryJob(familyId: string): Promise<JobRecord | null> {
+    const listed = await this.client
+      .from("jobs")
+      .select("*")
+      .eq("family_id", familyId)
+      .eq("step", "build_story")
+      .eq("status", "queued")
+      .order("created_at", { ascending: false })
+      .limit(1);
+    fail(listed.error, "find story job");
+    const row = (listed.data?.[0] ?? null) as JobRow | null;
+    if (!row) return null;
+    const claimed = await this.client
+      .from("jobs")
+      .update({ status: "running", started_at: new Date().toISOString(), error: null })
+      .eq("id", row.id)
+      .eq("status", "queued")
+      .select("*")
+      .maybeSingle();
+    fail(claimed.error, "claim story job");
+    return claimed.data ? toJob(claimed.data as JobRow) : null;
+  }
+
+  async updateJob(jobId: string, update: JobUpdate): Promise<void> {
+    const row: Record<string, unknown> = {
+      status: update.status,
+      error: update.error ?? null,
+    };
+    if (update.payload) row.payload = update.payload;
+    if (update.result !== undefined) row.result = update.result;
+    const now = new Date().toISOString();
+    if (update.status === "succeeded" || update.status === "failed") row.finished_at = now;
+    if (update.status === "queued") {
+      row.finished_at = null;
+      row.started_at = null;
+    }
+    const { error } = await this.client.from("jobs").update(row).eq("id", jobId);
+    fail(error, "update job");
+  }
+
+  async getReportPrefs(familyId: string): Promise<ReportPrefs> {
+    const { data, error } = await this.client
+      .from("families")
+      .select("report_prefs")
+      .eq("id", familyId)
+      .maybeSingle();
+    fail(error, "read report prefs");
+    return normalizePrefs((data as { report_prefs?: unknown } | null)?.report_prefs);
+  }
+
+  async setReportPrefs(familyId: string, prefs: ReportPrefs): Promise<void> {
+    const { error } = await this.client
+      .from("families")
+      .update({ report_prefs: normalizePrefs(prefs) })
+      .eq("id", familyId);
+    fail(error, "write report prefs");
+  }
+}
+
+function normalizePrefs(value: unknown): ReportPrefs {
+  const record =
+    value && typeof value === "object"
+      ? (value as { include?: unknown; corrections?: unknown })
+      : {};
+  const prefs = emptyReportPrefs();
+  if (record.include && typeof record.include === "object") {
+    for (const [key, flag] of Object.entries(record.include as Record<string, unknown>)) {
+      if (/^[\w:.-]{1,80}$/.test(key) && typeof flag === "boolean") prefs.include[key] = flag;
+    }
+  }
+  if (record.corrections && typeof record.corrections === "object") {
+    for (const [key, text] of Object.entries(record.corrections as Record<string, unknown>)) {
+      if (!/^[\w:.-]{1,80}$/.test(key) || typeof text !== "string") continue;
+      const clean = text.replace(/\s+/g, " ").trim().slice(0, 500);
+      if (clean) prefs.corrections[key] = clean;
+    }
+  }
+  return prefs;
 }
 
 async function kickEdgeJob(jobId: string): Promise<void> {

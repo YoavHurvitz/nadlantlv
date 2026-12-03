@@ -1,6 +1,7 @@
 import { mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import type { FamilyRows, JourneyStopInsert, PersonInsert } from "./map.ts";
 import { dataDir } from "./paths.ts";
 import type { JobStore } from "./store";
 import type {
@@ -8,14 +9,24 @@ import type {
   CreatePhotoInput,
   EnqueueInput,
   JobRecord,
+  JobUpdate,
   PhotoPatch,
   PhotoRecord,
+  ReportPrefs,
   RestoreChoice,
   PhotoMotion,
   SaveOriginalInput,
-} from "./types";
+} from "./types.ts";
 
-type FamilyRow = { id: string; title: string; createdAt: string };
+type FamilyRow = {
+  id: string;
+  title: string;
+  createdAt: string;
+  viewTokenHash?: string | null;
+  people?: PersonInsert[];
+  stops?: JourneyStopInsert[];
+  reportPrefs?: ReportPrefs;
+};
 
 type FileDb = {
   families: FamilyRow[];
@@ -362,6 +373,131 @@ export class FileJobStore implements JobStore {
       return id;
     });
   }
+
+  async getFamilyAccess(
+    familyId: string,
+  ): Promise<{ id: string; viewTokenHash: string | null } | null> {
+    return withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      if (!family) return null;
+      return { id: family.id, viewTokenHash: family.viewTokenHash ?? null };
+    });
+  }
+
+  async setFamilyViewToken(familyId: string, hash: string): Promise<void> {
+    await withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      if (!family) throw new Error("family not found");
+      family.viewTokenHash = hash;
+      await writeDb(db);
+    });
+  }
+
+  async saveIntake(familyId: string, rows: FamilyRows): Promise<void> {
+    await withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      if (!family) throw new Error("family not found");
+      family.people = rows.people;
+      family.stops = rows.journeyStops;
+      await writeDb(db);
+    });
+  }
+
+  async getIntake(familyId: string): Promise<Pick<FamilyRows, "people" | "journeyStops">> {
+    return withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      const stops = [...(family?.stops ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+      return { people: family?.people ?? [], journeyStops: stops };
+    });
+  }
+
+  async listFamilyJobs(familyId: string): Promise<JobRecord[]> {
+    return withLock(async () => {
+      const db = await readDb();
+      return db.jobs
+        .filter((job) => job.familyId === familyId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    });
+  }
+
+  async claimStoryJob(familyId: string): Promise<JobRecord | null> {
+    return withLock(async () => {
+      const db = await readDb();
+      const job = db.jobs
+        .filter((item) => item.familyId === familyId && item.step === "build_story")
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
+      if (!job) return null;
+      const stale =
+        job.status === "running" &&
+        job.startedAt != null &&
+        Date.now() - Date.parse(job.startedAt) > 4 * 60 * 1000;
+      if (job.status !== "queued" && !stale) return null;
+      job.status = "running";
+      job.startedAt = new Date().toISOString();
+      job.error = null;
+      await writeDb(db);
+      return structuredClone(job);
+    });
+  }
+
+  async updateJob(jobId: string, update: JobUpdate): Promise<void> {
+    await withLock(async () => {
+      const db = await readDb();
+      const job = db.jobs.find((item) => item.id === jobId);
+      if (!job) throw new Error(`Job ${jobId} not found`);
+      job.status = update.status;
+      job.error = update.error ?? null;
+      if (update.payload) job.payload = update.payload;
+      if (update.result !== undefined) job.result = update.result;
+      const now = new Date().toISOString();
+      if (update.status === "succeeded" || update.status === "failed") job.finishedAt = now;
+      if (update.status === "queued") {
+        job.finishedAt = null;
+        job.startedAt = null;
+      }
+      await writeDb(db);
+    });
+  }
+
+  async getReportPrefs(familyId: string): Promise<ReportPrefs> {
+    return withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      return normalizePrefs(family?.reportPrefs);
+    });
+  }
+
+  async setReportPrefs(familyId: string, prefs: ReportPrefs): Promise<void> {
+    await withLock(async () => {
+      const db = await readDb();
+      const family = db.families.find((item) => item.id === familyId);
+      if (!family) throw new Error("family not found");
+      family.reportPrefs = normalizePrefs(prefs);
+      await writeDb(db);
+    });
+  }
+}
+
+function normalizePrefs(value: ReportPrefs | undefined): ReportPrefs {
+  const include: Record<string, boolean> = {};
+  const corrections: Record<string, string> = {};
+  for (const [key, flag] of Object.entries(value?.include ?? {})) {
+    if (safeId(key) && typeof flag === "boolean") include[key] = flag;
+  }
+  for (const [key, text] of Object.entries(value?.corrections ?? {})) {
+    if (!safeId(key) || typeof text !== "string") continue;
+    const clean = text.replace(/\s+/g, " ").trim().slice(0, 500);
+    if (clean) corrections[key] = clean;
+  }
+  return { include, corrections };
+}
+
+function safeId(value: string): boolean {
+  return /^[\w:.-]{1,80}$/.test(value);
 }
 
 function assertNoActiveDuplicate(db: FileDb, input: EnqueueInput): void {

@@ -116,3 +116,20 @@ export type EnqueueInput = {
   step: PipelineStep;
   payload: JobPayload;
 };
+
+/** Owner choices on the research report. Claim ids only; never a person's name as a key. */
+export type ReportPrefs = {
+  include: Record<string, boolean>;
+  corrections: Record<string, string>;
+};
+
+export type JobUpdate = {
+  status: JobStatus;
+  payload?: JobPayload;
+  result?: unknown;
+  error?: string | null;
+};
+
+export function emptyReportPrefs(): ReportPrefs {
+  return { include: {}, corrections: {} };
+}
