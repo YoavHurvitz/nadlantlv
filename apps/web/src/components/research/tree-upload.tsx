@@ -199,7 +199,8 @@ export function TreeUpload({
                 {shownPeople.map((person) => (
                   <li key={person.id}>
                     <bdi className="rq-name">{person.name}</bdi>
-                    <span>{[person.year, person.place].filter(Boolean).join(" · ")}</span>
+                    {person.year ? <bdi className="rq-latin">{person.year}</bdi> : null}
+                    {person.place ? <bdi className="rq-name">{person.place}</bdi> : null}
                   </li>
                 ))}
               </ul>
@@ -213,7 +214,9 @@ export function TreeUpload({
                     {preview.places.slice(0, 12).map((place) => (
                       <li key={place.place}>
                         <bdi className="rq-name">{place.place}</bdi>
-                        <span>{place.years.join(", ")}</span>
+                        {place.years.length ? (
+                          <bdi className="rq-latin">{place.years.join(", ")}</bdi>
+                        ) : null}
                       </li>
                     ))}
                   </ul>

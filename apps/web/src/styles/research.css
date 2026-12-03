@@ -320,8 +320,9 @@
 .rq-tree-list li {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--mk-space-2);
+  justify-content: flex-start;
+  column-gap: var(--mk-space-4);
+  row-gap: var(--mk-space-1);
   align-items: baseline;
   min-height: 44px;
 }
