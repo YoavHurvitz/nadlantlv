@@ -152,7 +152,7 @@ body {
 .studio-header-inner {
   width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
-  min-height: 68px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -193,13 +193,31 @@ body {
 @media (max-width: 720px) {
   .studio-header-inner {
     width: min(1180px, calc(100% - 24px));
-    flex-wrap: wrap;
-    padding-block: 8px;
+    min-height: 56px;
+    flex-wrap: nowrap;
+  }
+
+  .studio-logo img {
+    width: 108px;
   }
 
   .studio-nav {
-    flex-wrap: wrap;
-    gap: 8px 14px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .studio-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .studio-nav a:not([hreflang]):not(.studio-back) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 }
 

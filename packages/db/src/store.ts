@@ -30,6 +30,11 @@ export interface JobStore {
   enqueue(input: EnqueueInput): Promise<string>;
   getFamilyAccess(familyId: string): Promise<{ id: string; viewTokenHash: string | null } | null>;
   setFamilyViewToken(familyId: string, hash: string): Promise<void>;
+  /** Email or E.164 phone, kept with the draft. Nothing is sent. */
+  saveFamilyContact(
+    familyId: string,
+    contact: { channel: "email" | "whatsapp"; value: string },
+  ): Promise<void>;
   saveIntake(familyId: string, rows: FamilyRows): Promise<void>;
   getIntake(familyId: string): Promise<Pick<FamilyRows, "people" | "journeyStops">>;
   listFamilyJobs(familyId: string): Promise<JobRecord[]>;

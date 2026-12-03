@@ -60,9 +60,7 @@ export async function HomeFaq() {
           </details>
           <details>
             <summary>{draft("sharingQuestion")}</summary>
-            <p className="answer">
-              {draft("sharingAnswer")} <DraftTag>{draft("sharingLegalTag")}</DraftTag>
-            </p>
+            <p className="answer">{draft("sharingAnswer")}</p>
           </details>
           <details>
             <summary>{t("faqGiftQ")}</summary>
@@ -74,9 +72,7 @@ export async function HomeFaq() {
           </details>
           <details>
             <summary>{draft("paymentQuestion")}</summary>
-            <p className="answer">
-              {draft("paymentAnswer")} <DraftTag>{draft("paymentTag")}</DraftTag>
-            </p>
+            <p className="answer">{draft("paymentAnswer")}</p>
           </details>
           <details>
             <summary>{draft("deliveryQuestion")}</summary>

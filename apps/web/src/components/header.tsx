@@ -24,6 +24,9 @@ export function Header() {
           <img src="/landing/logo-header.svg" alt="משם לכאן" width={172} height={69} />
         </Link>
         <nav className="studio-nav">
+          <Link className="studio-back" href="/#hero">
+            לדוגמה
+          </Link>
           <Link href="/journey/map">{t("map")}</Link>
           <Link href="/upload">{t("upload")}</Link>
           <Link href="/journey">{t("journey")}</Link>

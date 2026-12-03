@@ -87,7 +87,7 @@ export function QuestionFields({
   if (answer.skipped) {
     return (
       <fieldset className="rq-card">
-        <legend className="rq-q">{copy.q}</legend>
+        <h2 className="rq-q">{copy.q}</h2>
         <p className="rq-help">{copy.helper}</p>
         <button type="button" className="rq-skip" disabled>
           {t("skip")}
@@ -101,7 +101,7 @@ export function QuestionFields({
 
   return (
     <fieldset className="rq-card">
-      <legend className="rq-q">{copy.q}</legend>
+      <h2 className="rq-q">{copy.q}</h2>
       <p className="rq-help">{copy.helper}</p>
       <>
         {types.has("gedcom_upload") || types.has("document_photo") ? (
