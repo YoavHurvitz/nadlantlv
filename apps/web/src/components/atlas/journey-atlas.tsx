@@ -211,6 +211,7 @@ export function JourneyAtlas({ demo, locale }: Props) {
         </div>
         <p className="mk-latin atlas-latin">Misham Kan · a family atlas</p>
         <img className="atlas-cartouche" src="/brand/map/cartouche.svg" alt="" />
+        <p className="atlas-demo">{t("demo")}</p>
         <h1 className="atlas-title">{phase === "done" ? t("caption", { name }) : t("title")}</h1>
         <p className="atlas-body">{phase === "build" ? t("body") : t("representative")}</p>
         {mainStops(stops).length < 2 ? (

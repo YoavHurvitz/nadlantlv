@@ -35,6 +35,9 @@ importers:
       '@fj/pipeline':
         specifier: workspace:*
         version: link:../../packages/pipeline
+      '@fj/research':
+        specifier: workspace:*
+        version: link:../../packages/research
       '@radix-ui/react-slot':
         specifier: ^1.2.3
         version: 1.5.0(@types/react@19.3.3)(react@19.3.1)

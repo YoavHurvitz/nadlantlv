@@ -25,6 +25,8 @@ type Props = {
   showPins: boolean;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Dots crawl the representative route while research is still gathering. */
+  crawling?: boolean;
 };
 
 type Lines = {
@@ -67,6 +69,7 @@ export function AtlasMap({
   showPins,
   selectedId,
   onSelect,
+  crawling = false,
 }: Props) {
   const mapNode = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -128,6 +131,8 @@ export function AtlasMap({
       });
     };
 
+    const revealTimers: number[] = [];
+
     void (async () => {
       const maplibre = await import("maplibre-gl");
       if (cancelled || !mapNode.current) return;
@@ -150,12 +155,20 @@ export function AtlasMap({
       mapRef.current = created;
       created.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       created.touchZoomRotate.disableRotation();
-      created.on("load", () => {
-        if (cancelled) return;
+      let revealed = false;
+      const reveal = () => {
+        if (cancelled || revealed) return;
+        const width = created.getContainer().clientWidth;
+        const height = created.getContainer().clientHeight;
+        if (width < 32 || height < 32) return;
+        revealed = true;
+        created.resize();
         fit();
         paint();
         setReady(true);
-      });
+      };
+      created.on("load", reveal);
+      for (const ms of [400, 1200, 2500]) revealTimers.push(window.setTimeout(reveal, ms));
       created.on("move", paint);
       created.on("resize", () => {
         fit();
@@ -169,6 +182,7 @@ export function AtlasMap({
 
     return () => {
       cancelled = true;
+      for (const id of revealTimers) window.clearTimeout(id);
       map?.remove();
       mapRef.current = null;
       setReady(false);
@@ -205,7 +219,10 @@ export function AtlasMap({
   const drawingTail = Boolean(tail && paths.tail);
 
   return (
-    <div className="atlas-map-frame" data-testid="atlas-map">
+    <div
+      className={crawling ? "atlas-map-frame is-crawling" : "atlas-map-frame"}
+      data-testid="atlas-map"
+    >
       <div className={ink && ready ? "atlas-map-canvas is-inking" : "atlas-map-canvas"}>
         <div ref={mapNode} className="atlas-maplibre" />
         {ready ? (

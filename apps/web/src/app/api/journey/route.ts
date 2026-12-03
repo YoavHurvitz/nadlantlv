@@ -2,10 +2,12 @@ import {
   createJobStore,
   journeyFormToFamilyTree,
   journeyFormToRows,
+  mintViewToken,
   parseJourneyForm,
 } from "@fj/db";
 
 import { isUuid } from "@/lib/album-server";
+import { writeViewToken } from "@/lib/view-cookie";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +22,13 @@ export async function POST(request: Request) {
     typeof body?.familyId === "string" && isUuid(body.familyId) ? body.familyId : undefined;
   try {
     const store = createJobStore();
-    const familyId = requested ?? (await store.createFamily("Family Journey"));
+    const existing = requested ? await store.getFamilyAccess(requested) : null;
+    const familyId = existing ? requested! : await store.createFamily("Family Journey");
+    const { token, hash } = mintViewToken();
+    await store.setFamilyViewToken(familyId, hash);
     const tree = journeyFormToFamilyTree(parsed.value);
+    const rows = journeyFormToRows(familyId, parsed.value);
+    await store.saveIntake(familyId, rows);
     const jobId = await store.enqueue({
       photoId: null,
       familyId,
@@ -32,7 +39,7 @@ export async function POST(request: Request) {
         lang: parsed.value.preferredLang,
       },
     });
-    const rows = journeyFormToRows(familyId, parsed.value);
+    await writeViewToken(familyId, token);
     return Response.json({
       familyId,
       jobId,

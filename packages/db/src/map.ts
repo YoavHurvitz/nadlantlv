@@ -27,7 +27,13 @@ export type FamilyRows = {
   unplaced: string[];
 };
 
-export function mapFamilyTree(familyId: string, tree: FamilyTree): FamilyRows {
+export type CoordLookup = (place: string) => { lat: number; lng: number } | null | undefined;
+
+export function mapFamilyTree(
+  familyId: string,
+  tree: FamilyTree,
+  coordsFor?: CoordLookup,
+): FamilyRows {
   const people: PersonInsert[] = tree.people.map((person) => {
     const parents = [
       person.father ? `father ${person.father}` : null,
@@ -50,7 +56,9 @@ export function mapFamilyTree(familyId: string, tree: FamilyTree): FamilyRows {
   const push = (place: string | null | undefined, year: number | null, note: string) => {
     if (!place?.trim()) return;
     const known = gazetteerLookup(place);
-    if (!known) {
+    const extra = known ? null : (coordsFor?.(place) ?? null);
+    const point = known ? { lat: known.c[1], lng: known.c[0] } : extra;
+    if (!point) {
       if (!unplaced.includes(place)) unplaced.push(place);
       return;
     }
@@ -58,8 +66,8 @@ export function mapFamilyTree(familyId: string, tree: FamilyTree): FamilyRows {
       family_id: familyId,
       place_name: place,
       country: null,
-      lat: known.c[1],
-      lng: known.c[0],
+      lat: point.lat,
+      lng: point.lng,
       year,
       sort_order: journeyStops.length,
       note,

@@ -1,4 +1,11 @@
-export { mapFamilyTree, type FamilyRows, type JourneyStopInsert, type PersonInsert } from "./map";
+export {
+  mapFamilyTree,
+  type CoordLookup,
+  type FamilyRows,
+  type JourneyStopInsert,
+  type PersonInsert,
+} from "./map";
+export { hashViewToken, mintViewToken, viewTokenMatches } from "./view-token";
 export {
   journeyFormToFamilyTree,
   journeyFormToRows,
@@ -11,6 +18,7 @@ export { createJobStore } from "./store";
 export { joinWaitlist, waitlistConfigured } from "./waitlist";
 export type { WaitlistJoinResult } from "./waitlist";
 export type { JobStore } from "./store";
+export { emptyReportPrefs } from "./types";
 export { dataDir, repoRoot } from "./paths";
 export type {
   AlbumPatch,
@@ -20,6 +28,8 @@ export type {
   JobPayload,
   JobRecord,
   JobStatus,
+  JobUpdate,
+  ReportPrefs,
   PhotoMotion,
   PhotoPatch,
   PhotoRecord,
