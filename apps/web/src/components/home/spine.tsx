@@ -47,7 +47,7 @@ export function HomeSpine() {
       const yOf = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY - origin;
       const sections = [
         ...document.querySelectorAll<HTMLElement>(".home-v2 section[data-station]"),
-      ];
+      ].filter((section) => section.id !== "hero");
       if (sections.length === 0) return;
       const points = sections.map((section) => ({
         y:

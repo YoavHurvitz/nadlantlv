@@ -131,7 +131,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--mk-ink) 70%, transparent);
+  color: color-mix(in srgb, var(--mk-ink) 85%, transparent);
 }
 
 .wow-card {
@@ -398,7 +398,38 @@
     inset-inline: 0;
     width: auto;
     max-height: 46%;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    padding: 12px 14px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .wow-card.view-result {
+    padding-top: 10px;
+  }
+
+  .wow-result {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wow-result h2,
+  .wow-rail,
+  .wow-soft,
+  .wow-save-label {
+    margin: 0;
+  }
+
+  .wow-result h2 {
+    font-size: 1.25rem;
+  }
+
+  .wow-save input {
+    min-height: 44px;
+  }
+
+  .wow-cta,
+  .wow-fix {
+    min-height: 44px;
+    margin-top: 0;
   }
 
   .wow-lede {

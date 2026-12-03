@@ -515,7 +515,8 @@ function drawScene(
       leg.head.style.transform = `translate3d(${at.x}px, ${at.y}px, 0)`;
     }
   }
-  scene.pins.forEach((pin, i) => {
+  const placed: { x: number; y: number; width: number; height: number; le: number }[] = [];
+  scene.pins.forEach((pin) => {
     const p = still && clock >= pin.at ? 1 : clamp((clock - pin.at) / routeDraw.dotMs, 0, 1);
     const e = inkEase(p);
     const at = screen(pin.x, pin.y);
@@ -533,25 +534,77 @@ function drawScene(
         : clamp((clock - pin.at - routeDraw.labelLagMs) / routeDraw.labelMs, 0, 1);
     const le = scene.showLabels ? inkEase(lp) : 0;
     const box = pin.label.getBoundingClientRect();
-    const width = Math.max(box.width, 120);
-    const height = Math.max(box.height, 44);
-    const dir = i === 0 ? [-0.35, -1] : pin.kind === "dest" ? [0.1, 1] : [0, -1];
+    const width = Math.max(box.width, 24);
+    const height = Math.max(box.height, 36);
+    const dir = labelDir(pin);
     const off = pin.kind === "dest" ? 22 : 16;
     const lx = clamp(
-      at.x + dir[0]! * (off + width / 2) - width / 2,
+      at.x + dir[0] * (off + width / 2) - width / 2,
       free.x0 + 6,
       Math.max(free.x0 + 6, free.x1 - width - 6),
     );
     const ly = clamp(
-      at.y + dir[1]! * (off + height / 2) - height / 2,
+      at.y + dir[1] * (off + height / 2) - height / 2,
       free.y0 + 6,
       Math.max(free.y0 + 6, free.y1 - height - 6),
     );
-    pin.label.style.opacity = String(le * opacity);
-    pin.label.style.transform = `translate3d(${lx.toFixed(1)}px, ${(ly + (1 - le) * routeDraw.labelRisePx).toFixed(1)}px, 0)`;
+    placed.push({ x: lx, y: ly, width, height, le });
+  });
+  if (free.x1 - free.x0 < 520) separateLabels(placed, free);
+  placed.forEach((label, i) => {
+    const pin = scene.pins[i];
+    if (!pin) return;
+    pin.label.style.opacity = String(label.le * opacity);
+    pin.label.style.transform = `translate3d(${label.x.toFixed(1)}px, ${(label.y + (1 - label.le) * routeDraw.labelRisePx).toFixed(1)}px, 0)`;
   });
 
   function screen(x: number, y: number) {
     return { x: focal.x + (x - cam.cx) * cam.z, y: focal.y + (y - cam.cy) * cam.z };
+  }
+}
+
+/** Land side of the pin. Aden sits south-east, off Sana'a's caption. */
+function labelDir(pin: Pin): [number, number] {
+  if (/צנעא|Sana/i.test(pin.name)) return [1, -0.2];
+  if (/חיפה|Haifa/i.test(pin.name)) return [0.65, 0.9];
+  if (/עדן|Aden/i.test(pin.name)) return [0.45, 1];
+  if (pin.kind === "org") return [-0.35, -1];
+  if (pin.kind === "dest") return [0.15, 1];
+  return [0, -1];
+}
+
+function boxesClose(
+  a: { x: number; y: number; width: number; height: number },
+  b: { x: number; y: number; width: number; height: number },
+) {
+  const horiz = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  const vert = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  return horiz > -28 && vert > -18;
+}
+
+/** On a narrow map, push a colliding caption south, then east, until the two read apart. */
+function separateLabels(
+  placed: { x: number; y: number; width: number; height: number }[],
+  free: { x0: number; x1: number; y0: number; y1: number },
+) {
+  for (let pass = 0; pass < 4; pass += 1) {
+    let moved = false;
+    for (let i = 1; i < placed.length; i += 1) {
+      const label = placed[i];
+      if (!label) continue;
+      for (let j = 0; j < i; j += 1) {
+        const other = placed[j];
+        if (!other || !boxesClose(label, other)) continue;
+        const roomBelow = free.y1 - label.height - 4 - label.y;
+        const roomAbove = other.y - (free.y0 + 4);
+        if (roomBelow > 18) label.y += Math.min(label.height + 10, roomBelow);
+        else if (roomAbove > 18) other.y -= Math.min(other.height + 10, roomAbove);
+        else label.x += Math.max(36, label.width * 0.6);
+        label.x = clamp(label.x, free.x0 + 4, Math.max(free.x0 + 4, free.x1 - label.width - 4));
+        label.y = clamp(label.y, free.y0 + 4, Math.max(free.y0 + 4, free.y1 - label.height - 4));
+        moved = true;
+      }
+    }
+    if (!moved) break;
   }
 }

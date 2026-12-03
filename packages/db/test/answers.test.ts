@@ -99,4 +99,14 @@ test("the journey form keeps a family answer and refuses a skipped sentence", ()
     ],
   });
   assert.equal(refused.ok, false);
+  const future = parseJourneyForm({
+    person: { given: "לאה" },
+    places: [{ place: "אודסה", year: 2027, kind: "origin" }],
+  });
+  assert.equal(future.ok, false);
+  const latest = parseJourneyForm({
+    person: { given: "לאה" },
+    places: [{ place: "אודסה", year: 2026, kind: "origin" }],
+  });
+  assert.equal(latest.ok, true);
 });

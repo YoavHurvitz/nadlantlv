@@ -169,7 +169,7 @@ export function answersForSave(answers: FamilyAnswer[]): FamilyAnswer[] {
 export function yearOrNull(value: string): number | null {
   if (!/^\d{4}$/.test(value)) return null;
   const year = Number(value);
-  if (year < 1700 || year > 2100) return null;
+  if (year < 1700 || year > 2026) return null;
   return year;
 }
 

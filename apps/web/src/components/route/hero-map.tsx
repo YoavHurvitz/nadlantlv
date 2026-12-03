@@ -51,7 +51,7 @@ export function HomeRouteHero({ title, station }: { title: string; station: stri
       return;
     }
     if (when.error) {
-      setError("שנה בין 1700 ל־2100, או בחרו עשור.");
+      setError("שנה בין 1700 ל־2026, או בחרו עשור.");
       return;
     }
     const missingPin =

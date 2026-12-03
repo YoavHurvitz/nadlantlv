@@ -101,8 +101,8 @@ function optionalYear(value: unknown, label: string, errors: string[]): number |
       : typeof value === "string" && /^\d{4}$/.test(value)
         ? Number(value)
         : NaN;
-  if (!Number.isInteger(year) || year < 1700 || year > 2100) {
-    errors.push(`${label} must be a year from 1700 to 2100`);
+  if (!Number.isInteger(year) || year < 1700 || year > 2026) {
+    errors.push(`${label} must be a year from 1700 to 2026`);
     return undefined;
   }
   return year;
