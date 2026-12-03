@@ -1,13 +1,55 @@
+/**
+ * Dossier types for a place-and-year research pass.
+ * Adapted from family-migration-story `references/data-formats.md` (MIT, Fatih Kadir Akın).
+ * https://github.com/f/family-migration-story
+ *
+ * Queries that found a claim must not have used a person's name without consent.
+ * `people` holds local ids only and is never copied into an external query.
+ */
 import type { Confidence } from "./familytree.ts";
 
-/** A researched claim. `text` is bilingual; queries that found it must not have used a name without consent. */
 export type DossierClaim = {
   id?: string;
   place: string;
   when?: string | null;
+  /** scholarship, archive, heritage, place, oral, gap */
+  topic?: string;
   text: { he: string; en: string };
   confidence: Confidence;
   sources: string[];
+  /** Local person ids. Never put these into a search query. */
+  people?: string[];
+};
+
+/** A dated event on the world spine. It is context, not proof that an ancestor was present. */
+export type WorldEvent = {
+  date: string;
+  scope: "world" | "country" | "region";
+  text: { he: string; en: string };
+  sources: string[];
+};
+
+export type DossierPlace = {
+  place: string;
+  qid: string | null;
+  label: string | null;
+  coords: [number, number] | null;
+  names: Record<string, string>;
+  window: [number, number] | null;
+  roles: string[];
+  /** Local person ids. */
+  personIds: string[];
+};
+
+/** What `build_story` writes after the research step. */
+export type ResearchDossier = {
+  places: DossierPlace[];
+  claims: DossierClaim[];
+  world: WorldEvent[];
+  images: ImageCredit[];
+  openQuestions: string[];
+  queries: string[];
+  warnings: string[];
 };
 
 export type ImageCredit = {

@@ -20,7 +20,14 @@ export {
 } from "./familytree.ts";
 export { parseGedcom, parseGedcomDate, type GedcomImportOptions } from "./gedcom.ts";
 export { assertPlaceYearQuery, collectPersonNames, nameInQuery } from "./privacy.ts";
-export { type DossierClaim, type ImageCredit } from "./dossier.ts";
+export {
+  type DossierClaim,
+  type DossierPlace,
+  type ImageCredit,
+  type ResearchDossier,
+  type WorldEvent,
+} from "./dossier.ts";
+export { worldEventsForTargets } from "./world-spine.ts";
 export { lookupPlace, parsePlaceEntity, type PlaceHit } from "./places.ts";
 export { gazetteerLookup, samePlace, type LonLat } from "./gazetteer.ts";
 export { formQuery, parseCrossref, parseOpenAlex, searchPapers, type PaperHit } from "./papers.ts";
@@ -35,7 +42,12 @@ export {
   type ArchiveHit,
   type ArchiveLink,
 } from "./archives.ts";
-export { commonsSearchUrl, parseCommonsPages, searchCommons } from "./commons.ts";
+export {
+  commonsSearchUrl,
+  isFreeCommonsLicense,
+  parseCommonsPages,
+  searchCommons,
+} from "./commons.ts";
 export {
   FamilySearchStub,
   fieldsUserChoseToEnter,

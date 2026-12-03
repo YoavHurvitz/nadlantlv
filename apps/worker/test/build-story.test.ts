@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { FamilyMedia } from "@fj/pipeline/media";
 import { parseGedcom, type ImageCredit } from "@fj/research";
+import type { FetchLike } from "@fj/research";
 import { JOB_BUILD_STORY, buildStory, renderStoryToFile } from "../src/build-story.ts";
+
+const emptyFetch: FetchLike = async () => ({
+  ok: true,
+  status: 200,
+  json: async () => ({}),
+});
 
 const GEDCOM = `
 0 HEAD
@@ -80,6 +87,7 @@ test("build_story returns an outline, a storyboard, and rows, and does not query
     consentNameSearch: false,
     lang: "he",
     env: {},
+    fetch: emptyFetch,
   });
   assert.equal(result.job, JOB_BUILD_STORY);
   assert.equal(result.lang, "he");

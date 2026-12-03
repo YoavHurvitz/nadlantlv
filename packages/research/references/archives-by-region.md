@@ -1,4 +1,9 @@
+<!-- Adapted from family-migration-story references/archives-by-region.md (MIT, Fatih Kadir Akın).
+     https://github.com/f/family-migration-story -->
+
 # Archives for diaspora-to-Israel journeys
+
+The questions to ask of each place, and how to grade what comes back, are in [research-playbook.md](research-playbook.md). How the film says it is in [story-guide.md](story-guide.md).
 
 Research a **place and a span of years**. Do not put a person's name in a query unless that person has agreed, for that search, that their name may leave the machine. The scripts refuse a known given name or surname when consent is off.
 
