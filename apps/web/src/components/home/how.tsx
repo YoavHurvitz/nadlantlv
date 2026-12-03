@@ -1,22 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import {
-  CartoucheMark,
-  PinOrigin,
-  StateKeepsakePackage,
-  StateProcessing,
-  StateUpload,
-} from "@fj/design-system";
+import { PinOrigin, StateKeepsakePackage, StateProcessing } from "@fj/design-system";
 
 import { delay } from "./ui";
 
 export async function HomeHow() {
   const t = await getTranslations("HomeV2");
   const steps = [
-    { Mark: PinOrigin, title: "how1Title", body: "how1Body", crawl: false },
-    { Mark: StateUpload, title: "how2Title", body: "how2Body", crawl: false },
-    { Mark: CartoucheMark, title: "how3Title", body: "how3Body", crawl: false },
-    { Mark: StateProcessing, title: "how4Title", body: "how4Body", crawl: true },
-    { Mark: StateKeepsakePackage, title: "how5Title", body: "how5Body", crawl: false },
+    { Mark: PinOrigin, title: "howATitle", body: "howABody" },
+    { Mark: StateProcessing, title: "howBTitle", body: "howBBody" },
+    { Mark: StateKeepsakePackage, title: "howCTitle", body: "howCBody" },
   ] as const;
   return (
     <section
@@ -24,16 +16,16 @@ export async function HomeHow() {
       id="how"
       aria-labelledby="how-title"
       data-station={t("stationHow")}
-      data-n="03"
+      data-n="02"
     >
       <div className="wrap">
         <div className="section-head">
           <p className="kicker mk-reveal">{t("howKicker")}</p>
           <h2 id="how-title" className="mk-reveal" style={delay(1)}>
-            {t("howTitle")}
+            {t("howShortTitle")}
           </h2>
           <p className="mk-reveal" style={delay(2)}>
-            {t("howLede")}
+            {t("howShortLede")}
           </p>
         </div>
         <div className="how-route" data-play="view" aria-hidden="true">
@@ -69,20 +61,15 @@ export async function HomeHow() {
             />
           </svg>
         </div>
-        <ol className="how-steps">
+        <ol className="how-steps is-three">
           {steps.map((step, index) => (
             <li key={step.title} className="how-step mk-reveal" style={delay(index)}>
-              <div className={step.crawl ? "mark crawl" : "mark"}>
+              <div className="mark">
                 <step.Mark size="auto" />
               </div>
               <span className="num">0{index + 1}</span>
               <h3>{t(step.title)}</h3>
               <p>{t(step.body)}</p>
-              {step.crawl ? (
-                <p className="wait" aria-hidden="true">
-                  {t("how4Wait")}
-                </p>
-              ) : null}
             </li>
           ))}
         </ol>

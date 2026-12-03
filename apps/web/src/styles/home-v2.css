@@ -653,6 +653,9 @@
     padding: 0;
     margin: 0;
   }
+  .how-steps.is-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .how-step {
     position: relative;
   }

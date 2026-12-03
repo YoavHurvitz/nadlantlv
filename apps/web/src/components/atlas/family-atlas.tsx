@@ -233,6 +233,12 @@ export function FamilyAtlas({
           <Link href={reportHref(view.familyId, linkToken)} className="btn btn-primary">
             {report("open")}
           </Link>
+          <Link href={`/journey/more?family=${view.familyId}`} className="btn btn-secondary">
+            {t("deepen")}
+          </Link>
+          <Link href={`/checkout?family=${view.familyId}`} className="btn btn-secondary">
+            {t("summary")}
+          </Link>
         </div>
       </aside>
     </div>

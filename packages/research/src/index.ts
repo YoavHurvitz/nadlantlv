@@ -99,7 +99,15 @@ export {
 } from "./dossier.ts";
 export { worldEventsForTargets } from "./world-spine.ts";
 export { lookupPlace, parsePlaceEntity, type PlaceHit } from "./places.ts";
-export { gazetteerLookup, samePlace, type LonLat } from "./gazetteer.ts";
+export {
+  gazetteerLookup,
+  gazetteerSuggest,
+  israelSuggest,
+  ISRAEL_CANONICAL,
+  samePlace,
+  type GazetteerHit,
+  type LonLat,
+} from "./gazetteer.ts";
 export { formQuery, parseCrossref, parseOpenAlex, searchPapers, type PaperHit } from "./papers.ts";
 export {
   diasporaArchiveLinks,

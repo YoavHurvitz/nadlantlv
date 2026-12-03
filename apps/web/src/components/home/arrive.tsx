@@ -13,7 +13,7 @@ export async function HomeArrive() {
       id="start"
       aria-labelledby="arrive-title"
       data-station={t("stationArrive")}
-      data-n="12"
+      data-n="07"
       data-play="view"
     >
       <div className="wrap">

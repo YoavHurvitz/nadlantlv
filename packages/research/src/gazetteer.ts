@@ -73,6 +73,20 @@ function norm(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+export type GazetteerHit = { name: string; label: string; c: LonLat; port: boolean };
+
+/** Israeli arrivals the short form can pin. Canonical gazetteer names. */
+export const ISRAEL_CANONICAL = [
+  "Haifa",
+  "Jaffa",
+  "Tel Aviv",
+  "Jerusalem",
+  "Ashdod",
+  "Beer Sheva",
+  "Safed",
+  "Tiberias",
+] as const;
+
 export function gazetteerLookup(
   name: string | null | undefined,
 ): { name: string; c: LonLat; port: boolean } | null {
@@ -81,6 +95,35 @@ export function gazetteerLookup(
   if (direct) return direct;
   const head = norm(name.split(",")[0] ?? "");
   return find(head);
+}
+
+/** Places whose name or alias contains the query. The label is the alias that matched. */
+export function gazetteerSuggest(query: string, limit = 6): GazetteerHit[] {
+  const q = norm(query);
+  if (q.length < 1) return [];
+  const hits: GazetteerHit[] = [];
+  for (const entry of ENTRIES) {
+    const key = entry.keys.find((alias) => norm(alias).includes(q));
+    if (!key) continue;
+    hits.push({ name: entry.name, label: key, c: entry.c, port: Boolean(entry.port) });
+    if (hits.length >= limit) break;
+  }
+  return hits;
+}
+
+export function israelSuggest(query: string): GazetteerHit[] {
+  const allowed = new Set<string>(ISRAEL_CANONICAL);
+  const q = norm(query);
+  const hits: GazetteerHit[] = [];
+  for (const entry of ENTRIES) {
+    if (!allowed.has(entry.name)) continue;
+    const key =
+      entry.keys.find((alias) => (q ? norm(alias).includes(q) : /[\u0590-\u05ff]/.test(alias))) ??
+      entry.keys[0]!;
+    if (q && !entry.keys.some((alias) => norm(alias).includes(q))) continue;
+    hits.push({ name: entry.name, label: key, c: entry.c, port: Boolean(entry.port) });
+  }
+  return hits;
 }
 
 function find(key: string): { name: string; c: LonLat; port: boolean } | null {

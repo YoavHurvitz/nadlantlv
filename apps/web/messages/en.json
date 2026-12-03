@@ -77,7 +77,9 @@
     "empty": "The frame is ready. The route appears once there are two points.",
     "language": "Language",
     "home": "Misham Kan",
-    "demo": "A demonstration. This is not a family who filled in the form."
+    "demo": "A demonstration. This is not a family who filled in the form.",
+    "deepen": "Optional details",
+    "summary": "Summary"
   },
   "Report": {
     "metaTitle": "Research report",
@@ -335,6 +337,29 @@
     "rel_grandfather": "Grandfather",
     "rel_mother": "Mother",
     "rel_father": "Father",
-    "rel_other": "Someone else"
+    "rel_other": "Someone else",
+    "noChargeNow": "No charge now"
+  },
+  "HomeV2": {
+    "flowCta": "Your family, now",
+    "howShortTitle": "Three steps.",
+    "howShortLede": "Say where from. The route is drawn. An album, if you want one.",
+    "howATitle": "Where from",
+    "howABody": "A city, a rough year, and where they arrived. One stop on the way is optional.",
+    "howBTitle": "The map and the film",
+    "howBBody": "The route is engraved, and the photographs move again. The original stays.",
+    "howCTitle": "Keepsake",
+    "howCBody": "A film to share, and a printed album sent home if you choose it.",
+    "deepenKicker": "If you want",
+    "deepenTitle": "You can go deeper. You can also skip.",
+    "deepenLede": "A tree, photographs, or a few questions. Each one can be skipped.",
+    "deepenTree": "Family tree",
+    "deepenPhotos": "Photographs",
+    "deepenPhotosBody": "Upload what you have. The original is kept.",
+    "deepenPhotosLink": "Upload photographs",
+    "deepenQuestions": "Questions",
+    "deepenQuestionsBody": "Answer, or leave them blank.",
+    "deepenQuestionsLink": "Questions",
+    "deepenSkip": "To the summary, with no charge"
   }
 }

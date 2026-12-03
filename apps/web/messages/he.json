@@ -77,7 +77,9 @@
     "empty": "המסגרת מוכנה. המסלול יופיע כשיהיו שתי נקודות.",
     "language": "שפה",
     "home": "משם לכאן",
-    "demo": "המחשה. זו לא המשפחה שמילאה את הטופס."
+    "demo": "המחשה. זו לא המשפחה שמילאה את הטופס.",
+    "deepen": "אפשר להעמיק",
+    "summary": "לסיכום"
   },
   "Report": {
     "metaTitle": "הדוח המחקרי",
@@ -335,7 +337,8 @@
     "rel_grandfather": "סבא",
     "rel_mother": "אמא",
     "rel_father": "אבא",
-    "rel_other": "מישהו אחר"
+    "rel_other": "מישהו אחר",
+    "noChargeNow": "בלי חיוב עכשיו"
   },
   "HomeDraft": {
     "noCreditCard": "מתחילים בלי כרטיס אשראי",
@@ -638,6 +641,26 @@
     "footerPromise": "מה אנחנו מבטיחים",
     "footerPrivacy": "פרטיות ותנאים (בקרוב)",
     "footerCopy": "© 2026 משם לכאן",
-    "stopHaifaChip": "חיפה"
+    "stopHaifaChip": "חיפה",
+    "flowCta": "עכשיו המשפחה שלך",
+    "howShortTitle": "שלושה צעדים.",
+    "howShortLede": "מספרים מאיפה. הדרך נחרטת על המפה. ואם תרצו, אלבום הביתה.",
+    "howATitle": "מאיפה",
+    "howABody": "עיר, שנה בערך, ולאן הגיעו. אפשר להוסיף תחנה אחת בדרך.",
+    "howBTitle": "המפה והסרט",
+    "howBBody": "הדרך נחרטת, והתמונות חוזרות לנוע. המקור נשאר.",
+    "howCTitle": "מזכרת",
+    "howCBody": "סרט לשיתוף, ואם בחרתם, אלבום מודפס שנשלח הביתה.",
+    "deepenKicker": "אם רוצים",
+    "deepenTitle": "אפשר להעמיק. אפשר גם לדלג.",
+    "deepenLede": "עץ, תמונות, או כמה שאלות. כל אחד מהם אפשר לפסוח.",
+    "deepenTree": "עץ משפחה",
+    "deepenPhotos": "תמונות",
+    "deepenPhotosBody": "מעלים מה שיש. המקור נשמר, והשחזור עדין.",
+    "deepenPhotosLink": "להעלאת תמונות",
+    "deepenQuestions": "שאלות",
+    "deepenQuestionsBody": "אפשר לענות, ואפשר להשאיר ריק.",
+    "deepenQuestionsLink": "לשאלות",
+    "deepenSkip": "לסיכום, בלי חיוב"
   }
 }

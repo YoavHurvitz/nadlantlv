@@ -1,17 +1,9 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 
-import { JourneyForm } from "@/components/journey-form";
+import { redirect } from "@/i18n/navigation";
 
-export async function generateMetadata() {
-  const t = await getTranslations("Research");
-  return { title: t("namesTitle") };
-}
-
-export default async function JourneyPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ family?: string }>;
-}) {
-  const { family } = await searchParams;
-  return <JourneyForm familyId={family ?? null} />;
+/** The long intake is gone. The short fields sit on the homepage map. */
+export default async function JourneyPage() {
+  const locale = await getLocale();
+  redirect({ href: "/?fields=1", locale });
 }

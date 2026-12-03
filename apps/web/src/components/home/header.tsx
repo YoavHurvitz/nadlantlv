@@ -3,11 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/i18n/navigation";
-
 const LINKS = [
   ["how", "navHow"],
-  ["map", "navMap"],
   ["film", "navFilm"],
   ["keepsake", "navKeep"],
   ["plans", "navPlans"],
@@ -72,9 +69,9 @@ export function HomeHeader() {
           >
             {open ? t("menuClose") : t("menu")}
           </button>
-          <Link className="btn btn-primary btn-sm" href="/journey">
-            {t("start")}
-          </Link>
+          <a className="btn btn-secondary btn-sm" href="#fields">
+            {t("flowCta")}
+          </a>
         </div>
       </div>
     </header>

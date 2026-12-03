@@ -17,7 +17,7 @@ export function HomeKeepsake() {
       id="keepsake"
       aria-labelledby="keep-title"
       data-station={t("stationKeep")}
-      data-n="07"
+      data-n="04"
     >
       <div className="wrap">
         <div className="section-head">

@@ -16,7 +16,7 @@ export async function HomePlans() {
       id="plans"
       aria-labelledby="plans-title"
       data-station={t("stationPlans")}
-      data-n="09"
+      data-n="05"
     >
       <div className="wrap">
         <div className="section-head">

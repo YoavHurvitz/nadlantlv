@@ -20,7 +20,7 @@ export async function HomeFaq() {
       id="faq"
       aria-labelledby="faq-title"
       data-station={t("stationFaq")}
-      data-n="11"
+      data-n="06"
     >
       <div className="wrap faq-grid">
         <div>
