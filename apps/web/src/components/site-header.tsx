@@ -4,6 +4,8 @@
 
 import { useEffect, useState } from "react";
 
+import { Link } from "@/i18n/navigation";
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -54,9 +56,9 @@ export function SiteHeader() {
             <a href="#example">דוגמה</a>
             <a href="#keepsake">המזכרת</a>
           </nav>
-          <a className="btn btn-primary btn-sm" href="#waitlist">
-            לשמור מקום
-          </a>
+          <Link className="btn btn-primary btn-sm" href="/journey">
+            בואו נתחיל
+          </Link>
         </div>
       </div>
     </header>

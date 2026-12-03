@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { findingsQuestions, type FamilyAnswer, type QuestionLang } from "@fj/research";
 
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import {
   answersForSave,
   blankAnswer,
@@ -37,9 +37,11 @@ function asLang(locale: string): QuestionLang {
 export function Findings({ familyId }: { familyId: string | null }) {
   const t = useTranslations("Research");
   const lang = asLang(useLocale());
+  const router = useRouter();
   const draft = useJourneyDraft();
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!familyId) return;
@@ -79,10 +81,11 @@ export function Findings({ familyId }: { familyId: string | null }) {
   const place = draft.origin.trim();
   const questions = findingsQuestions();
 
-  async function save() {
-    if (!draft) return;
+  async function save(): Promise<boolean> {
+    if (!draft) return false;
     setError(null);
     setSaved(false);
+    setSaving(true);
     const answers = answersForSave(
       questions.map((question) => {
         const existing = draft.answers.find(
@@ -100,19 +103,22 @@ export function Findings({ familyId }: { familyId: string | null }) {
     };
     writeDraft(next);
     if (!draft.familyId) {
+      setSaving(false);
       setSaved(true);
-      return;
+      return true;
     }
     const response = await fetch("/api/journey/answers", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ familyId: draft.familyId, answers }),
     });
+    setSaving(false);
     if (!response.ok) {
       setError(t("error"));
-      return;
+      return false;
     }
     setSaved(true);
+    return true;
   }
 
   return (
@@ -160,13 +166,20 @@ export function Findings({ familyId }: { familyId: string | null }) {
           />
         );
       })}
-      <button type="button" className="rq-primary" onClick={() => void save()}>
-        {t("saveFindings")}
+      <button
+        type="button"
+        className="rq-primary"
+        disabled={saving}
+        onClick={() => {
+          void save().then((ok) => {
+            if (!ok) return;
+            router.push(draft.familyId ? `/journey/map?family=${draft.familyId}` : "/journey");
+          });
+        }}
+      >
+        {t("saveAndMap")}
       </button>
       {saved ? <p className="rq-note">{t("saved")}</p> : null}
-      <Link className="rq-ghost" href={`/journey/report?family=${draft.familyId ?? ""}`}>
-        {t("toReport")}
-      </Link>
     </section>
   );
 }

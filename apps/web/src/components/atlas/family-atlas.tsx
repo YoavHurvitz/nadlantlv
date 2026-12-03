@@ -230,12 +230,7 @@ export function FamilyAtlas({
         </div>
         <RouteQuestion />
         <div className="atlas-actions">
-          {view.status === "succeeded" ? (
-            <Link href="/upload" className="btn btn-primary">
-              {t("photos")}
-            </Link>
-          ) : null}
-          <Link href={reportHref(view.familyId, linkToken)} className="btn btn-secondary">
+          <Link href={reportHref(view.familyId, linkToken)} className="btn btn-primary">
             {report("open")}
           </Link>
         </div>

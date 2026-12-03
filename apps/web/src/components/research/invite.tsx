@@ -27,7 +27,9 @@ export function InviteCard({ familyId }: { familyId: string | null }) {
   const locale = useLocale();
   const [phone, setPhone] = useState("");
   const [copied, setCopied] = useState(false);
-  const place = useJourneyDraft()?.origin ?? "";
+  const draft = useJourneyDraft();
+  const surprise = draft?.surprise === true;
+  const place = draft?.origin ?? "";
   const origin = useSyncExternalStore(
     () => () => {},
     () => window.location.origin,
@@ -64,19 +66,24 @@ export function InviteCard({ familyId }: { familyId: string | null }) {
           </li>
         ))}
       </ol>
-      <label className="rq-label">
-        <span>{t("phone")}</span>
-        <input
-          className="rq-field"
-          inputMode="tel"
-          value={phone}
-          placeholder={t("phoneHint")}
-          onChange={(event) => setPhone(event.target.value)}
-        />
-      </label>
-      <a className="rq-primary" href={invite.url} target="_blank" rel="noopener noreferrer">
-        {t("openWhatsApp")}
-      </a>
+      {surprise ? <p className="rq-note">{t("surpriseNote")}</p> : null}
+      {surprise ? null : (
+        <label className="rq-label">
+          <span>{t("phone")}</span>
+          <input
+            className="rq-field"
+            inputMode="tel"
+            value={phone}
+            placeholder={t("phoneHint")}
+            onChange={(event) => setPhone(event.target.value)}
+          />
+        </label>
+      )}
+      {surprise ? null : (
+        <a className="rq-primary" href={invite.url} target="_blank" rel="noopener noreferrer">
+          {t("openWhatsApp")}
+        </a>
+      )}
       <button type="button" className="rq-ghost" onClick={() => void copy()}>
         {copied ? t("copied") : t("copyText")}
       </button>
@@ -88,6 +95,12 @@ export function InviteCard({ familyId }: { familyId: string | null }) {
       ) : (
         <p className="rq-note">{t("saveFirst")}</p>
       )}
+      <Link
+        className={surprise ? "rq-primary" : "rq-ghost"}
+        href={`/journey/map?family=${familyId ?? ""}`}
+      >
+        {t("toMap")}
+      </Link>
     </section>
   );
 }
