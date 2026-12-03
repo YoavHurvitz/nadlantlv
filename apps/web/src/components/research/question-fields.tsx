@@ -208,10 +208,11 @@ export function QuestionFields({
         {types.has("photo") ? (
           <label className="rq-photo">
             <img src="/brand/illustrations/objects/photo-frame.svg" alt="" width={72} height={56} />
-            <span>{t("photo")}</span>
+            <span>{answer.photoAsset ? `${t("photo")}: ${answer.photoAsset}` : t("photo")}</span>
             <input
               type="file"
               accept="image/*"
+              aria-label={t("photo")}
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (!file) return;
