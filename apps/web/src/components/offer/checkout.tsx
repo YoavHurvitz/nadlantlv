@@ -49,50 +49,44 @@ export function Checkout({ familyId }: { familyId: string | null }) {
     <section className="rq" data-screen="10.1">
       <p className="rq-kicker">{t("screen")}</p>
       <h1 className="rq-title">{t("summaryTitle")}</h1>
-      <RouteThumb />
-      <p className="rq-help">{t("summaryBody")}</p>
-      <p className="rq-note">{t("noChargeNow")}</p>
-      <p className="rq-note">{t("payClosed")}</p>
-      <p className="rq-note">{t("noCard")}</p>
-      <PackagePicker value={offer.id} abroad={abroad} onChange={choose} />
-      <p className="offer-line" data-testid="offer-line">
-        {offer.id === "film"
-          ? t("filmLine", { amount: offer.shekel })
-          : t("albumLine", { amount: offer.shekel })}
-      </p>
-      <p className="rq-note">{t("noExtras")}</p>
-      <p className="rq-note">{t("later")}</p>
-      {offer.id === "album" ? (
-        <label className="rq-label">
-          <span>{t("address")}</span>
-          <textarea
-            className="rq-field"
-            value={draft.address ?? ""}
-            placeholder={t("addressHint")}
-            onChange={(event) => commit({ address: event.target.value })}
+      <div className="offer-summary">
+        <RouteThumb />
+        <p className="rq-help">{t("summaryBody")}</p>
+        <PackagePicker value={offer.id} abroad={abroad} onChange={choose} />
+        <p className="rq-note">{t("noExtras")}</p>
+        <p className="rq-note">{t("later")}</p>
+        {offer.id === "album" ? (
+          <label className="rq-label">
+            <span>{t("address")}</span>
+            <textarea
+              className="rq-field"
+              value={draft.address ?? ""}
+              placeholder={t("addressHint")}
+              onChange={(event) => commit({ address: event.target.value })}
+            />
+          </label>
+        ) : null}
+        <label className="rq-check">
+          <input
+            type="checkbox"
+            checked={abroad}
+            onChange={(event) => {
+              const next = event.target.checked;
+              commit({ abroad: next, offer: next ? "film" : "album" });
+            }}
           />
+          <span>{t("abroad")}</span>
         </label>
-      ) : null}
-      <label className="rq-check">
-        <input
-          type="checkbox"
-          checked={abroad}
-          onChange={(event) => {
-            const next = event.target.checked;
-            commit({ abroad: next, offer: next ? "film" : "album" });
-          }}
-        />
-        <span>{t("abroad")}</span>
-      </label>
-      {abroad ? (
-        <p className="offer-gap" data-price-gap="shipping-abroad">
-          {t("abroadGap")}
-        </p>
-      ) : null}
-      <button type="button" className="rq-primary" onClick={save}>
-        {t("save")}
-      </button>
-      {draft.orderSavedAt ? <p className="rq-note">{t("saved")}</p> : null}
+        {abroad ? (
+          <p className="offer-gap" data-price-gap="shipping-abroad">
+            {t("abroadGap")}
+          </p>
+        ) : null}
+        <button type="button" className="rq-primary" onClick={save}>
+          {t("save")}
+        </button>
+        {draft.orderSavedAt ? <p className="rq-note">{t("saved")}</p> : null}
+      </div>
     </section>
   );
 }

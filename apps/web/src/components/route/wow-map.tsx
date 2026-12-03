@@ -29,9 +29,9 @@ const DECADES = [
 
 const ARRIVALS = ["חיפה", "אשדוד", "תל אביב", "ירושלים", "באר שבע", 'נתב"ג'] as const;
 
-type PlaceDraft = { text: string; hit: GazetteerHit | null };
+type PlaceDraft = { text: string; hit: GazetteerHit | null; free: boolean };
 
-const emptyPlace = (): PlaceDraft => ({ text: "", hit: null });
+const emptyPlace = (): PlaceDraft => ({ text: "", hit: null, free: false });
 
 export function WowMap({ title, station }: { title: string; station: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -191,7 +191,7 @@ export function WowMap({ title, station }: { title: string; station: string }) {
   }
 
   function choosePlace(kind: "origin" | "arrival", hit: GazetteerHit) {
-    const next = { text: hit.label, hit };
+    const next = { text: hit.label, hit, free: false };
     if (kind === "origin") {
       setOrigin(next);
       syncPreview(next, arrival);
@@ -201,9 +201,13 @@ export function WowMap({ title, station }: { title: string; station: string }) {
     }
   }
 
+  function placeReady(place: PlaceDraft) {
+    return Boolean(place.hit || (place.free && place.text.trim()));
+  }
+
   function submit() {
-    if (!origin.hit || !arrival.hit) {
-      setError("צריך מקום יציאה ומקום הגעה מהרשימה.");
+    if (!placeReady(origin) || !placeReady(arrival)) {
+      setError(!placeReady(origin) ? "חסר מקום יציאה." : "חסר מקום הגעה.");
       return;
     }
     if (yearText.trim() && yearNumber() == null && !decade) {
@@ -213,7 +217,8 @@ export function WowMap({ title, station }: { title: string; station: string }) {
     setError(null);
     const points = livePoints();
     const when = yearNumber();
-    engineRef.current?.drawTheirs(points);
+    if (points.length > 1) engineRef.current?.drawTheirs(points);
+    else setView("result");
     const draft = emptyDraft("he");
     writeDraft({
       ...draft,
@@ -230,8 +235,12 @@ export function WowMap({ title, station }: { title: string; station: string }) {
       })),
     });
     const places = [
-      { place: origin.hit.name, kind: "origin" as const, year: when ?? undefined },
-      { place: arrival.hit.name, kind: "arrival" as const },
+      {
+        place: origin.hit?.name ?? origin.text.trim(),
+        kind: "origin" as const,
+        year: when ?? undefined,
+      },
+      { place: arrival.hit?.name ?? arrival.text.trim(), kind: "arrival" as const },
     ];
     void fetch("/api/journey", {
       method: "POST",
@@ -297,8 +306,12 @@ export function WowMap({ title, station }: { title: string; station: string }) {
     setSaved(true);
   }
 
-  const ready = Boolean(origin.hit && arrival.hit);
-  const routeLine = `${origin.text} ← ${arrival.text}`;
+  const ready = placeReady(origin) && placeReady(arrival);
+  const missing = !placeReady(origin)
+    ? "חסר מקום יציאה."
+    : !placeReady(arrival)
+      ? "חסר מקום הגעה."
+      : null;
 
   return (
     <section
@@ -336,7 +349,12 @@ export function WowMap({ title, station }: { title: string; station: string }) {
             <button
               className={`wow-cta${ctaOn ? " is-on" : ""}`}
               type="button"
-              onMouseEnter={() => engineRef.current?.stop()}
+              onPointerEnter={(event) => {
+                if (event.movementX !== 0 || event.movementY !== 0) engineRef.current?.stop();
+              }}
+              onPointerMove={(event) => {
+                if (event.movementX !== 0 || event.movementY !== 0) engineRef.current?.stop();
+              }}
               onFocus={() => engineRef.current?.stop()}
               onClick={openForm}
             >
@@ -448,26 +466,14 @@ export function WowMap({ title, station }: { title: string; station: string }) {
                 {narrow && step < 2 ? "הבא" : "ציירו את המסלול"}
               </button>
             </div>
-            {!ready && (!narrow || step === 2) ? (
-              <p className="wow-hint">בחרו מקום יציאה ומקום הגעה כדי לצייר.</p>
+            {!ready && missing && (!narrow || step === 2) ? (
+              <p className="wow-hint">{missing}</p>
             ) : null}
           </form>
         ) : null}
         {view === "result" ? (
           <div className="wow-result">
             <h2 id="route-title">המסלול של המשפחה שלך</h2>
-            <p className="wow-route-line" dir="ltr">
-              {routeLine}
-            </p>
-            <ol className="wow-stops">
-              <li>
-                <span>{origin.text}</span>
-                {yearLabel() ? <small>{yearLabel()}</small> : null}
-              </li>
-              <li>
-                <span>{arrival.text}</span>
-              </li>
-            </ol>
             <ol className="wow-rail" aria-label="השלבים">
               <li className="is-done">מפה</li>
               <li>שם</li>
@@ -475,7 +481,6 @@ export function WowMap({ title, station }: { title: string; station: string }) {
               <li>שאלות</li>
               <li>סיכום</li>
             </ol>
-            <p className="wow-note">כל השלבים הבאים אפשר לדלג עליהם. המחיר מופיע רק בסוף.</p>
             <form
               className="wow-save"
               onSubmit={(event) => {
@@ -594,7 +599,7 @@ function PlaceField({
                 port: exact.port,
               })
             : null;
-          onChange({ text, hit });
+          onChange({ text, hit, free: false });
         }}
       />
       {hits.length ? (
@@ -612,6 +617,18 @@ function PlaceField({
             </li>
           ))}
         </ul>
+      ) : null}
+      {value.text.trim().length >= 2 && !value.hit && !value.free ? (
+        <button
+          type="button"
+          className="wow-free"
+          onClick={() => onChange({ text: value.text, hit: null, free: true })}
+        >
+          לא מצאתם? נשמור את «{value.text.trim()}»
+        </button>
+      ) : null}
+      {value.free ? (
+        <p className="wow-hint">נשמור את השם כמו שהקלדתם. הנקודה תתווסף כשנמצא את המקום.</p>
       ) : null}
       {chips ? (
         <div className="wow-chips">

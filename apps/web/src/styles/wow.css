@@ -273,8 +273,9 @@
 
 .wow-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
+  overflow: visible;
   padding-bottom: 4px;
 }
 
@@ -349,10 +350,36 @@
   color: var(--mk-wine);
 }
 
+.wow-save,
+.wow-save input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.wow-free {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mk-sepia);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .wow-toggle {
   display: flex;
   gap: 8px;
   margin-bottom: 8px;
+}
+
+.wow-toggle button {
+  flex: 1 1 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 650;
 }
 
 .wow-back {

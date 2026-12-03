@@ -89,7 +89,7 @@ test("the hero cycles four example routes and contact is an email or a phone", (
       ["קזבלנקה", "מרסיי", "נמל חיפה"],
       ["חרקוב", "וינה", "לוד"],
       ["בגדד", "לוד"],
-      ["בואנוס איירס", "חיפה"],
+      ["צנעא", "עדן", "חיפה"],
     ],
   );
   assert.deepEqual(normalizeContact("email", "a@b.co"), { ok: true, value: "a@b.co" });

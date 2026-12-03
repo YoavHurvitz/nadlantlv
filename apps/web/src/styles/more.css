@@ -1,0 +1,84 @@
+.rd-more {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--mk-ink);
+}
+
+.rd-more h1 {
+  margin: 0;
+  font-family: var(--mk-font-headline);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.rd-more h2 {
+  margin: 0 0 6px;
+  font-family: var(--mk-font-headline);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.rd-more p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--mk-sepia);
+}
+
+.rd-more section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  background: var(--mk-paper);
+  border: var(--mk-border-ink);
+}
+
+.rd-more a.rd-more-link,
+.rd-more .rq-ghost,
+.rd-more .rq-primary,
+.rd-more .rd-more-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.rd-more a.rd-more-link,
+.rd-more .rq-ghost {
+  border: 1.5px solid var(--mk-ink);
+  background: transparent;
+  color: var(--mk-ink);
+}
+
+.rd-more .rd-more-primary,
+.rd-more .rq-primary {
+  width: 100%;
+  border: 0;
+  background: var(--mk-ink);
+  color: var(--mk-paper);
+}
+
+.rd-more .rq {
+  width: 100%;
+  gap: 12px;
+}
+
+.rd-more .rq-file {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--mk-ink);
+  background: var(--mk-paper);
+  color: var(--mk-ink);
+  cursor: pointer;
+}

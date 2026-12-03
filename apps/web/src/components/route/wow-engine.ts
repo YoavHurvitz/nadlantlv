@@ -185,7 +185,8 @@ export function mountWowEngine(els: Els, hooks: WowHooks): WowEngine {
 
   function paint(now: number) {
     const free = freeBox();
-    const clock = reduced ? example.done : now - started;
+    const stage = els.stage.getBoundingClientRect();
+    let clock = reduced ? example.done : now - started;
     if (mode === "cycle" && !stopped && !reduced) {
       const arrival =
         (example.pins.at(-1)?.at ?? example.done) + routeDraw.dotMs + routeDraw.ctaLagMs;
@@ -206,34 +207,51 @@ export function mountWowEngine(els: Els, hooks: WowHooks): WowEngine {
         if (p >= 1) {
           index += 1;
           loadFamily(EXAMPLE_FAMILIES[index]!);
+          clock = now - started;
         }
       }
     }
     const shown = mode === "theirs" || mode === "form" ? mine.pins : example.pins;
     const fit = fitStops(shown.length ? shown : example.pins, free);
+    const theirsClock =
+      mode === "form"
+        ? 1e9
+        : mode === "theirs"
+          ? reduced
+            ? mine.done + 1
+            : now - theirStarted
+          : -1;
     const head =
-      mode === "theirs" ? headAt(mine, now - theirStarted) : headAt(example, Math.max(0, clock));
+      mode === "theirs" ? headAt(mine, theirsClock) : headAt(example, Math.max(0, clock));
     const span = Math.max(
       1,
       (mode === "theirs" ? mine.done : example.done) - routeDraw.startDelayMs,
     );
-    const along = clamp(
-      mode === "theirs"
-        ? (now - theirStarted - routeDraw.submitLegDelayMs) / span
-        : (Math.max(0, clock) - routeDraw.startDelayMs) / span,
-      0,
-      1,
-    );
+    const along = reduced
+      ? 1
+      : clamp(
+          mode === "theirs"
+            ? (theirsClock - routeDraw.submitLegDelayMs) / span
+            : (Math.max(0, clock) - routeDraw.startDelayMs) / span,
+          0,
+          1,
+        );
     const gain = follow && !reduced ? routeEase(along) : 0;
-    const z = fit.z * (1 + (routeDraw.camera.to - routeDraw.camera.from) * gain);
+    const zoom = fit.z * (1 + (routeDraw.camera.to - routeDraw.camera.from) * gain);
     const followK = mobile() ? routeDraw.followMobile : routeDraw.follow;
-    const cx = follow ? fit.cx + (head.x - fit.cx) * followK : fit.cx;
-    const cy = follow ? fit.cy + (head.y - fit.cy) * followK : fit.cy;
     const focal = { x: free.x0 + free.w / 2, y: free.y0 + free.h / 2 };
-    els.cam.style.transform = `translate3d(${(focal.x - cx * z).toFixed(2)}px, ${(focal.y - cy * z).toFixed(2)}px, 0) scale(${z.toFixed(4)})`;
-    const cam = { cx, cy, z };
-    drawScene(example, clock, exampleOpacity, cam, focal, free, reduced || stopped);
-    const theirsClock = mode === "form" ? 1e9 : mode === "theirs" ? now - theirStarted : -1;
+    const covered = coverSheet(
+      focal,
+      follow ? fit.cx + (head.x - fit.cx) * followK : fit.cx,
+      follow ? fit.cy + (head.y - fit.cy) * followK : fit.cy,
+      zoom,
+      stage.width,
+      stage.height,
+    );
+    els.cam.style.transform = `translate3d(${(focal.x - covered.cx * covered.z).toFixed(2)}px, ${(focal.y - covered.cy * covered.z).toFixed(2)}px, 0) scale(${covered.z.toFixed(4)})`;
+    const cam = covered;
+    const exampleStill = reduced || (stopped && clock >= example.done);
+    drawScene(example, clock, exampleOpacity, cam, focal, free, exampleStill);
     drawScene(mine, theirsClock, 1, cam, focal, free, reduced);
     if (mode === "theirs" && !resultSent && (reduced || theirsClock >= mine.done + 150)) {
       resultSent = true;
@@ -268,12 +286,10 @@ export function mountWowEngine(els: Els, hooks: WowHooks): WowEngine {
   function stop() {
     if (stopped || mode !== "cycle") return;
     stopped = true;
-    fading = false;
-    exampleOpacity = 1;
-    const family = EXAMPLE_FAMILIES[index] ?? EXAMPLE_FAMILIES[0]!;
-    loadFamily(family);
-    started = performance.now() - example.done;
-    follow = false;
+    if (fading) {
+      fading = false;
+      exampleOpacity = 1;
+    }
     paintNow();
   }
 
@@ -438,6 +454,28 @@ function headAt(scene: Scene, clock: number) {
   return point;
 }
 
+/** Keep the engraved sheet covering the stage. A route never pans onto bare paper. */
+function coverSheet(
+  focal: { x: number; y: number },
+  cx: number,
+  cy: number,
+  z: number,
+  stageW: number,
+  stageH: number,
+) {
+  const minZ = Math.max(stageW / BOARD.w, stageH / BOARD.h, 0.2);
+  const zz = Math.max(z, minZ);
+  const minCx = focal.x / zz;
+  const maxCx = (focal.x - stageW) / zz + BOARD.w;
+  const minCy = focal.y / zz;
+  const maxCy = (focal.y - stageH) / zz + BOARD.h;
+  return {
+    z: zz,
+    cx: clamp(cx, Math.min(minCx, maxCx), Math.max(minCx, maxCx)),
+    cy: clamp(cy, Math.min(minCy, maxCy), Math.max(minCy, maxCy)),
+  };
+}
+
 function fitStops(pins: Pin[], free: { w: number; h: number }) {
   if (!pins.length) return { cx: BOARD.w / 2, cy: BOARD.h / 2, z: 0.45 };
   const xs = pins.map((pin) => pin.x);
@@ -461,6 +499,7 @@ function drawScene(
   free: { x0: number; x1: number; y0: number; y1: number },
   still: boolean,
 ) {
+  scene.root.style.opacity = String(opacity);
   const w = 3.6 / Math.max(cam.z, 0.3);
   for (const leg of scene.legs) {
     leg.visible.setAttribute("stroke-width", w.toFixed(2));

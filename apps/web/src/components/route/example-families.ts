@@ -1,7 +1,7 @@
 /**
  * Example routes for the hero. One file, so the set can change without touching the draw.
- * Each is labeled «דוגמה». Buenos Aires sits west of this engraved sheet; the map
- * keeps the name and draws the leg in from the edge.
+ * Each is labeled «דוגמה». Every stop sits on the engraved sheet.
+ * Buenos Aires stays in the gazetteer for a family's own route.
  */
 export type ExampleKind = "org" | "way" | "dest";
 
@@ -43,10 +43,11 @@ export const EXAMPLE_FAMILIES: readonly ExampleFamily[] = [
     ],
   },
   {
-    id: "buenos-aires",
+    id: "sanaa",
     stops: [
-      { name: "בואנוס איירס", year: "1960", lon: -58.38, lat: -34.6, kind: "org" },
-      { name: "חיפה", year: "1961", lon: 34.99, lat: 32.82, kind: "dest" },
+      { name: "צנעא", year: "1949", lon: 44.21, lat: 15.35, kind: "org" },
+      { name: "עדן", year: "1949", lon: 45.02, lat: 12.79, kind: "way" },
+      { name: "חיפה", year: "1950", lon: 34.99, lat: 32.82, kind: "dest" },
     ],
   },
 ];
