@@ -29,6 +29,7 @@ export function PackagePicker({
           <Card
             key={offer.id}
             selected={selected}
+            rule={selected ? "double" : "single"}
             interactive={!locked}
             className={locked ? "is-locked" : undefined}
             role="button"

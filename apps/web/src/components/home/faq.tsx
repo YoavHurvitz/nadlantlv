@@ -54,9 +54,7 @@ export async function HomeFaq() {
           ))}
           <details>
             <summary>{t("faqLangQ")}</summary>
-            <p className="answer">
-              {t("faqLangA")} <DraftTag>{draft("languagesTag")}</DraftTag>
-            </p>
+            <p className="answer">{t("faqLangA")}</p>
           </details>
           <details>
             <summary>{draft("sharingQuestion")}</summary>

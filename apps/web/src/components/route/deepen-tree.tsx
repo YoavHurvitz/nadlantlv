@@ -8,6 +8,7 @@ export function DeepenTree({ familyId }: { familyId?: string }) {
   const router = useRouter();
   return (
     <TreeUpload
+      embedded
       familyId={familyId}
       given="המשפחה"
       surname=""

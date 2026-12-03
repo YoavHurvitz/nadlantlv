@@ -10,6 +10,8 @@
  */
 
 import { useState } from "react";
+
+import "@/styles/research.css";
 import { useLocale, useTranslations } from "next-intl";
 import type { FamilyTree, RouteHints, TreePreview } from "@fj/research";
 
@@ -38,12 +40,15 @@ export function TreeUpload({
   surname,
   onSkip,
   onConfirmed,
+  embedded = false,
 }: {
   familyId?: string;
   given: string;
   surname: string;
   onSkip: () => void;
   onConfirmed: (result: { familyId: string; tree: FamilyTree; hints: RouteHints }) => void;
+  /** Inside /journey/more the page already has the title and the skip. */
+  embedded?: boolean;
 }) {
   const t = useTranslations("Research");
   const locale = useLocale();
@@ -117,15 +122,17 @@ export function TreeUpload({
 
   return (
     <section className="rq" data-screen="2.25">
-      <p className="rq-kicker">{t("treeKicker")}</p>
-      <h1 className="rq-title">{phase === "reading" ? t("treeReading") : t("treeTitle")}</h1>
-      <p className="rq-help">{t("treeBody")}</p>
+      {embedded ? null : <p className="rq-kicker">{t("treeKicker")}</p>}
+      {embedded ? null : (
+        <h1 className="rq-title">{phase === "reading" ? t("treeReading") : t("treeTitle")}</h1>
+      )}
+      {embedded ? null : <p className="rq-help">{t("treeBody")}</p>}
       <p className="rq-note">
         <bdi className="rq-latin">GEDCOM 5.5 · 5.5.1 · 7 — MyHeritage, Ancestry, FamilySearch</bdi>
         {" · "}
         <bdi className="rq-latin">familytree.json</bdi>
       </p>
-      <img className="rq-mark" src={mark} alt="" />
+      {embedded ? null : <img className="rq-mark" src={mark} alt="" />}
       {phase === "reading" ? (
         <div className="rq-crawl" aria-hidden="true">
           <svg viewBox="0 0 160 10">
@@ -263,9 +270,11 @@ export function TreeUpload({
             {t("treeAgain")}
           </button>
         ) : null}
-        <button className="rq-ghost" type="button" data-action="skip-tree" onClick={onSkip}>
-          {t("treeSkip")}
-        </button>
+        {embedded ? null : (
+          <button className="rq-ghost" type="button" data-action="skip-tree" onClick={onSkip}>
+            {t("treeSkip")}
+          </button>
+        )}
       </div>
     </section>
   );

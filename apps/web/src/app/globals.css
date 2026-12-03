@@ -179,6 +179,9 @@ body {
 
 .studio-nav a {
   color: var(--mk-ink);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
 }
 

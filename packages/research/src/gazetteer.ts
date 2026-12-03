@@ -47,6 +47,17 @@ const ENTRIES: Entry[] = [
   { name: "Minsk", keys: ["Minsk", "מינסק"], c: [27.5615, 53.9045] },
   { name: "Riga", keys: ["Riga", "ריגה"], c: [24.1052, 56.9496], port: true },
   { name: "Berlin", keys: ["Berlin", "ברלין"], c: [13.405, 52.52] },
+  { name: "Bucharest", keys: ["Bucharest", "București", "בוקרשט"], c: [26.1025, 44.4268] },
+  { name: "Bukhara", keys: ["Bukhara", "בוכרה"], c: [64.421, 39.7681] },
+  {
+    name: "Berdychiv",
+    keys: ["Berdychiv", "Berdichev", "ברדיצ'ב", "ברדיצ׳ב"],
+    c: [28.584, 49.892],
+  },
+  { name: "Algiers", keys: ["Algiers", "אלג'יר", "אלג׳יר"], c: [3.0588, 36.7538], port: true },
+  { name: "Sao Paulo", keys: ["Sao Paulo", "São Paulo", "סאו פאולו"], c: [-46.6333, -23.5505] },
+  { name: "Tabriz", keys: ["Tabriz", "תבריז"], c: [46.2919, 38.08] },
+  { name: "Innsbruck", keys: ["Innsbruck", "אינסברוק"], c: [11.4041, 47.2692] },
   { name: "Vienna", keys: ["Vienna", "Wien", "וינה"], c: [16.3738, 48.2082] },
   { name: "Lod", keys: ["Lod", "לוד", "Lydda"], c: [34.895, 31.9514] },
   {
