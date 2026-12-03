@@ -1,8 +1,11 @@
 /**
- * One timeline for every branch, in year order, the way family-migration-story tells a migration.
- * Each place scene is a map segment. A Commons picture keeps its credit. A family clip from the
- * photo pipeline sits on the same scene, or on the closing scene if nothing else matched it.
- * Oral history and uncertain research are hedged. Routes are representative, not the exact path.
+ * One timeline for every branch, in year order.
+ * Adapted from family-migration-story references/story-guide.md (MIT, Fatih Kadir Akın).
+ * https://github.com/f/family-migration-story
+ *
+ * Scenes are chapters of a life, not one template line per tree event. A scene can hold
+ * several life events, one documented or probable claim, and one world event.
+ * Tradition and speculation are not narrated. Routes stay representative.
  */
 import { orderFamilyMedia, type FamilyMedia } from "@fj/pipeline/media";
 import {
@@ -15,19 +18,31 @@ import {
   type FamilyPerson,
   type FamilyTree,
   type ImageCredit,
+  type WorldEvent,
 } from "@fj/research";
 import { lookupPlace, samePlace } from "./gazetteer.ts";
 import { cameraFor, type LonLat } from "./map-geometry.ts";
+import { emitStoryFiles, type StoryFiles } from "./story-files.ts";
 
 export type TextPair = { he: string; en: string };
+
+export type ChapterId = "roots" | "departure" | "arrival";
+
+export type StoryCard = { kick: TextPair; title: TextPair; sub: TextPair };
 
 export type StoryOutlineScene = {
   id: string;
   year: number | null;
+  yearsLabel: string;
   place?: string;
   personExternalId?: string;
+  personIds: string[];
   title: TextPair;
   line: TextPair;
+  lines: TextPair[];
+  facts: TextPair[];
+  card?: StoryCard;
+  chapter: ChapterId;
   confidence: Confidence;
 };
 
@@ -52,6 +67,9 @@ export type StoryboardScene = {
   yearsLabel: string;
   title: TextPair;
   say: TextPair[];
+  facts: TextPair[];
+  card?: StoryCard;
+  chapter?: ChapterId;
   confidence: Confidence;
   place?: string;
   personExternalId?: string;
@@ -78,6 +96,8 @@ export type Storyboard = {
 export type StoryInput = {
   tree: FamilyTree;
   claims?: DossierClaim[];
+  /** Dated context. It is not proof that an ancestor was present. */
+  world?: WorldEvent[];
   media?: FamilyMedia[];
   periodImages?: ImageCredit[];
 };
@@ -93,43 +113,89 @@ export function buildStoryPackage(input: StoryInput): {
   outline: StoryOutline;
   storyboard: Storyboard;
   warnings: string[];
+  files: StoryFiles;
 } {
   const outline = buildOutline(input);
   const storyboard = outlineToStoryboard(outline, input);
-  return { outline, storyboard, warnings: checkStoryboard(storyboard) };
+  return {
+    outline,
+    storyboard,
+    warnings: checkStoryboard(storyboard),
+    files: emitStoryFiles(storyboard),
+  };
 }
+
+const CHAPTERS: Record<ChapterId, { kick: TextPair; title: TextPair }> = {
+  roots: { kick: { he: "פרק א׳", en: "Chapter I" }, title: { he: "שורשים", en: "Roots" } },
+  departure: { kick: { he: "פרק ב׳", en: "Chapter II" }, title: { he: "היציאה", en: "Leaving" } },
+  arrival: { kick: { he: "פרק ג׳", en: "Chapter III" }, title: { he: "הארץ", en: "The land" } },
+};
+
+const ISRAEL = [
+  "haifa",
+  "חיפה",
+  "jaffa",
+  "יפו",
+  "tel aviv",
+  "תל אביב",
+  "jerusalem",
+  "ירושלים",
+  "beer sheva",
+  "באר שבע",
+  "safed",
+  "צפת",
+  "tiberias",
+  "טבריה",
+  "ashdod",
+  "אשדוד",
+  "israel",
+  "ישראל",
+];
 
 export function buildOutline(input: StoryInput): StoryOutline {
   const people = indexPeople(input.tree);
-  const events = collectEvents(input.tree, people);
-  const scenes: StoryOutlineScene[] = events.map((event, index) => ({
-    id: `sc-${index + 1}`,
-    year: event.year,
-    place: event.place,
-    personExternalId: event.personId,
-    title: event.title,
-    line: hedge(event.confidence, event.kind, event.line),
-    confidence: event.confidence,
-  }));
-  for (const claim of input.claims ?? []) {
-    const line = hedge(claim.confidence, "research", claim.text);
-    const host = [...scenes]
-      .reverse()
-      .find((scene) => scene.place && samePlace(scene.place, claim.place));
-    if (host) {
-      host.line = { he: `${host.line.he} ${line.he}`, en: `${host.line.en} ${line.en}` };
-      if (rank(claim.confidence) < rank(host.confidence)) host.confidence = claim.confidence;
-    } else {
-      scenes.push({
-        id: `sc-claim-${scenes.length + 1}`,
-        year: yearOf(claim.when),
-        place: claim.place,
-        title: { he: claim.place, en: claim.place },
-        line,
-        confidence: claim.confidence,
-      });
-    }
-  }
+  const beats = collectEvents(input.tree, people);
+  const groups = groupBeats(beats);
+  const usedClaims = new Set<DossierClaim>();
+  const usedWorld = new Set<WorldEvent>();
+  const narratable = (input.claims ?? []).filter(
+    (claim) => claim.confidence === "documented" || claim.confidence === "probable",
+  );
+  let seenDiaspora = false;
+  const scenes: StoryOutlineScene[] = groups.map((group, index) => {
+    const place = group.find((beat) => beat.place)?.place;
+    const year = group[0]?.year ?? null;
+    const endYear = group[group.length - 1]?.year ?? year;
+    const chapter = chapterFor(group, seenDiaspora);
+    if (place && !isIsraelPlace(place)) seenDiaspora = true;
+    const claim = takeClaim(narratable, place, year, usedClaims);
+    const world = takeWorld(input.world ?? [], year, usedWorld);
+    const lines = group.map((beat) => beat.line);
+    if (claim) lines.push(hedge(claim.confidence, "research", claim.text));
+    else if (world) lines.push(worldLine(world));
+    else lines.push(concreteLine(group));
+    if (claim && world) lines.push(worldLine(world));
+    const facts = groupFacts(group, world, input.tree, group[0]?.personId);
+    const title = sceneTitle(group);
+    const spoken = lines.map((line) => clipLine(line));
+    return {
+      id: `sc-${index + 1}`,
+      year,
+      yearsLabel: yearSpan(year, endYear),
+      place,
+      personExternalId: group[0]?.personId,
+      personIds: [
+        ...new Set(group.map((beat) => beat.personId).filter((id): id is string => Boolean(id))),
+      ],
+      title,
+      line: spoken[0] ?? title,
+      lines: spoken,
+      facts,
+      chapter,
+      confidence: "probable" as const,
+    };
+  });
+  stampCards(scenes);
   return { title: filmTitle(input.tree, people), scenes };
 }
 
@@ -157,9 +223,12 @@ export function outlineToStoryboard(outline: StoryOutline, input: StoryInput): S
       id: scene.id,
       kind: "story",
       year: scene.year,
-      yearsLabel: scene.year ? String(scene.year) : "—",
+      yearsLabel: scene.yearsLabel,
       title: scene.title,
-      say: [scene.line],
+      say: scene.lines,
+      facts: scene.facts,
+      card: scene.card,
+      chapter: scene.chapter,
       confidence: scene.confidence,
       place: scene.place,
       personExternalId: scene.personExternalId,
@@ -193,6 +262,7 @@ export function outlineToStoryboard(outline: StoryOutline, input: StoryInput): S
     yearsLabel: "",
     title: { he: "מקורות", en: "Sources" },
     say: [{ he: "המקורות והקרדיטים.", en: "Sources and credits." }],
+    facts: [],
     confidence: "documented",
     familyMedia: [],
     creditLines,
@@ -218,6 +288,9 @@ export function checkStoryboard(board: Storyboard): string[] {
     for (const line of scene.say) {
       if (line.he.length > 200) warnings.push(`${scene.id} Hebrew line is over 200 characters`);
       if (line.en.length > 200) warnings.push(`${scene.id} English line is over 200 characters`);
+      if (scene.kind === "story" && scene.say.length < 2) {
+        warnings.push(`${scene.id} is only one template line`);
+      }
       if (scene.confidence === "tradition") {
         if (!line.he.includes("לפי המסופר במשפחה"))
           warnings.push(`${scene.id} tradition is not hedged in Hebrew`);
@@ -254,12 +327,14 @@ export function checkStoryboard(board: Storyboard): string[] {
 }
 
 type EventKind = "record" | "oral" | "research";
+type BeatKind = "birth" | "death" | "leave" | "arrive" | "live" | "marriage";
 
 type StoryEvent = {
   year: number | null;
   place?: string;
   personId?: string;
   kind: EventKind;
+  beat: BeatKind;
   confidence: Confidence;
   title: TextPair;
   line: TextPair;
@@ -269,16 +344,16 @@ type StoryEvent = {
 function collectEvents(tree: FamilyTree, people: Map<string, FamilyPerson>): StoryEvent[] {
   const events: StoryEvent[] = [];
   for (const person of tree.people) {
-    const name = given(person);
     if (person.birth?.date || person.birth?.place) {
       events.push({
         year: yearOf(person.birth?.date),
         place: person.birth?.place ?? undefined,
         personId: person.id,
         kind: "record",
+        beat: "birth",
         confidence: "probable",
         sort: 0,
-        title: { he: person.birth?.place ?? name, en: person.birth?.place ?? name },
+        title: { he: "תחילת הענף", en: "Where the line starts" },
         line: birthLine(person),
       });
     }
@@ -288,22 +363,30 @@ function collectEvents(tree: FamilyTree, people: Map<string, FamilyPerson>): Sto
         place: person.death?.place ?? undefined,
         personId: person.id,
         kind: "record",
+        beat: "death",
         confidence: "probable",
         sort: 3,
-        title: { he: "פרידה", en: "A death" },
+        title: { he: "פרידה", en: "A farewell" },
         line: deathLine(person),
       });
     }
     for (const residence of person.residences ?? []) {
       if (!residence.place) continue;
+      const residenceKind = residenceBeat(residence.type);
       events.push({
         year: yearOf(residence.date) ?? yearOf(person.birth?.date),
         place: residence.place,
         personId: person.id,
         kind: "record",
+        beat: residenceKind,
         confidence: "probable",
         sort: 2,
-        title: { he: residence.place, en: residence.place },
+        title:
+          residenceKind === "leave"
+            ? { he: "יוצאים", en: "Leaving" }
+            : residenceKind === "arrive"
+              ? { he: "מגיעים", en: "Arriving" }
+              : { he: residence.place, en: residence.place },
         line: residenceLine(person, residence.place, residence.type, yearOf(residence.date)),
       });
     }
@@ -318,28 +401,186 @@ function collectEvents(tree: FamilyTree, people: Map<string, FamilyPerson>): Sto
       place: event.place ?? undefined,
       personId: event.people?.[0],
       kind: "record",
+      beat: "marriage",
       confidence: "probable",
       sort: 1,
-      title: { he: "נישואים", en: "A marriage" },
+      title: { he: "הענפים נפגשים", en: "The lines meet" },
       line: marriageLine(names, event.place, yearOf(event.date)),
-    });
-  }
-  for (const oral of tree.oral_history ?? []) {
-    const about = oral.about?.[0];
-    const person = about ? people.get(about) : undefined;
-    events.push({
-      year: null,
-      place: person?.birth?.place ?? undefined,
-      personId: about,
-      kind: "oral",
-      confidence: "tradition",
-      sort: 4,
-      title: { he: "מה שסיפרו במשפחה", en: "What the family tells" },
-      line: { he: oral.text, en: oral.text },
     });
   }
   events.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.sort - b.sort);
   return events;
+}
+
+function residenceBeat(type: string | undefined): BeatKind {
+  if (type === "emig" || type === "emigration") return "leave";
+  if (type === "immi" || type === "immigration" || type === "arrival") return "arrive";
+  return "live";
+}
+
+function groupBeats(beats: StoryEvent[]): StoryEvent[][] {
+  const groups: StoryEvent[][] = [];
+  for (const beat of beats) {
+    const open = groups[groups.length - 1];
+    const prev = open?.[open.length - 1];
+    const fold =
+      prev &&
+      open.length < 3 &&
+      beat.place &&
+      prev.place &&
+      samePlace(beat.place, prev.place) &&
+      beat.year != null &&
+      prev.year != null &&
+      Math.abs(beat.year - prev.year) <= 8;
+    if (fold) open.push(beat);
+    else groups.push([beat]);
+  }
+  return groups;
+}
+
+function isIsraelPlace(place: string): boolean {
+  const key = place.trim().toLowerCase();
+  return ISRAEL.some((name) => key === name || key.includes(name));
+}
+
+function chapterFor(group: StoryEvent[], seenDiaspora: boolean): ChapterId {
+  const place = group.find((beat) => beat.place)?.place ?? "";
+  const leaving = group.some((beat) => beat.beat === "leave" || beat.beat === "arrive");
+  if (place && isIsraelPlace(place) && (seenDiaspora || leaving)) return "arrival";
+  if (leaving) return "departure";
+  if (place && isIsraelPlace(place)) return "arrival";
+  return "roots";
+}
+
+function sceneTitle(group: StoryEvent[]): TextPair {
+  const last = [...group].reverse().find((beat) => beat.beat !== "birth") ?? group[0];
+  return last?.title ?? { he: "המסע", en: "The journey" };
+}
+
+function yearSpan(start: number | null, end: number | null): string {
+  if (start == null) return "—";
+  if (end == null || end === start) return String(start);
+  return `${start}–${end}`;
+}
+
+function takeClaim(
+  claims: DossierClaim[],
+  place: string | undefined,
+  year: number | null,
+  used: Set<DossierClaim>,
+): DossierClaim | undefined {
+  if (!place) return undefined;
+  const pool = claims.filter((claim) => !used.has(claim) && samePlace(claim.place, place));
+  pool.sort((a, b) => rank(b.confidence) - rank(a.confidence));
+  const claim =
+    pool.find((item) => {
+      const when = yearOf(item.when);
+      return when == null || year == null || Math.abs(when - year) <= 80;
+    }) ?? pool[0];
+  if (claim) used.add(claim);
+  return claim;
+}
+
+function takeWorld(
+  events: WorldEvent[],
+  year: number | null,
+  used: Set<WorldEvent>,
+): WorldEvent | undefined {
+  if (year == null) return undefined;
+  let best: { event: WorldEvent; distance: number } | undefined;
+  for (const event of events) {
+    if (used.has(event)) continue;
+    const eventYear = Number(event.date.slice(0, 4));
+    if (!Number.isFinite(eventYear)) continue;
+    const distance = Math.abs(eventYear - year);
+    if (distance > 20) continue;
+    if (!best || distance < best.distance) best = { event, distance };
+  }
+  if (!best) return undefined;
+  used.add(best.event);
+  return best.event;
+}
+
+function worldLine(event: WorldEvent): TextPair {
+  return clipLine({
+    he: `בעולם, לא כדרך של המשפחה: ${event.text.he}`,
+    en: `In the world, not as this family's route: ${event.text.en}`,
+  });
+}
+
+function concreteLine(group: StoryEvent[]): TextPair {
+  const kinds = new Set(group.map((beat) => beat.beat));
+  if (kinds.has("leave") || kinds.has("arrive")) {
+    return {
+      he: "הקו על המפה מקווקו: הדרך עצמה לא מתועדת.",
+      en: "The line on the map is dotted: the actual road is not documented.",
+    };
+  }
+  if (kinds.has("marriage")) {
+    return {
+      he: "הנישואים הם הרגע שבו הענפים נפגשים.",
+      en: "The marriage is where the branches meet.",
+    };
+  }
+  if (kinds.has("death")) {
+    return {
+      he: "כאן נגמר מה שהרשומה יודעת לספר.",
+      en: "Here the record's account ends.",
+    };
+  }
+  const place = group.find((beat) => beat.place)?.place ?? "";
+  return { he: `הרשומה פותחת את הענף ב${place}.`, en: `The record opens this branch in ${place}.` };
+}
+
+function groupFacts(
+  group: StoryEvent[],
+  world: WorldEvent | undefined,
+  tree: FamilyTree,
+  personId: string | undefined,
+): TextPair[] {
+  const facts: TextPair[] = group.slice(0, 3).map((beat) => clipLine(beat.line, 90));
+  if (world) {
+    facts.push(
+      clipLine(
+        {
+          he: `W|${world.date} · ${world.text.he}`,
+          en: `W|${world.date} · ${world.text.en}`,
+        },
+        90,
+      ),
+    );
+  }
+  for (const oral of tree.oral_history ?? []) {
+    const about = oral.about?.[0];
+    if (about && personId && about !== personId) continue;
+    facts.push(
+      clipLine({ he: `לפי המסופר במשפחה: ${oral.text}`, en: `The family says: ${oral.text}` }, 90),
+    );
+  }
+  return facts;
+}
+
+function stampCards(scenes: StoryOutlineScene[]): void {
+  const seen = new Set<ChapterId>();
+  for (const scene of scenes) {
+    if (seen.has(scene.chapter)) continue;
+    seen.add(scene.chapter);
+    const peers = scenes.filter((item) => item.chapter === scene.chapter);
+    const years = peers.map((item) => item.year).filter((year): year is number => year != null);
+    const sub = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "";
+    const chapter = CHAPTERS[scene.chapter];
+    scene.card = { kick: chapter.kick, title: chapter.title, sub: { he: sub, en: sub } };
+  }
+}
+
+function clipLine(text: TextPair, max = 180): TextPair {
+  return { he: clip(text.he, max), en: clip(text.en, max) };
+}
+
+function clip(value: string, max: number): string {
+  const clean = value.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return `${clean.slice(0, max - 1)}…`;
 }
 
 function hedge(confidence: Confidence, kind: EventKind, text: TextPair): TextPair {
@@ -459,10 +700,11 @@ function takeImage(images: ImageCredit[], place?: string): ImageCredit | undefin
 }
 
 function takeMedia(media: FamilyMedia[], scene: StoryOutlineScene): FamilyMedia[] {
+  const ids = new Set(scene.personIds);
   const taken: FamilyMedia[] = [];
   for (let index = media.length - 1; index >= 0; index--) {
     const item = media[index]!;
-    const personMatch = item.personExternalId && item.personExternalId === scene.personExternalId;
+    const personMatch = item.personExternalId ? ids.has(item.personExternalId) : false;
     const placeMatch = item.stopPlace && scene.place && samePlace(item.stopPlace, scene.place);
     if (personMatch || placeMatch) taken.push(...media.splice(index, 1));
   }

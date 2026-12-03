@@ -5,6 +5,7 @@ import {
   renderStoryToFile,
   type FilmTimeline,
   type Storyboard,
+  type StoryFiles,
   type StoryOutline,
 } from "@fj/film/api";
 import {
@@ -42,6 +43,7 @@ export type BuildStoryResult = {
   lang: "he" | "en";
   outline: StoryOutline;
   storyboard: Storyboard;
+  files: StoryFiles;
   timeline: FilmTimeline;
   rows: FamilyRows;
   researchQueries: string[];
@@ -67,9 +69,10 @@ export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResu
     assertPlaceYearQuery(query, names, input.consentNameSearch === true);
   }
 
-  const { outline, storyboard, warnings } = buildStoryPackage({
+  const { outline, storyboard, warnings, files } = buildStoryPackage({
     tree: input.tree,
     claims: [...(input.claims ?? []), ...claimsForStory(dossier.claims)],
+    world: dossier.world,
     media: input.media,
     periodImages: [...(input.periodImages ?? []), ...dossier.images],
   });
@@ -81,6 +84,7 @@ export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResu
     lang,
     outline,
     storyboard,
+    files,
     timeline,
     rows: mapFamilyTree(input.familyId, input.tree),
     researchQueries: dossier.queries,

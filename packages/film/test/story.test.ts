@@ -73,11 +73,19 @@ const periodImages: ImageCredit[] = [
   },
 ];
 
-test("the outline interleaves branches by year and hedges tradition", () => {
-  const { outline, storyboard, warnings } = buildStoryPackage({
+test("scenes interleave branches, keep a chapter card, and leave tradition unspoken", () => {
+  const { outline, storyboard, warnings, files } = buildStoryPackage({
     tree,
     media,
     periodImages,
+    world: [
+      {
+        date: "1917-11-07",
+        scope: "world",
+        text: { he: "מהפכת אוקטובר.", en: "The October Revolution." },
+        sources: ["https://example.test/1917"],
+      },
+    ],
     claims: [
       {
         place: "Haifa",
@@ -86,19 +94,39 @@ test("the outline interleaves branches by year and hedges tradition", () => {
         text: { he: "הרחוב שינה שם", en: "the street was renamed" },
         sources: ["a local history, p. 12"],
       },
+      {
+        place: "Odessa",
+        when: "1890",
+        confidence: "documented",
+        text: { he: "הנמל היה פתוח.", en: "The port was open." },
+        sources: ["https://example.test/port"],
+      },
     ],
   });
   assert.deepEqual(
     outline.scenes.map((scene) => scene.year).filter((year): year is number => year != null),
-    [1890, 1895, 1920, 1924, 1925, 1960],
+    [1890, 1895, 1920, 1924, 1960],
   );
   assert.equal(outline.title.he, "המסע של משפחת Cohen");
-  const oral = outline.scenes.find((scene) => scene.confidence === "tradition");
-  assert.match(oral?.line.he ?? "", /לפי המסופר במשפחה/);
-  assert.match(oral?.line.en ?? "", /The family says/);
-  const haifa = storyboard.scenes.find((scene) => scene.place === "Haifa");
-  assert.match(haifa?.say.map((line) => line.he).join(" ") ?? "", /ייתכן/);
-  assert.match(haifa?.say.map((line) => line.en).join(" ") ?? "", /Perhaps/);
+  const saidHe = storyboard.scenes.flatMap((scene) => scene.say.map((line) => line.he)).join(" ");
+  const saidEn = storyboard.scenes.flatMap((scene) => scene.say.map((line) => line.en)).join(" ");
+  assert.equal(saidHe.includes("הם הפליגו"), false);
+  assert.equal(saidHe.includes("הרחוב שינה"), false);
+  assert.equal(saidEn.includes("the street was renamed"), false);
+  const facts = storyboard.scenes.flatMap((scene) => scene.facts.map((fact) => fact.he)).join(" ");
+  assert.match(facts, /לפי המסופר במשפחה/);
+  assert.match(saidHe, /הנמל היה פתוח/);
+  assert.match(saidEn, /October Revolution/);
+  assert.ok(
+    storyboard.scenes
+      .filter((scene) => scene.kind === "story")
+      .every((scene) => scene.say.length >= 2),
+  );
+  assert.ok(storyboard.scenes.some((scene) => scene.card?.title.he === "שורשים"));
+  assert.ok(storyboard.scenes.some((scene) => scene.card?.title.he === "היציאה"));
+  assert.ok(storyboard.scenes.some((scene) => scene.card?.title.he === "הארץ"));
+  const leaving = storyboard.scenes.find((scene) => scene.yearsLabel.includes("1925"));
+  assert.match(leaving?.say.map((line) => line.en).join(" ") ?? "", /left Odessa/);
 
   const odessa = storyboard.scenes.find(
     (scene) => scene.place === "Odessa" && scene.personExternalId === "david",
@@ -119,6 +147,17 @@ test("the outline interleaves branches by year and hedges tradition", () => {
   assert.ok(credits?.creditLines?.some((line) => line.includes("Example Photographer")));
   assert.ok(credits?.creditLines?.some((line) => line.includes("העלאה משפחתית")));
   assert.match(storyboard.sourcesText.en, /Natural Earth/);
+  assert.equal(files.meta.lang, "he");
+  assert.equal(files.timeline.fps, 30);
+  assert.ok(files.routes.every((route) => route.dotted === true));
+  assert.ok(files.story.some((scene) => scene.card === "שורשים"));
+  const odessaFile = files.story.find((scene) => scene.id === odessa?.id);
+  assert.ok(odessaFile?.imgs?.some((image) => image.family && image.src?.endsWith(".mp4")));
+  assert.ok(
+    odessaFile?.imgs?.some(
+      (image) => image.license === "CC BY-SA 4.0" && image.page.includes("commons"),
+    ),
+  );
   assert.equal(warnings.length, 0, warnings.join("; "));
 });
 

@@ -1,3 +1,7 @@
+/**
+ * Earlier keepsake reel. The main composition is MapStory (FamilyStory).
+ * This component is not registered in Root.
+ */
 import { AbsoluteFill, Img, Sequence, interpolate, useCurrentFrame } from "remotion";
 
 import { ROUTE_FRAMES, TITLE_FRAMES, type KeepsakeFilmProps, type MapPoint } from "./plan";
