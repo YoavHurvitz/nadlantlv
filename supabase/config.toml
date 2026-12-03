@@ -1,0 +1,13 @@
+# Function settings for project gvnbcrfwhqawwbmybjaq.
+# verify_jwt is off because callers send FJ_DISPATCH_SECRET, not a user JWT.
+# The functions reject requests that do not carry that secret.
+
+project_id = "gvnbcrfwhqawwbmybjaq"
+
+[functions.process-job]
+verify_jwt = false
+import_map = "./functions/import_map.json"
+
+[functions.fal-webhook]
+verify_jwt = false
+import_map = "./functions/import_map.json"

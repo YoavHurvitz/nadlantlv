@@ -1,5 +1,5 @@
 import type { FamilyMedia, PipelineStep } from "@fj/pipeline";
-import type { DossierClaim, FamilyTree, ImageCredit } from "@fj/research";
+import type { DossierClaim, FamilyTree, ImageCredit, TargetPass } from "@fj/research";
 
 export type { PipelineStep };
 
@@ -37,6 +37,15 @@ export type JobPayload = {
   periodImages?: ImageCredit[];
   consentNameSearch?: boolean;
   lang?: "he" | "en";
+  /** Next place to research. Omitted means the first place. */
+  researchIndex?: number;
+  /** `assemble` builds the storyboard from passes already stored on this job. */
+  researchPhase?: "target" | "assemble";
+  /** One entry per finished place. A retry replaces the entry; it does not append. */
+  passes?: TargetPass[];
+  /** Set while a fal queue request is in flight. A retry must not submit a second one. */
+  falRequestId?: string;
+  falModel?: string;
 };
 
 export type PhotoRecord = {

@@ -321,12 +321,24 @@ export class FileJobStore implements JobStore {
     });
   }
 
-  async enqueue(input: EnqueueInput): Promise<void> {
-    await withLock(async () => {
+  async createFamily(title = "Family Journey"): Promise<string> {
+    return withLock(async () => {
+      const db = await readDb();
+      const id = crypto.randomUUID();
+      db.families.push({ id, title, createdAt: new Date().toISOString() });
+      await writeDb(db);
+      return id;
+    });
+  }
+
+  async enqueue(input: EnqueueInput): Promise<string> {
+    return withLock(async () => {
       const db = await readDb();
       const now = new Date().toISOString();
+      assertNoActiveDuplicate(db, input);
+      const id = crypto.randomUUID();
       db.jobs.push({
-        id: crypto.randomUUID(),
+        id,
         photoId: input.photoId,
         familyId: input.familyId,
         step: input.step,
@@ -347,6 +359,21 @@ export class FileJobStore implements JobStore {
         }
       }
       await writeDb(db);
+      return id;
     });
   }
+}
+
+function assertNoActiveDuplicate(db: FileDb, input: EnqueueInput): void {
+  const active = db.jobs.some((job) => {
+    if (job.status !== "queued" && job.status !== "running") return false;
+    if (input.photoId && job.photoId === input.photoId && job.step === input.step) return true;
+    return (
+      input.step === "build_story" &&
+      job.step === "build_story" &&
+      job.familyId === input.familyId &&
+      input.familyId !== null
+    );
+  });
+  if (active) throw new Error("a job for this step is already active");
 }

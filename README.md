@@ -35,7 +35,9 @@ pnpm dev
 
 `pnpm dev` runs both. Upload photos on `/he/upload`. The worker picks up restore, then colorize if the buyer asked for color. Animation is a separate job the album screen enqueues after the still looks right. With `MEDIA_PROVIDER=stub` (the default, and what CI uses) the upload page advances those jobs itself, so no model is called. `MEDIA_PROVIDER=fal` only queues the job for the worker.
 
-Apply `packages/db/migrations/0001_init.sql` in the Supabase SQL editor, then fill `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The service role stays on the server. Do not prefix it with `NEXT_PUBLIC_`.
+Apply `packages/db/migrations/0001_init.sql` through `0006_edge_job_chain.sql` in the Supabase SQL editor, then fill `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The service role stays on the server. Do not prefix it with `NEXT_PUBLIC_`.
+
+Production does not run `apps/worker`. `process-job` and `fal-webhook` claim the queue. See `docs/edge-functions-plan.md` for limits, the secret list, and the Vault rows to create after merge. Do not deploy those functions from CI. Locally, leave Supabase empty and the upload page still advances the stub provider. `pnpm dev:worker` remains the fallback if you want the one-shot worker against the file queue or against Supabase.
 
 Remotion studio (optional):
 

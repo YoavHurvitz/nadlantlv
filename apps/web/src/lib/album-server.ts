@@ -20,10 +20,11 @@ function isPhotoStep(step: string): step is PhotoStep {
 export async function advanceStubFamily(
   familyId: string,
 ): Promise<{ provider: string; advanced: boolean }> {
+  const store = createJobStore();
+  if (store.kind === "supabase") return { provider: "edge", advanced: false };
+
   const provider = createMediaProvider();
   if (provider.name !== "stub") return { provider: provider.name, advanced: false };
-
-  const store = createJobStore();
   const job = await store.claimNextPhotoJob(familyId);
   if (!job || !isPhotoStep(job.step) || !job.payload.imageUrl) {
     return { provider: provider.name, advanced: false };
