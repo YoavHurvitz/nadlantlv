@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
@@ -29,10 +30,7 @@ export function RestoreScreen({
   if (!loaded) {
     return (
       <div className="album">
-        <div className="album-wait" role="status" aria-live="polite">
-          <KitMark svg={marks.processing} className="kit-svg" />
-          <h1 className="album-title">{t("waitRestore")}</h1>
-        </div>
+        <RestoreWait marks={marks} />
       </div>
     );
   }
@@ -60,12 +58,7 @@ export function RestoreScreen({
   return (
     <div className="album">
       <p className="album-note">{t("count", { index, total: photos.length })}</p>
-      {waiting ? (
-        <div className="album-wait" role="status" aria-live="polite">
-          <KitMark svg={marks.processing} className="kit-svg" />
-          <h1 className="album-title">{t("waitRestore")}</h1>
-        </div>
-      ) : null}
+      {waiting ? <RestoreWait marks={marks} /> : null}
 
       {!waiting && current.status === "failed" ? (
         <div className="album-stage">
@@ -120,6 +113,25 @@ export function RestoreScreen({
           </div>
         </>
       ) : null}
+    </div>
+  );
+}
+
+/** 4.2 waiting: the locked line, then ONE quieter line after 20s. An ink loop, never a spinner. */
+const LONG_WAIT_MS = 20000;
+
+function RestoreWait({ marks }: { marks: AlbumMarks }) {
+  const t = useTranslations("Album");
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLong(true), LONG_WAIT_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <div className="album-wait" role="status" aria-live="polite">
+      <KitMark svg={marks.processing} className="kit-svg" />
+      <h1 className="album-title">{t("waitRestore")}</h1>
+      {long ? <p className="album-note">{t("waitRestoreLong")}</p> : null}
     </div>
   );
 }

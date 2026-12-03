@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">רכבת</title><desc>Engraved locomotive and carriage on tracks. Mid-century, quiet.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <!-- tracks -->
+  <line class="ink" x1="8" y1="128" x2="232" y2="128" stroke-width="1.5"/>
+  <line class="ink" x1="8" y1="136" x2="232" y2="136" stroke-width="1.1"/>
+  <path class="ink" d="M24 128 V136 M48 128 V136 M72 128 V136 M96 128 V136 M120 128 V136 M144 128 V136 M168 128 V136 M192 128 V136 M216 128 V136" stroke-width="0.7"/>
+  <!-- engine -->
+  <path class="ink" d="M20 128 V88 H78 V70 H118 V128 Z" stroke-width="1.5"/>
+  <circle class="ink" cx="44" cy="128" r="12" stroke-width="1.1"/>
+  <circle class="ink" cx="78" cy="128" r="12" stroke-width="1.1"/>
+  <circle class="ink" cx="44" cy="128" r="5" stroke-width="0.7"/>
+  <circle class="ink" cx="78" cy="128" r="5" stroke-width="0.7"/>
+  <rect class="ink" x="86" y="80" width="22" height="16" stroke-width="0.7"/>
+  <!-- chimney -->
+  <rect class="ink" x="36" y="56" width="16" height="32" stroke-width="1.1"/>
+  <line class="gold" x1="36" y1="64" x2="52" y2="64" stroke-width="1.1"/>
+  <!-- carriage -->
+  <rect class="ink" x="126" y="76" width="96" height="52" stroke-width="1.5"/>
+  <circle class="ink" cx="148" cy="128" r="10" stroke-width="1.1"/>
+  <circle class="ink" cx="200" cy="128" r="10" stroke-width="1.1"/>
+  <rect class="ink" x="138" y="88" width="20" height="18" stroke-width="0.7"/>
+  <rect class="ink" x="166" y="88" width="20" height="18" stroke-width="0.7"/>
+  <rect class="ink" x="194" y="88" width="16" height="18" stroke-width="0.7"/>
+  <line class="ink" x1="118" y1="110" x2="126" y2="110" stroke-width="1.1"/>
+
+</svg>

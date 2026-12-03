@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מי זה בשביל: מתנה</title><desc>Persona ornament: a gift tag on a string, carrying a small dotted route. An object, not a person.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <path class="sepia" d="M64 40 C 40 20, 20 36, 34 50 C 44 58, 62 44, 70 38 C 100 18, 122 10, 130 22" stroke-width="1.1"/>
+  <path class="ink fill-paper" d="M60 38 L100 38 L124 62 V140 H36 V62 Z" stroke-width="1.5"/>
+  <path class="gold" d="M64 46 L98 46 L116 64 V132 H44 V64 Z" stroke-width="0.7"/>
+  <circle class="ink" cx="80" cy="52" r="4" stroke-width="1.5"/>
+  <path class="sepia" d="M80 48 C 76 40, 70 38, 66 42" stroke-width="1.1"/>
+  <line class="gold" x1="54" y1="80" x2="106" y2="80" stroke-width="0.7"/>
+  <path class="wine" d="M56 118 C 70 118, 72 98, 84 98 S 96 112, 104 102" stroke-width="2.0" stroke-dasharray="1.2 8"/>
+  <circle class="fill-wine" cx="56" cy="118" r="4.5"/><circle class="wine" cx="104" cy="102" r="6" stroke-width="1.5"/><circle class="fill-wine" cx="104" cy="102" r="2"/>
+
+</svg>

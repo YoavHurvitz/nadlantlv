@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { PinWaypoint } from "@fj/design-system";
 import { copyFor, questionByKey, type QuestionLang } from "@fj/research";
 
 import { Link } from "@/i18n/navigation";
@@ -110,7 +111,13 @@ function PlaceCard({
   return (
     <article className="album-card">
       <FramedPhoto src={displayUrl(photo)} alt={t("photoAlt")} frame={marks.frame} />
-      {photo.placeName ? <p className="album-place">{photo.placeName}</p> : null}
+      {photo.placeName ? (
+        <p className="album-place">
+          {/* 4.3: the photo becomes a stop on the route; the waypoint pin settles once. */}
+          <PinWaypoint className="album-place-pin" size={28} />
+          {photo.placeName}
+        </p>
+      ) : null}
       <label className="album-field">
         <span>{t("place")}</span>
         <input

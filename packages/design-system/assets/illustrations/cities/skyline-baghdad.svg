@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: בגדד</title><desc>Baghdad as a river, a bridge, and a pointed-arch arcade. Architecture only.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <line class="water" x1="8" y1="108" x2="232" y2="108" stroke-width="1.1"/>
+  <line class="water" x1="20" y1="116" x2="220" y2="116" stroke-width="0.7"/>
+  <line class="water" x1="36" y1="124" x2="200" y2="124" stroke-width="0.7"/>
+  <!-- bridge -->
+  <path class="ink" d="M20 96 H 220" stroke-width="1.5"/>
+  <path class="ink" d="M48 96 C 48 118, 80 118, 80 96" stroke-width="1.1"/>
+  <path class="ink" d="M110 96 C 110 122, 148 122, 148 96" stroke-width="1.1"/>
+  <path class="ink" d="M176 96 C 176 118, 206 118, 206 96" stroke-width="1.1"/>
+  <!-- arcade / library mass, pointed arches -->
+  <rect class="ink" x="70" y="48" width="100" height="48" stroke-width="1.1"/>
+  <path class="ink" d="M82 96 V70 C 82 58, 96 58, 96 70 V96" stroke-width="1.1"/>
+  <path class="ink" d="M110 96 V66 C 110 52, 130 52, 130 66 V96" stroke-width="1.1"/>
+  <path class="ink" d="M144 96 V70 C 144 58, 158 58, 158 70 V96" stroke-width="1.1"/>
+  <!-- quiet parapet -->
+  <line class="ink" x1="70" y1="48" x2="170" y2="48" stroke-width="1.1"/>
+  <path class="ink" d="M110 48 V32 H130 V48" stroke-width="1.1"/>
+
+</svg>

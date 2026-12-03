@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מעטפה ובול</title><desc>Letter, engraved stamp, and a small wine wax seal.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="ink" x="16" y="44" width="128" height="84" stroke-width="1.5"/>
+  <path class="ink" d="M16 44 L80 92 L144 44" stroke-width="1.1"/>
+  <path class="ink" d="M16 128 L56 96 M144 128 L104 96" stroke-width="0.7"/>
+  <!-- stamp -->
+  <rect class="ink" x="104" y="52" width="32" height="28" stroke-width="1.1"/>
+  <path class="ink" d="M108 56 H132 V76 H108 Z" stroke-width="0.7"/>
+  <!-- perforated edge, suggested -->
+  <path class="ink" d="M104 56 h-0.01 M104 64 h-0.01" stroke-width="0.7"/>
+  <circle class="ink" cx="104" cy="52" r="1.2" stroke-width="0.7"/>
+  <circle class="ink" cx="136" cy="52" r="1.2" stroke-width="0.7"/>
+  <circle class="ink" cx="104" cy="80" r="1.2" stroke-width="0.7"/>
+  <circle class="ink" cx="136" cy="80" r="1.2" stroke-width="0.7"/>
+  <!-- wax seal, wine, like the keepsake card -->
+  <circle class="wine" cx="80" cy="100" r="10" stroke-width="1.5"/>
+  <circle class="fill-wine" cx="80" cy="100" r="3"/>
+
+</svg>

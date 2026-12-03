@@ -251,12 +251,34 @@ html {
     min-height: 0;
   }
 
-  .hero-map img {
+  /* The base map and its route overlay share one box with the map's exact aspect ratio,
+     so the drawn routes sit on the engraved cities at every width. */
+  .hero-art {
+    position: relative;
+    width: min(100%, calc(760px * 838 / 908));
+    aspect-ratio: 838 / 908;
+  }
+
+  .hero-art > img {
+    display: block;
     width: 100%;
-    height: auto;
-    max-height: 760px;
-    object-fit: contain;
-    object-position: left center;
+    height: 100%;
+  }
+
+  .hero-route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hero-compass {
+    position: absolute;
+    inset-inline-end: 6%;
+    bottom: 5%;
+    width: clamp(56px, 9%, 84px);
+    opacity: 0.85;
   }
 
   .kicker {
@@ -699,13 +721,12 @@ html {
       max-width: none;
     }
 
-    .hero-map,
-    .hero-map img {
+    .hero-map {
       min-height: 0;
       max-height: none;
     }
 
-    .hero-map img {
+    .hero-art {
       width: 100%;
     }
 
@@ -785,6 +806,62 @@ html {
       padding: 0 14px;
       font-size: 0.95rem;
     }
+  }
+}
+
+/* Kit illustrations on the landing (ILLUSTRATION_AND_MOTION.md §6). */
+@scope (.landing) {
+  /* Step marks: engraved, quiet, never larger than the headline. */
+  .step-mark {
+    display: block;
+    height: 84px;
+    margin-bottom: var(--mk-space-4);
+  }
+
+  /* «הנפשה מלאכותית» sits on the film frame: every animated face carries it. */
+  .has-ai-pill {
+    position: relative;
+  }
+
+  /* Example: one family route between two city marks. */
+  .journey-strip {
+    position: relative;
+    margin: var(--mk-space-5) 0 var(--mk-space-4);
+    max-width: 420px;
+    aspect-ratio: 520 / 150;
+    direction: ltr;
+  }
+
+  .journey-strip svg:not(.mkds-illu) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .journey-strip__city {
+    position: absolute;
+    top: 6.7%;
+  }
+
+  .journey-strip__city.is-origin {
+    left: 57.7%;
+  }
+
+  .journey-strip__city.is-dest {
+    left: 0;
+  }
+
+  /* Keepsake: the lid rotates back once, 1400ms ease-paper, rotation only (KeepsakeReveal). */
+  .keepsake-reveal {
+    width: fit-content;
+    margin-top: var(--mk-space-5);
+    margin-inline: 0 auto;
+  }
+
+  .wait-mark {
+    display: block;
+    margin: 0 auto var(--mk-space-4);
   }
 }
 

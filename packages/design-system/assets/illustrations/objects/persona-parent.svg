@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מי זה בשביל: הורה</title><desc>Persona ornament: round reading spectacles on a folded letter. An object, not a person.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <rect class="ink fill-parchment" x="30" y="80" width="100" height="56" stroke-width="1.5"/>
+  <path class="ink" d="M30 80 L80 112 L130 80" stroke-width="1.1"/>
+  <rect class="gold" x="36" y="86" width="88" height="44" stroke-width="0.7"/>
+  <circle class="fill-paper" cx="56" cy="62" r="22"/><circle class="fill-paper" cx="104" cy="62" r="22"/>
+  <circle class="ink" cx="56" cy="62" r="22" stroke-width="1.5"/><circle class="ink" cx="104" cy="62" r="22" stroke-width="1.5"/>
+  <circle class="gold" cx="56" cy="62" r="18" stroke-width="0.7"/><circle class="gold" cx="104" cy="62" r="18" stroke-width="0.7"/>
+  <path class="ink" d="M78 58 C 78 52, 82 52, 82 58" stroke-width="1.5"/>
+  <path class="ink" d="M34 56 L16 50 L14 36 M126 56 L144 50 L146 36" stroke-width="1.1"/>
+  <path class="ink" d="M44 54 C 50 50, 56 50, 60 52" stroke-width="0.7"/><path class="ink" d="M92 54 C 98 50, 104 50, 108 52" stroke-width="0.7"/>
+
+</svg>

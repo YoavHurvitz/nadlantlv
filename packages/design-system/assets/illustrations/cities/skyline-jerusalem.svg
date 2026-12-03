@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">קו רקיע: ירושלים</title><desc>Jerusalem as a battlemented stone wall, terraced stone houses with arched windows, and the cable-stayed Chords Bridge. No religious landmarks.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  
+  <line class="ink" x1="8" y1="104" x2="232" y2="104" stroke-width="1.5"/>
+  <!-- city wall, battlemented, Jerusalem stone -->
+  <rect class="ink" x="8" y="70" width="64" height="34" stroke-width="1.1"/>
+  <path class="ink" d="M10 70 V64 H16 V70 M20 70 V64 H26 V70 M30 70 V64 H36 V70 M40 70 V64 H46 V70 M50 70 V64 H56 V70 M60 70 V64 H66 V70" stroke-width="1.1"/>
+  <line class="ink" x1="10" y1="80" x2="70" y2="80" stroke-width="0.5"/><line class="ink" x1="10" y1="88" x2="70" y2="88" stroke-width="0.5"/><line class="ink" x1="10" y1="96" x2="70" y2="96" stroke-width="0.5"/>
+  <path class="ink" d="M33 104 V88 A7 7 0 0 1 47 88 V104" stroke-width="1.1"/>
+  <!-- stone terraces with arched windows -->
+  <rect class="ink" x="78" y="62" width="28" height="42" stroke-width="1.1"/><rect class="ink" x="106" y="78" width="14" height="26" stroke-width="1.1"/>
+  <path class="ink" d="M83 79 V70 A3 3 0 0 1 89 70 V79" stroke-width="0.7"/><path class="ink" d="M83 95 V86 A3 3 0 0 1 89 86 V95" stroke-width="0.7"/><path class="ink" d="M95 79 V70 A3 3 0 0 1 101 70 V79" stroke-width="0.7"/><path class="ink" d="M95 95 V86 A3 3 0 0 1 101 86 V95" stroke-width="0.7"/>
+  <line class="ink" x1="78" y1="62" x2="106" y2="62" stroke-width="1.1"/>
+  <!-- cable-stayed light-rail bridge: one leaning mast, a fan of cables, an S-curved deck -->
+  <line class="ink" x1="146" y1="88.7" x2="146" y2="104" stroke-width="1.1"/><line class="ink" x1="190" y1="87.4" x2="190" y2="104" stroke-width="1.1"/><line class="ink" x1="228" y1="91.4" x2="228" y2="104" stroke-width="1.1"/>
+  <path class="ink" d="M120 92.0 L124 91.4 L128 90.9 L132 90.3 L136 89.8 L140 89.3 L144 88.9 L148 88.5 L152 88.1 L156 87.8 L160 87.5 L164 87.3 L168 87.1 L172 87.0 L176 87.0 L180 87.0 L184 87.1 L188 87.3 L192 87.5 L196 87.8 L200 88.1 L204 88.5 L208 88.9 L212 89.3 L216 89.8 L220 90.3 L224 90.9 L228 91.4 L232 92.0" stroke-width="1.5"/>
+  <path class="ink" d="M143 91 L136 12 L140 12 L149 91" stroke-width="1.1"/>
+  <line class="ink" x1="138" y1="14" x2="150" y2="88.3" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="156" y2="87.8" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="162" y2="87.4" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="168" y2="87.1" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="174" y2="87.0" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="180" y2="87.0" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="186" y2="87.2" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="192" y2="87.5" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="198" y2="87.9" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="204" y2="88.5" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="210" y2="89.1" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="216" y2="89.8" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="222" y2="90.6" stroke-width="0.7"/><line class="ink" x1="138" y1="14" x2="228" y2="91.4" stroke-width="0.7"/>
+
+  <circle class="wine" cx="222" cy="112" r="5" stroke-width="1.1"/><circle class="fill-wine" cx="222" cy="112" r="1.6"/>
+
+</svg>

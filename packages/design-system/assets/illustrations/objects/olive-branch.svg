@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" width="180" height="170" fill="none" role="img" aria-labelledby="title">
+  <title id="title">ענף זית</title><desc>A single olive sprig. Architectural and botanical, not a national emblem lockup.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <path class="ink" d="M40 140 C 48 110, 58 80, 80 48 C 96 28, 118 20, 140 22" stroke-width="1.5"/>
+  <g transform="translate(58 118) rotate(-55) scale(0.9)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <g transform="translate(54 98) rotate(50) scale(0.85)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <g transform="translate(70 86) rotate(-60) scale(0.95)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <g transform="translate(72 64) rotate(48) scale(0.9)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <g transform="translate(92 50) rotate(-58) scale(0.95)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <g transform="translate(96 34) rotate(42) scale(0.85)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <g transform="translate(118 28) rotate(-40) scale(0.8)"><path class="ink" d="M0 0 C 6 -8, 16 -10, 26 0 C 16 10, 6 8, 0 0 Z" stroke-width="1.1"/><line class="ink" x1="2" y1="0" x2="20" y2="0" stroke-width="0.7"/></g>
+  <!-- small olives as open circles, not fruit piles -->
+  <circle class="ink" cx="66" cy="108" r="3.2" stroke-width="1.1"/>
+  <circle class="ink" cx="84" cy="70" r="3.2" stroke-width="1.1"/>
+  <circle class="ink" cx="110" cy="40" r="3.2" stroke-width="1.1"/>
+
+</svg>

@@ -2,22 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { AiPill, useReducedMotion } from "@fj/design-system";
 
 import { FramedPhoto } from "./framed-photo";
 import { KitMark } from "./kit-mark";
 import { displayUrl, isVideo, type AlbumMarks, type AlbumPhoto } from "./types";
-
-function useReducedMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReduce(media.matches);
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-  return reduce;
-}
 
 function openForMotion(photo: AlbumPhoto): boolean {
   if (photo.restoreChoice === "original") return false;
@@ -145,7 +134,11 @@ export function AnimateScreen({
             onPointerCancel={() => setHeld(false)}
           >
             {showClip && clip && isVideo(clip) ? (
-              <video className="album-clip" src={clip} controls playsInline muted />
+              // Every animated face carries «הנפשה מלאכותית» (brand rule), on the clip itself.
+              <div className="album-clip-frame">
+                <video className="album-clip" src={clip} controls playsInline muted />
+                <AiPill label={t("aiPill")} />
+              </div>
             ) : (
               <FramedPhoto
                 src={held ? current.originalUrl : still}

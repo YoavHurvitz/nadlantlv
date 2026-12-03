@@ -1,0 +1,13 @@
+// GENERATED from assets/illustrations/objects/invite-letter.svg by scripts/gen-illustrations.mjs. Do not edit.
+import { Illustration, type IllustrationProps } from "../Illustration";
+
+/** הזמנה — A letter rising from an envelope with a small dotted route and a wine wax seal. Generic invitation; no messaging-app mark. */
+export function InviteLetter(props: IllustrationProps) {
+  return (
+    <Illustration viewBox="0 0 160 160" ratio={1.00000} defaultTitle="הזמנה" {...props}>
+      <path d="M16 70 L80 24 L144 70 Z" strokeWidth="1.5" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="var(--mki-parchment)" /><rect x="32" y="40" width="96" height="80" strokeWidth="1.5" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="var(--mki-paper)" /><rect x="38" y="46" width="84" height="68" strokeWidth="0.7" stroke="var(--mki-gold)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><line x1="48" y1="62" x2="112" y2="62" strokeWidth="0.7" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><line x1="48" y1="70" x2="104" y2="70" strokeWidth="0.7" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><line x1="48" y1="78" x2="110" y2="78" strokeWidth="0.7" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><path d="M48 100 C 60 100, 62 88, 72 88 S 84 98, 92 92" strokeWidth="1.1" strokeDasharray="1.2 6" stroke="var(--mki-wine)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><circle cx="48" cy="100" r="2.6" fill="var(--mki-wine)" /><circle cx="92" cy="92" r="3.4" strokeWidth="0.7" stroke="var(--mki-wine)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><path d="M16 70 H144 V132 H16 Z" strokeWidth="1.5" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="var(--mki-parchment)" /><path d="M16 132 L66 96 M144 132 L94 96" strokeWidth="0.7" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><path d="M16 70 L80 108 L144 70" strokeWidth="1.1" stroke="var(--mki-ink)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><circle cx="80" cy="108" r="11" fill="var(--mki-paper)" /><circle cx="80" cy="108" r="11" strokeWidth="1.5" stroke="var(--mki-wine)" strokeLinecap="round" strokeLinejoin="round" fill="none" /><circle cx="80" cy="108" r="3.4" fill="var(--mki-wine)" /><circle cx="80" cy="108" r="7" strokeWidth="0.7" stroke="var(--mki-wine)" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </Illustration>
+  );
+}
+InviteLetter.slug = "invite-letter" as const;
+InviteLetter.group = "objects" as const;

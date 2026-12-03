@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none" role="img" aria-labelledby="title">
+  <title id="title">מטוס</title><desc>Restrained engraved airliner in profile. Still propeller, no motion blur.</desc>
+  <style>
+  .ink{stroke:#1E3345;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .wine{stroke:#9A3B2B;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .gold{stroke:#A9843F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .water{stroke:#5C7F8F;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .sepia{stroke:#6B4A34;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fill-ink{fill:#1E3345}
+  .fill-wine{fill:#9A3B2B}
+  .fill-gold{fill:#A9843F}
+  .fill-paper{fill:#F3EBD9}
+  .fill-sea{fill:#D9E3DD}
+  .fill-parchment{fill:#E3D3B3}
+</style>
+  
+  <!-- fuselage -->
+  <path class="ink" d="M18 84 C 28 74, 50 70, 90 70 L 150 70 C 178 70, 200 76, 222 84 L 200 90 C 180 94, 150 96, 110 96 L 70 96 C 44 96, 28 92, 18 84 Z" stroke-width="1.5"/>
+  <!-- wing -->
+  <path class="ink" d="M96 82 L 70 118 H 102 L 124 82 Z" stroke-width="1.1"/>
+  <path class="ink" d="M96 76 L 80 42 H 108 L 126 76 Z" stroke-width="1.1"/>
+  <!-- tail -->
+  <path class="ink" d="M28 80 L 16 48 H 36 L 48 78 Z" stroke-width="1.1"/>
+  <!-- windows, small and even — no faces -->
+  <line class="ink" x1="100" y1="80" x2="168" y2="80" stroke-width="0.7"/>
+  <circle class="ink" cx="110" cy="80" r="2.2" stroke-width="0.7"/>
+  <circle class="ink" cx="124" cy="80" r="2.2" stroke-width="0.7"/>
+  <circle class="ink" cx="138" cy="80" r="2.2" stroke-width="0.7"/>
+  <circle class="ink" cx="152" cy="80" r="2.2" stroke-width="0.7"/>
+  <!-- propeller hint, still, as a mark not a blur -->
+  <circle class="ink" cx="222" cy="84" r="7" stroke-width="1.1"/>
+  <line class="ink" x1="214" y1="84" x2="230" y2="84" stroke-width="0.7"/>
+
+</svg>
