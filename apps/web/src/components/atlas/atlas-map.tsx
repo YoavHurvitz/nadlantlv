@@ -39,7 +39,7 @@ function fitPadding(width: number, height: number) {
   const y = Math.max(20, Math.min(96, Math.floor(height * 0.14), Math.floor(height / 2) - 12));
   return {
     top: y,
-    bottom: Math.max(16, Math.min(y, Math.floor(height / 2) - 12)),
+    bottom: Math.max(48, Math.min(y, Math.floor(height / 2) - 12)),
     left: x,
     right: x,
   };
@@ -141,13 +141,14 @@ export function AtlasMap({
         zoom: 2,
         minZoom: 0,
         maxZoom: 8,
-        attributionControl: { compact: true },
+        attributionControl: false,
         dragRotate: false,
         pitchWithRotate: false,
         fadeDuration: reduced ? 0 : 180,
       });
       map = created;
       mapRef.current = created;
+      created.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       created.touchZoomRotate.disableRotation();
       created.on("load", () => {
         if (cancelled) return;

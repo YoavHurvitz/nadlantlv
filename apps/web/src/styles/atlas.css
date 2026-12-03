@@ -39,6 +39,18 @@
   inset: 8px;
 }
 
+.atlas-maplibre .maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--mk-paper) 88%, transparent);
+  font-size: 10px;
+  line-height: 1.3;
+  max-width: min(220px, 58%);
+}
+
+.atlas-maplibre .maplibregl-ctrl-bottom-left,
+.atlas-maplibre .maplibregl-ctrl-bottom-right {
+  z-index: 5;
+}
+
 .atlas-svg {
   z-index: 2;
   pointer-events: none;

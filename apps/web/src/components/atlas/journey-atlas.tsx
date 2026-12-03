@@ -149,7 +149,7 @@ export function JourneyAtlas({ demo, locale }: Props) {
   const name = demo.person[locale];
 
   return (
-    <div className="atlas" lang={locale}>
+    <div className="atlas" lang={locale} dir={locale === "he" ? "rtl" : "ltr"}>
       <div className="atlas-stage">
         <AtlasMap
           main={main}
