@@ -11,13 +11,15 @@ import {
   assertPlaceYearQuery,
   collectPersonNames,
   createNarrationProvider,
-  researchQueries,
   validateFamilyTree,
   type DossierClaim,
   type FamilyTree,
+  type FetchLike,
   type ImageCredit,
+  type ResearchDossier,
 } from "@fj/research";
 import type { FamilyMedia } from "@fj/pipeline/media";
+import { claimsForStory, gatherDossier } from "./research-dossier.ts";
 
 export const JOB_BUILD_STORY = "build_story";
 
@@ -30,6 +32,8 @@ export type BuildStoryInput = {
   consentNameSearch?: boolean;
   lang?: "he" | "en";
   env?: NodeJS.ProcessEnv;
+  /** Injected in tests. Production uses the platform fetch. */
+  fetch?: FetchLike;
 };
 
 export type BuildStoryResult = {
@@ -41,6 +45,7 @@ export type BuildStoryResult = {
   timeline: FilmTimeline;
   rows: FamilyRows;
   researchQueries: string[];
+  dossier: ResearchDossier;
   warnings: string[];
   narrationProvider: "stub" | "fal" | "elevenlabs";
 };
@@ -52,14 +57,21 @@ export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResu
     throw new Error(`familytree.json is not usable: ${validation.errors.join("; ")}`);
   }
   const names = collectPersonNames(input.tree);
-  const queries = researchQueries(input.tree);
-  for (const query of queries) assertPlaceYearQuery(query, names, input.consentNameSearch === true);
+  const dossier = await gatherDossier({
+    tree: input.tree,
+    consentNameSearch: input.consentNameSearch,
+    fetch: input.fetch,
+    env: input.env ?? process.env,
+  });
+  for (const query of dossier.queries) {
+    assertPlaceYearQuery(query, names, input.consentNameSearch === true);
+  }
 
   const { outline, storyboard, warnings } = buildStoryPackage({
     tree: input.tree,
-    claims: input.claims,
+    claims: [...(input.claims ?? []), ...claimsForStory(dossier.claims)],
     media: input.media,
-    periodImages: input.periodImages,
+    periodImages: [...(input.periodImages ?? []), ...dossier.images],
   });
   const provider = createNarrationProvider(input.env ?? process.env);
   const timeline = await narrateStoryboard(storyboard, provider, lang);
@@ -71,8 +83,9 @@ export async function buildStory(input: BuildStoryInput): Promise<BuildStoryResu
     storyboard,
     timeline,
     rows: mapFamilyTree(input.familyId, input.tree),
-    researchQueries: queries,
-    warnings: [...validation.warnings, ...warnings],
+    researchQueries: dossier.queries,
+    dossier,
+    warnings: [...validation.warnings, ...dossier.warnings, ...warnings],
     narrationProvider: provider.id,
   };
 }

@@ -78,6 +78,30 @@ export function commonsSearchUrl(query: string, limit: number): string {
   return `https://commons.wikimedia.org/w/api.php?${params}`;
 }
 
+/** Public domain, CC0, CC BY, and CC BY-SA only. NC and ND stay out of the film. */
+export function isFreeCommonsLicense(license: string): boolean {
+  const value = license.trim().toLowerCase();
+  if (!value) return false;
+  if (
+    value.includes("noncommercial") ||
+    value.includes("non-commercial") ||
+    value.includes("-nc") ||
+    value.includes("no derivatives") ||
+    value.includes("-nd")
+  ) {
+    return false;
+  }
+  return (
+    value.includes("public domain") ||
+    value.includes("no known copyright") ||
+    value.includes("no restrictions") ||
+    value.includes("cc0") ||
+    value.includes("cc-zero") ||
+    value.includes("pdm") ||
+    value.includes("cc by")
+  );
+}
+
 export async function searchCommons(
   query: string,
   options: HttpOptions & { limit?: number; place?: string } = {},
