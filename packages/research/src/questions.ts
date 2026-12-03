@@ -195,7 +195,7 @@ export const RESEARCH_QUESTIONS = [
     input_type: ["gedcom_upload", "document_photo", "year_picker", "place_autocomplete"],
     surfaces: ["map_stop_link", "report", "film_caption_if_graded", "book_dates"],
     topic: "register_implications",
-    note: "Source text is about Turkish civil registers (including 1 July year-only dates). Same idea, adapted to aliyah files, community registers, marriage records and GEDCOM. Registration place is not always a residence. gedcom_upload and document_photo belong to screen 2.25, which this change does not build. On 3.3 the family can type the place, the year, and a sentence.",
+    note: "Source text is about Turkish civil registers (including 1 July year-only dates). Same idea, adapted to aliyah files, community registers, marriage records and GEDCOM. Registration place is not always a residence. Screen 2.25 reads GEDCOM and familytree.json. On 3.3 the family can type the place, the year, and a sentence. e-Devlet is not read.",
     source_en:
       "What the register implies. Register place, register volume/household numbers, marriage partners' origins, dates rounded to 1 July. See §7.",
     he: {

@@ -4,10 +4,13 @@
  * Hebrew or English text is fine. preferredLang defaults to Hebrew.
  */
 import {
+  answersFromTree,
   foldAnswersIntoTree,
   parseFamilyAnswers,
+  yearOf,
   type FamilyAnswer,
   type FamilyTree,
+  type QuestionLang,
 } from "@fj/research";
 import { mapFamilyTree, type FamilyRows } from "./map.ts";
 
@@ -164,8 +167,28 @@ function linkedAnswers(form: JourneyForm): FamilyAnswer[] | undefined {
   });
 }
 
-export function journeyFormToRows(familyId: string, form: JourneyForm): FamilyRows {
-  const rows = mapFamilyTree(familyId, journeyFormToFamilyTree(form));
+/**
+ * The confirmed tree is the story. The form adds the buyer's places and answers
+ * and points them at the subject. Without a tree, the form is the whole story.
+ */
+export type StoryOptions = { answerSalt?: string; now?: string };
+
+export function storyFromJourney(
+  form: JourneyForm,
+  uploaded?: FamilyTree | null,
+  options?: StoryOptions,
+): FamilyTree {
+  if (!uploaded?.people?.length) return journeyFormToFamilyTree(form);
+  return mergeUploadedTree(form, uploaded, options);
+}
+
+export function journeyFormToRows(
+  familyId: string,
+  form: JourneyForm,
+  uploaded?: FamilyTree | null,
+  options?: StoryOptions,
+): FamilyRows {
+  const rows = mapFamilyTree(familyId, storyFromJourney(form, uploaded, options));
   for (const place of form.places) {
     if (place.yearEnd == null) continue;
     const stop = rows.journeyStops.find(
@@ -174,4 +197,58 @@ export function journeyFormToRows(familyId: string, form: JourneyForm): FamilyRo
     if (stop) stop.note = [stop.note, `until ${place.yearEnd}`].filter(Boolean).join("; ");
   }
   return rows;
+}
+
+function mergeUploadedTree(
+  form: JourneyForm,
+  uploaded: FamilyTree,
+  options?: StoryOptions,
+): FamilyTree {
+  const tree: FamilyTree = structuredClone(uploaded);
+  const lang: QuestionLang = form.preferredLang;
+  const subject = tree.people.find((person) => person.id === tree.subject);
+  const origin = form.places.find((place) => place.kind === "origin") ?? form.places[0];
+  if (subject && origin) {
+    const previous = subject.birth?.place?.trim() ?? "";
+    const treeYear = yearOf(subject.birth?.date);
+    const formYear = form.person.birthYear;
+    const date =
+      formYear && formYear !== treeYear
+        ? String(formYear)
+        : (subject.birth?.date ??
+          (formYear ? String(formYear) : origin.year ? String(origin.year) : null));
+    subject.birth = { date, place: origin.place };
+    subject.residences = subject.residences ?? [];
+    if (previous && previous.toLocaleLowerCase() !== origin.place.trim().toLocaleLowerCase()) {
+      subject.residences.push({ type: "birthplace", place: previous, date });
+    }
+    for (const place of form.places) {
+      if (place === origin) continue;
+      const label = place.place.trim().toLocaleLowerCase();
+      const known = subject.residences.some(
+        (residence) => (residence.place ?? "").trim().toLocaleLowerCase() === label,
+      );
+      if (known) continue;
+      subject.residences.push({
+        type: place.kind,
+        place: place.place,
+        date: place.year ? String(place.year) : null,
+      });
+    }
+  }
+  const now = options?.now ?? new Date(0).toISOString();
+  const salt = options?.answerSalt ?? "journey";
+  const linked = answersFromTree(tree, { lang, salt, now });
+  const buyer = (linkedAnswers(form) ?? []).map((answer) => ({
+    ...answer,
+    personIds: answer.personIds.map((id) => (id === "p0" ? tree.subject : id)),
+    stopId: answer.stopId && answer.stopId !== "p0" ? answer.stopId : (answer.placeId ?? null),
+  }));
+  const oral = tree.oral_history ?? [];
+  if (form.oralHistory && !oral.some((item) => item.text === form.oralHistory)) {
+    oral.push({ about: [tree.subject], text: form.oralHistory, from: "journey form" });
+  }
+  tree.oral_history = oral;
+  tree.answers = [...linked, ...buyer];
+  return foldAnswersIntoTree(tree);
 }

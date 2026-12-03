@@ -19,6 +19,28 @@ export {
   type ValidationResult,
 } from "./familytree.ts";
 export { parseGedcom, parseGedcomDate, type GedcomImportOptions } from "./gedcom.ts";
+export {
+  answersFromTree,
+  coerceFamilyTree,
+  failedPreview,
+  importFamilyRecord,
+  looksLikeGedcom,
+  parseFamilyTreeJson,
+  preferSubject,
+  previewFamilyTree,
+  readFamilyRecord,
+  routeHintsFromTree,
+  stableAnswerId,
+  treeIsReadyToKeep,
+  TreeImportError,
+  TREE_ISSUE_CODES,
+  type RouteHints,
+  type TreeIssue,
+  type TreeIssueCode,
+  type TreePreview,
+  type TreePreviewPerson,
+  type TreePreviewPlace,
+} from "./tree-import.ts";
 export { assertPlaceYearQuery, collectPersonNames, nameInQuery } from "./privacy.ts";
 export {
   LANGUAGE_CHIPS,

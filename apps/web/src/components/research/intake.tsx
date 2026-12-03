@@ -10,7 +10,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { questionByKey, type QuestionLang } from "@fj/research";
+import { questionByKey, type QuestionLang, type RouteHints } from "@fj/research";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import {
@@ -24,6 +24,7 @@ import {
 } from "@/lib/journey-draft";
 
 import { QuestionFields } from "./question-fields";
+import { TreeUpload } from "./tree-upload";
 
 import "@/styles/research.css";
 
@@ -36,7 +37,7 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
   const t = useTranslations("Research");
   const locale = asLang(useLocale());
   const router = useRouter();
-  const [step, setStep] = useState<"names" | "route" | "done">("names");
+  const [step, setStep] = useState<"names" | "tree" | "route" | "done">("names");
   const [draft, setDraft] = useState<JourneyDraft>(() => ({
     ...emptyDraft(locale),
     familyId: familyId ?? undefined,
@@ -98,6 +99,7 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
         { place: draft.arrival, year: draft.arrivalYear || undefined, kind: "arrival" as const },
       ].filter((place) => place.place.trim()),
       answers,
+      tree: draft.treeConfirmed ? draft.tree : undefined,
     };
     const response = await fetch("/api/journey", {
       method: "POST",
@@ -127,7 +129,7 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
         data-screen="2.2"
         onSubmit={(event) => {
           event.preventDefault();
-          setStep("route");
+          setStep("tree");
         }}
       >
         <p className="rq-kicker">{t("screenNames")}</p>
@@ -163,6 +165,31 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
           {t("next")}
         </button>
       </form>
+    );
+  }
+
+  if (step === "tree") {
+    return (
+      <TreeUpload
+        familyId={draft.familyId}
+        given={draft.given}
+        surname={draft.surname}
+        onSkip={() => {
+          const next = { ...draft, tree: null, treeConfirmed: false };
+          writeDraft(next);
+          setDraft(next);
+          setStep("route");
+        }}
+        onConfirmed={(result) => {
+          const next = applyHints(
+            { ...draft, familyId: result.familyId, tree: result.tree, treeConfirmed: true },
+            result.hints,
+          );
+          writeDraft(next);
+          setDraft(next);
+          setStep("route");
+        }}
+      />
     );
   }
 
@@ -203,6 +230,7 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
     >
       <p className="rq-kicker">{t("screenRoute")}</p>
       <h1 className="rq-title">{t("routeTitle")}</h1>
+      {draft.treeConfirmed ? <p className="rq-note">{t("treeKept")}</p> : null}
       <label className="rq-label">
         <span>{t("origin")}</span>
         <input
@@ -264,6 +292,18 @@ export function JourneyForm({ familyId }: { familyId?: string | null }) {
       </button>
     </form>
   );
+}
+
+function applyHints(draft: JourneyDraft, hints: RouteHints): JourneyDraft {
+  return {
+    ...draft,
+    origin: draft.origin || hints.origin,
+    originYear: draft.originYear || hints.originYear,
+    arrival: draft.arrival || hints.arrival,
+    arrivalYear: draft.arrivalYear || hints.arrivalYear,
+    birthYear: draft.birthYear || (hints.matched ? hints.birthYear : draft.birthYear),
+    surname: draft.surname || (hints.matched ? hints.surname : draft.surname),
+  };
 }
 
 function ensure(

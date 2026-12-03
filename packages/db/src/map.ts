@@ -41,7 +41,7 @@ export function mapFamilyTree(
     ]
       .filter(Boolean)
       .join(", ");
-    const notes = [person.notes, parents || null].filter(Boolean).join("\n");
+    const notes = [person.notes, parents || null, `id ${person.id}`].filter(Boolean).join("\n");
     return {
       family_id: familyId,
       name: displayName(person),

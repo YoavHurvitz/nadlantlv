@@ -22,6 +22,9 @@ export type JourneyDraft = {
   consent: boolean;
   lang: QuestionLang;
   answers: FamilyAnswer[];
+  /** Confirmed family tree. Absent until the buyer confirms screen 2.25. */
+  tree?: FamilyTree | null;
+  treeConfirmed?: boolean;
 };
 
 export function emptyDraft(lang: QuestionLang): JourneyDraft {
@@ -36,6 +39,8 @@ export function emptyDraft(lang: QuestionLang): JourneyDraft {
     consent: false,
     lang,
     answers: [],
+    tree: null,
+    treeConfirmed: false,
   };
 }
 
@@ -149,6 +154,7 @@ export function yearOrNull(value: string): number | null {
 }
 
 export function treeFromDraft(draft: JourneyDraft): FamilyTree {
+  if (draft.treeConfirmed && draft.tree && draft.tree.people.length > 0) return draft.tree;
   const originYear = yearOrNull(draft.originYear);
   return {
     subject: "p0",
