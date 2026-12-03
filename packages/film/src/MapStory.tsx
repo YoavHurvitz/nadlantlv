@@ -168,10 +168,9 @@ export function MapStory(props: MapStoryProps) {
     const end = next ? next.from : item.from + item.frames;
     return local >= item.from && local < end;
   });
-  const photo = (scene.imgs ?? []).find(
-    (item) => !line || item.line <= timing.lines.indexOf(line!),
-  );
-  const photoOpacity = photo ? (reduced ? 1 : clamp(local / 12)) : 0;
+  const lineIndex = line ? timing.lines.indexOf(line) : 0;
+  const photos = (scene.imgs ?? []).filter((item) => item.line <= lineIndex);
+  const photoOpacity = photos.length ? (reduced ? 1 : clamp(local / 12)) : 0;
   const cardOpacity = scene.card ? (reduced ? 1 : cardFade(local, fps)) : 0;
 
   return (
@@ -211,31 +210,49 @@ export function MapStory(props: MapStoryProps) {
           );
         })}
       </AbsoluteFill>
-      {photo && photoOpacity > 0 ? (
+      {photoOpacity > 0 ? (
         <div
           style={{
             position: "absolute",
             left: 72,
             top: 220,
-            width: 520,
+            display: "flex",
+            gap: 16,
             opacity: photoOpacity,
-            background: PAPER,
-            border: `1px solid ${INK}`,
-            boxShadow: `inset 0 0 0 1px ${GOLD}`,
           }}
         >
-          {photo.src && !photo.src.endsWith(".mp4") ? (
-            <Img src={photo.src} style={{ width: "100%", height: 300, objectFit: "cover" }} />
-          ) : (
-            <div style={{ height: 300, background: PARCHMENT }} />
-          )}
-          <div style={{ padding: 12, color: SEPIA, fontSize: 18 }}>
-            <div>{photo.caption}</div>
-            <div>
-              {photo.author} · {photo.license}
-              {photo.page ? ` · ${photo.page}` : ""}
+          {photos.map((photo) => (
+            <div
+              key={photo.key}
+              style={{
+                width: 360,
+                background: PAPER,
+                border: `1px solid ${INK}`,
+                boxShadow: `inset 0 0 0 1px ${GOLD}`,
+              }}
+            >
+              {photo.src && photo.src.endsWith(".mp4") ? (
+                <video
+                  src={photo.src}
+                  muted
+                  playsInline
+                  autoPlay={!reduced}
+                  style={{ width: "100%", height: 220, objectFit: "cover" }}
+                />
+              ) : photo.src ? (
+                <Img src={photo.src} style={{ width: "100%", height: 220, objectFit: "cover" }} />
+              ) : (
+                <div style={{ height: 220, background: PARCHMENT }} />
+              )}
+              <div style={{ padding: 12, color: SEPIA, fontSize: 16 }}>
+                <div>{photo.caption}</div>
+                <div>
+                  {photo.author} · {photo.license}
+                  {photo.page ? ` · ${photo.page}` : ""}
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       ) : null}
       {!scene.credits ? (

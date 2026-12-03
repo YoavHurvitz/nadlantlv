@@ -126,7 +126,7 @@ function toStoryScene(
   const branch = slug(scene.place ?? scene.chapter ?? "all");
   for (const place of scene.map?.places ?? []) {
     if (!place.c) continue;
-    const key = slug(place.name);
+    const key = keyFor(place.name, places);
     if (!places[key]) {
       places[key] = {
         n: place.name,
@@ -176,7 +176,7 @@ function toStoryScene(
       family: true,
     });
   });
-  const placeKey = scene.place ? slug(scene.place) : undefined;
+  const placeKey = scene.place ? keyFor(scene.place, places) : undefined;
   return {
     id: scene.id,
     part: scene.place ? `ענף ${scene.place}` : scene.title.he,
@@ -217,6 +217,19 @@ function estimateTimeline(story: StoryJsonScene[]): TimelineJson {
     return entry;
   });
   return { fps: FPS, total: Math.max(1, cursor), voice: "", scenes };
+}
+
+function keyFor(name: string, places: Record<string, PlaceJson>): string {
+  const found = Object.entries(places).find(([, place]) => place.n === name);
+  if (found) return found[0];
+  const base = slug(name);
+  let key = base;
+  let n = 2;
+  while (places[key]) {
+    key = `${base}-${n}`;
+    n += 1;
+  }
+  return key;
 }
 
 function slug(value: string): string {
