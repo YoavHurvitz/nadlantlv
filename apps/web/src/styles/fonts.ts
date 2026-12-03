@@ -23,7 +23,7 @@ const frank = Frank_Ruhl_Libre({
 });
 
 const amatic = Amatic_SC({
-  subsets: ["hebrew", "latin"],
+  subsets: ["hebrew", "latin", "cyrillic"],
   weight: "700",
   display: "swap",
   variable: "--font-amatic",
@@ -39,7 +39,7 @@ const cormorant = Cormorant_Garamond({
 
 /** Cyrillic for :lang(ru). Not preloaded on the Hebrew pages. */
 const ptSerif = PT_Serif({
-  subsets: ["cyrillic", "latin"],
+  subsets: ["cyrillic", "cyrillic-ext", "latin"],
   weight: ["400", "700"],
   display: "swap",
   variable: "--font-pt-serif",
@@ -47,8 +47,8 @@ const ptSerif = PT_Serif({
 });
 
 const sourceSans = Source_Sans_3({
-  subsets: ["cyrillic", "latin"],
-  weight: ["400", "600", "700"],
+  subsets: ["cyrillic", "cyrillic-ext", "latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-source-sans",
   preload: false,

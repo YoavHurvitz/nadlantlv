@@ -11,7 +11,11 @@ export function Header() {
   const t = useTranslations("Nav");
   const locale = useLocale();
   const pathname = usePathname();
-  const other = locale === "he" ? "en" : "he";
+  const languages = [
+    { code: "he" as const, label: "עברית" },
+    { code: "en" as const, label: "English" },
+    { code: "ru" as const, label: "Русский" },
+  ];
 
   return (
     <header className="studio-header">
@@ -23,9 +27,18 @@ export function Header() {
           <Link href="/journey/map">{t("map")}</Link>
           <Link href="/upload">{t("upload")}</Link>
           <Link href="/journey">{t("journey")}</Link>
-          <Link href={pathname} locale={other}>
-            {t("switch")}
-          </Link>
+          {languages.map((language) => (
+            <Link
+              key={language.code}
+              href={pathname}
+              locale={language.code}
+              lang={language.code}
+              hrefLang={language.code}
+              aria-current={language.code === locale ? "page" : undefined}
+            >
+              {language.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

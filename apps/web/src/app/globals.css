@@ -85,9 +85,19 @@
    on <html>. Prefer those files, then the kit family names. */
 html {
   --mk-font-display: var(--font-amatic), "Amatic SC", cursive;
-  --mk-font-headline: var(--font-frank), "Frank Ruhl Libre", "Times New Roman", serif;
-  --mk-font-body: var(--font-assistant), "Assistant", "Arial Hebrew", "Helvetica Neue", sans-serif;
+  --mk-font-headline:
+    var(--font-frank), "Frank Ruhl Libre", var(--font-pt-serif), "PT Serif", "Times New Roman",
+    serif;
+  --mk-font-body:
+    var(--font-assistant), "Assistant", var(--font-source-sans), "Source Sans 3", "Arial Hebrew",
+    "Helvetica Neue", sans-serif;
   --mk-font-latin: var(--font-cormorant), "Cormorant Garamond", "Palatino", serif;
+  --mk-font-headline-ru: var(--font-pt-serif), "PT Serif", "Noto Serif", "Times New Roman", serif;
+  --mk-font-body-ru:
+    var(--font-source-sans), "Source Sans 3", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --mk-weight-headline-ru-h1: 700;
+  --mk-tracking-ru-caps: 0.04em;
+  --mk-leading-body-ru: 1.55;
 }
 
 /* Russian copy. The landing page keeps its Hebrew faces via .landing[lang="he"]. */
@@ -174,6 +184,23 @@ body {
   color: var(--mk-sepia);
 }
 
+.studio-nav a[aria-current="page"] {
+  color: var(--mk-sepia);
+}
+
+@media (max-width: 720px) {
+  .studio-header-inner {
+    width: min(1180px, calc(100% - 24px));
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+
+  .studio-nav {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+}
+
 .studio-field {
   width: 100%;
   border: var(--mk-border-ink);
@@ -193,17 +220,4 @@ body {
   font-weight: var(--mk-weight-black);
   color: var(--mk-ink);
   font-size: var(--mk-size-h2);
-}
-
-@keyframes fj-kenburns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.08);
-  }
-}
-
-.fj-kenburns {
-  animation: fj-kenburns 12s ease-in-out alternate infinite;
 }

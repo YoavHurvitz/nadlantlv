@@ -1,5 +1,7 @@
 import { createJobStore } from "@fj/db";
 
+import { isUuid } from "@/lib/album-server";
+
 export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 12 * 1024 * 1024;
@@ -12,8 +14,6 @@ const TYPES: Record<string, string> = {
   "image/gif": "gif",
 };
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 function extensionFor(file: File): string | null {
   const fromType = TYPES[file.type];
   if (fromType) return fromType;
@@ -22,6 +22,13 @@ function extensionFor(file: File): string | null {
   if (ext === "jpeg" || ext === "jpg") return "jpg";
   if (ext === "png" || ext === "webp" || ext === "gif") return ext;
   return null;
+}
+
+export async function GET(request: Request) {
+  const familyId = new URL(request.url).searchParams.get("familyId") ?? "";
+  if (!isUuid(familyId)) return Response.json({ error: "family required" }, { status: 400 });
+  const photos = await createJobStore().listPhotos(familyId);
+  return Response.json({ photos });
 }
 
 export async function POST(request: Request) {
@@ -39,8 +46,7 @@ export async function POST(request: Request) {
   }
 
   const familyField = form.get("familyId");
-  const familyId =
-    typeof familyField === "string" && UUID.test(familyField) ? familyField : undefined;
+  const familyId = typeof familyField === "string" && isUuid(familyField) ? familyField : undefined;
   const colorize = form.get("colorize") === "true";
   const photoId = crypto.randomUUID();
 
